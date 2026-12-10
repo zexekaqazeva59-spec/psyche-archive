@@ -20,7 +20,7 @@ class ScriptGenerator:
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY is missing in environment.")
         self.client = genai.Client(api_key=api_key)
-        self.model_candidates = ["gemini-2.5-flash", "gemini-2.0-flash"]
+        self.model_candidates = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
 
     def _call_json(self, prompt: str, temperature: float = 0.8) -> Dict[str, Any]:
         last_err: Optional[Exception] = None

@@ -60,14 +60,9 @@ class MediaFetcher:
             "Authorization": f"Bearer {self.cf_api_token}",
             "Content-Type": "application/json",
         }
-        # Flux Schnell supports up to 1024px cleanly; we scale/crop in Pillow or FFmpeg
-        gen_w = 576 if height > width else 1024
-        gen_h = 1024 if height > width else 576
         payload = {
             "prompt": sanitize_flux_prompt(prompt),
             "steps": 4,
-            "width": gen_w,
-            "height": gen_h,
         }
 
         try:

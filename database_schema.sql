@@ -84,3 +84,8 @@ CREATE INDEX IF NOT EXISTS idx_activity_logs_created ON public.activity_logs (cr
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('psyche-media', 'psyche-media', true)
 ON CONFLICT (id) DO NOTHING;
+
+-- 8. Explicit Grants for service_role (required for sb_secret_ / RLS-enabled projects)
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;

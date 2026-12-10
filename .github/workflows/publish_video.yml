@@ -1,0 +1,41 @@
+name: Psyche Archive - YouTube Only Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Video format mode'
+        required: true
+        default: 'short'
+        type: choice
+        options:
+          - short
+          - medium
+          - deep_dive
+      region:
+        description: 'Target language region'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - asia
+          - west
+      topic:
+        description: 'Optional forced topic'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-youtube:
+    uses: ./.github/workflows/generate_video.yml
+    with:
+      mode: ${{ github.event.inputs.mode }}
+      region: ${{ github.event.inputs.region }}
+      topic: ${{ github.event.inputs.topic }}
+      platform: 'youtube'
+    secrets: inherit

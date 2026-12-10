@@ -1,0 +1,114 @@
+{
+  "brand": "Psyche Archive",
+  "niche": "Dark Psychology, Human Behavior, Subconscious Mind, Body Language Secrets, Cognitive Biases, Manipulation Tactics",
+  "visual_theme": {
+    "style": "Dark, Cinematic, Minimalist, 100% Faceless",
+    "palette": {
+      "background": "#07080B",
+      "obsidian": "#0E1117",
+      "gold_accent": "#D4AF37",
+      "cool_accent": "#6495ED",
+      "text_primary": "#F4F1EA"
+    }
+  },
+  "channels": {
+    "en": {
+      "code": "en",
+      "name": "English",
+      "region": "west",
+      "brand_name": "Psyche Archive",
+      "watermark": "PSYCHE ARCHIVE",
+      "voice": "en-US-AndrewNeural",
+      "voice_fallback": "en-US-ChristopherNeural",
+      "yt_language": "en",
+      "yt_token_env": "YOUTUBE_REFRESH_TOKEN",
+      "fb_page_id_env": "FB_PAGE_ID",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN",
+      "sfx_preference": ["space", "wind", "rain"]
+    },
+    "es": {
+      "code": "es",
+      "name": "Spanish",
+      "region": "west",
+      "brand_name": "Psyche Archive Español",
+      "watermark": "PSYCHE ARCHIVE ESPAÑOL",
+      "voice": "es-MX-JorgeNeural",
+      "voice_fallback": "es-ES-AlvaroNeural",
+      "yt_language": "es",
+      "yt_token_env": "YOUTUBE_REFRESH_TOKEN_ES",
+      "fb_page_id_env": "FB_PAGE_ID_ES",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_ES",
+      "sfx_preference": ["space", "wind", "ocean"]
+    },
+    "de": {
+      "code": "de",
+      "name": "German",
+      "region": "west",
+      "brand_name": "Psyche Archive Deutsch",
+      "watermark": "PSYCHE ARCHIVE DEUTSCH",
+      "voice": "de-DE-KillianNeural",
+      "voice_fallback": "de-DE-ConradNeural",
+      "yt_language": "de",
+      "yt_token_env": "YOUTUBE_REFRESH_TOKEN_DE",
+      "fb_page_id_env": "FB_PAGE_ID_DE",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_DE",
+      "sfx_preference": ["rain", "wind", "space"]
+    },
+    "fr": {
+      "code": "fr",
+      "name": "French",
+      "region": "west",
+      "brand_name": "Psyche Archive Français",
+      "watermark": "PSYCHE ARCHIVE FRANÇAIS",
+      "voice": "fr-FR-HenriNeural",
+      "voice_fallback": "fr-FR-RemyMultilingualNeural",
+      "yt_language": "fr",
+      "yt_token_env": "YOUTUBE_REFRESH_TOKEN_FR",
+      "fb_page_id_env": "FB_PAGE_ID_FR",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_FR",
+      "sfx_preference": ["rain", "space", "wind"]
+    },
+    "pt": {
+      "code": "pt",
+      "name": "Portuguese",
+      "region": "west",
+      "brand_name": "Psyche Archive Português",
+      "watermark": "PSYCHE ARCHIVE PORTUGUÊS",
+      "voice": "pt-BR-AntonioNeural",
+      "voice_fallback": "pt-PT-DuarteNeural",
+      "yt_language": "pt",
+      "yt_token_env": "YOUTUBE_REFRESH_TOKEN_PT",
+      "fb_page_id_env": "FB_PAGE_ID_PT",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_PT",
+      "sfx_preference": ["ocean", "space", "rain"]
+    },
+    "ja": {
+      "code": "ja",
+      "name": "Japanese",
+      "region": "asia",
+      "brand_name": "Psyche Archive 日本語",
+      "watermark": "PSYCHE ARCHIVE 日本語",
+      "voice": "ja-JP-KeitaNeural",
+      "voice_fallback": "ja-JP-NanamiNeural",
+      "yt_language": "ja",
+      "yt_token_env": "YOUTUBE_REFRESH_TOKEN_JA",
+      "fb_page_id_env": "FB_PAGE_ID_JA",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_JA",
+      "sfx_preference": ["rain", "wind", "space"]
+    },
+    "ko": {
+      "code": "ko",
+      "name": "Korean",
+      "region": "asia",
+      "brand_name": "Psyche Archive 한국어",
+      "watermark": "PSYCHE ARCHIVE 한국어",
+      "voice": "ko-KR-InJoonNeural",
+      "voice_fallback": "ko-KR-HyunsuNeural",
+      "yt_language": "ko",
+      "yt_token_env": "YOUTUBE_REFRESH_TOKEN_KO",
+      "fb_page_id_env": "FB_PAGE_ID_KO",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_KO",
+      "sfx_preference": ["space", "rain", "wind"]
+    }
+  }
+}

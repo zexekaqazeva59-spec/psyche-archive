@@ -1,0 +1,49 @@
+# Secrets & Environment
+.env
+.env.local
+.env.*
+!.env.example
+client_secret.json
+token.json
+*.pem
+*.key
+
+# Build / Bundles
+cloudflare_worker/bundle.js
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Generated Media & Temp Artifacts
+temp/
+output/
+downloads/
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.mp3
+*.m4a
+*.aac
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ass
+*.srt
+*.wav
+
+# Keep tracked assets
+!sfx/**/*.wav
+!fonts/*
+!fonts/**/*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

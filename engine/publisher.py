@@ -1,0 +1,246 @@
+"""Multi-platform publisher: YouTube Data API v3 + Facebook Graph API v21.0."""
+
+from __future__ import annotations
+
+import os
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+import requests
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+from engine.config import CHANNELS, FORMAT_SPECS, get_env_for_channel, logger
+
+FB_GRAPH_BASE = "https://graph.facebook.com/v21.0"
+FB_VIDEO_BASE = "https://graph-video.facebook.com/v21.0"
+
+
+class Publisher:
+    def __init__(self) -> None:
+        self.yt_client_id = os.getenv("YOUTUBE_CLIENT_ID", "").strip()
+        self.yt_client_secret = os.getenv("YOUTUBE_CLIENT_SECRET", "").strip()
+        self.target_platform = os.getenv("TARGET_PLATFORM", "all").strip().lower()
+
+    def should_publish_youtube(self) -> bool:
+        return self.target_platform in ("all", "youtube")
+
+    def should_publish_facebook(self) -> bool:
+        return self.target_platform in ("all", "facebook")
+
+    def publish_youtube(
+        self,
+        lang: str,
+        mode: str,
+        video_path: Path,
+        thumbnail_path: Optional[Path],
+        title: str,
+        description: str,
+        tags: list[str],
+        publish_at_utc: datetime,
+    ) -> Dict[str, Any]:
+        if not self.should_publish_youtube():
+            return {"skipped": True, "reason": f"TARGET_PLATFORM={self.target_platform}"}
+
+        env = get_env_for_channel(lang)
+        refresh_token = env["yt_refresh_token"]
+        if not (self.yt_client_id and self.yt_client_secret and refresh_token):
+            return {"skipped": True, "reason": f"Missing YouTube credentials for {lang}"}
+
+        creds = Credentials(
+            token=None,
+            refresh_token=refresh_token,
+            token_uri="https://oauth2.googleapis.com/token",
+            client_id=self.yt_client_id,
+            client_secret=self.yt_client_secret,
+        )
+        creds.refresh(Request())
+        youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+        yt_lang = CHANNELS[lang]["yt_language"]
+        spec = FORMAT_SPECS[mode]
+        clean_title = title[:95] if not spec.is_short else f"{title[:85]} #Shorts"
+
+        body = {
+            "snippet": {
+                "title": clean_title,
+                "description": description[:4900],
+                "tags": tags[:25],
+                "categoryId": "27",  # Education / Psychology
+                "defaultLanguage": yt_lang,
+                "defaultAudioLanguage": yt_lang,
+            },
+            "status": {
+                "privacyStatus": "private",
+                "publishAt": publish_at_utc.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "selfDeclaredMadeForKids": False,
+            },
+        }
+
+        media = MediaFileUpload(str(video_path), chunksize=8 * 1024 * 1024, resumable=True)
+        req = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+
+        response = None
+        while response is None:
+            _, response = req.next_chunk()
+
+        vid_id = response["id"]
+        if thumbnail_path and thumbnail_path.exists() and not spec.is_short:
+            try:
+                youtube.thumbnails().set(
+                    videoId=vid_id,
+                    media_body=MediaFileUpload(str(thumbnail_path)),
+                ).execute()
+            except Exception as exc:
+                logger.warning("[%s] YouTube thumbnail upload warning: %s", lang, exc)
+
+        url = f"https://youtu.be/{vid_id}"
+        logger.info("[%s] YouTube scheduled (%s): %s", lang, body["status"]["publishAt"], url)
+        return {"video_id": vid_id, "url": url}
+
+    def publish_facebook(
+        self,
+        lang: str,
+        mode: str,
+        video_path: Path,
+        title: str,
+        description: str,
+        publish_at_utc: datetime,
+        stagger_index: int = 0,
+    ) -> Dict[str, Any]:
+        if not self.should_publish_facebook():
+            return {"skipped": True, "reason": f"TARGET_PLATFORM={self.target_platform}"}
+
+        env = get_env_for_channel(lang)
+        page_id = env["fb_page_id"]
+        page_token = env["fb_page_token"]
+        if not (page_id and page_token):
+            return {"skipped": True, "reason": f"Missing Facebook credentials for {lang}"}
+
+        spec = FORMAT_SPECS[mode]
+        # Ensure >= 15 minutes buffer & 5-minute staggered delay between pages
+        scheduled_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
+        min_allowed = datetime.now(timezone.utc) + timedelta(minutes=16)
+        if scheduled_dt < min_allowed:
+            scheduled_dt = min_allowed + timedelta(minutes=5 * stagger_index)
+
+        sched_ts = int(scheduled_dt.timestamp())
+
+        if spec.is_short:
+            return self._upload_fb_reel(page_id, page_token, video_path, f"{title}\n\n{description}")
+
+        return self._upload_fb_resumable_video(
+            page_id, page_token, video_path, title, description, sched_ts
+        )
+
+    def _upload_fb_reel(
+        self, page_id: str, token: str, video_path: Path, caption: str
+    ) -> Dict[str, Any]:
+        file_size = video_path.stat().st_size
+        start_resp = requests.post(
+            f"{FB_GRAPH_BASE}/{page_id}/video_reels",
+            data={"upload_phase": "start", "access_token": token},
+            timeout=30,
+        )
+        start_resp.raise_for_status()
+        start_data = start_resp.json()
+        video_id = start_data["video_id"]
+        upload_url = start_data["upload_url"]
+
+        with open(video_path, "rb") as fh:
+            up_resp = requests.post(
+                upload_url,
+                headers={
+                    "Authorization": f"OAuth {token}",
+                    "offset": "0",
+                    "file_size": str(file_size),
+                },
+                data=fh.read(),
+                timeout=300,
+            )
+        up_resp.raise_for_status()
+
+        fin_resp = requests.post(
+            f"{FB_GRAPH_BASE}/{page_id}/video_reels",
+            data={
+                "upload_phase": "finish",
+                "video_id": video_id,
+                "video_state": "PUBLISHED",
+                "description": caption[:2000],
+                "access_token": token,
+            },
+            timeout=60,
+        )
+        fin_resp.raise_for_status()
+        url = f"https://www.facebook.com/reel/{video_id}"
+        return {"video_id": video_id, "url": url}
+
+    def _upload_fb_resumable_video(
+        self,
+        page_id: str,
+        token: str,
+        video_path: Path,
+        title: str,
+        description: str,
+        scheduled_ts: int,
+    ) -> Dict[str, Any]:
+        file_size = video_path.stat().st_size
+        start_resp = requests.post(
+            f"{FB_VIDEO_BASE}/{page_id}/videos",
+            data={
+                "upload_phase": "start",
+                "file_size": str(file_size),
+                "access_token": token,
+            },
+            timeout=30,
+        )
+        start_resp.raise_for_status()
+        sdata = start_resp.json()
+        session_id = sdata["upload_session_id"]
+        video_id = sdata["video_id"]
+        start_offset = int(sdata["start_offset"])
+        end_offset = int(sdata["end_offset"])
+
+        with open(video_path, "rb") as fh:
+            while start_offset < file_size:
+                chunk_len = end_offset - start_offset
+                fh.seek(start_offset)
+                chunk = fh.read(chunk_len)
+                tr_resp = requests.post(
+                    f"{FB_VIDEO_BASE}/{page_id}/videos",
+                    data={
+                        "upload_phase": "transfer",
+                        "upload_session_id": session_id,
+                        "start_offset": str(start_offset),
+                        "access_token": token,
+                    },
+                    files={"video_file_chunk": ("chunk.mp4", chunk, "application/octet-stream")},
+                    timeout=300,
+                )
+                tr_resp.raise_for_status()
+                tdata = tr_resp.json()
+                start_offset = int(tdata["start_offset"])
+                end_offset = int(tdata["end_offset"])
+                if start_offset == end_offset:
+                    break
+
+        fin_resp = requests.post(
+            f"{FB_VIDEO_BASE}/{page_id}/videos",
+            data={
+                "upload_phase": "finish",
+                "upload_session_id": session_id,
+                "title": title[:250],
+                "description": description[:4900],
+                "published": "false",
+                "scheduled_publish_time": str(scheduled_ts),
+                "access_token": token,
+            },
+            timeout=60,
+        )
+        fin_resp.raise_for_status()
+        url = f"https://www.facebook.com/{page_id}/videos/{video_id}"
+        return {"video_id": video_id, "url": url}

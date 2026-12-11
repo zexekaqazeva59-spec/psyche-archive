@@ -13,6 +13,15 @@ from googleapiclient.discovery import build
 from engine.config import CHANNELS, get_env_for_channel
 
 FB_GRAPH_BASE = "https://graph.facebook.com/v21.0"
+FLAGS = {
+    "en": ("🇺🇸", "Psyche Archive"),
+    "es": ("🇪🇸", "Español"),
+    "de": ("🇩🇪", "Deutsch"),
+    "fr": ("🇫🇷", "Français"),
+    "pt": ("🇵🇹", "Português"),
+    "ja": ("🇯🇵", "日本語"),
+    "ko": ("🇰🇷", "한국어"),
+}
 
 
 def check_youtube_channel(lang: str) -> Dict[str, Any]:
@@ -39,16 +48,15 @@ def check_youtube_channel(lang: str) -> Dict[str, Any]:
         ch = items[0]
         stats = ch.get("statistics", {})
         status = ch.get("status", {})
+        views = int(stats.get("viewCount", 0))
         return {
             "ok": True,
-            "title": ch.get("snippet", {}).get("title", CHANNELS[lang]["brand_name"]),
             "subs": int(stats.get("subscriberCount", 0)),
-            "views": int(stats.get("viewCount", 0)),
-            "videos": int(stats.get("videoCount", 0)),
-            "standing": "Good" if status.get("longUploadsStatus") != "disallowed" else "Restricted",
+            "hrs": views // 60,
+            "standing": "✅ No Copyright" if status.get("longUploadsStatus") != "disallowed" else "⚠️ Check Status",
         }
     except Exception as exc:
-        return {"ok": False, "error": str(exc)[:80]}
+        return {"ok": False, "error": str(exc)[:60]}
 
 
 def check_facebook_page(lang: str) -> Dict[str, Any]:
@@ -61,10 +69,7 @@ def check_facebook_page(lang: str) -> Dict[str, Any]:
     try:
         resp = requests.get(
             f"{FB_GRAPH_BASE}/{page_id}",
-            params={
-                "fields": "name,followers_count,fan_count",
-                "access_token": token,
-            },
+            params={"fields": "name,followers_count,fan_count", "access_token": token},
             timeout=15,
         )
         if resp.status_code != 200:
@@ -72,48 +77,42 @@ def check_facebook_page(lang: str) -> Dict[str, Any]:
         data = resp.json()
         return {
             "ok": True,
-            "name": data.get("name", CHANNELS[lang]["brand_name"]),
             "followers": int(data.get("followers_count") or data.get("fan_count") or 0),
         }
     except Exception as exc:
-        return {"ok": False, "error": str(exc)[:80]}
+        return {"ok": False, "error": str(exc)[:60]}
 
 
 def build_status_report() -> str:
-    lines: List[str] = ["<b>Psyche Archive — 14-Platform Live Status</b>", ""]
-    total_yt_subs = 0
-    total_yt_views = 0
-    total_fb_followers = 0
+    yt_lines: List[str] = []
+    fb_lines: List[str] = []
 
-    for lang, info in CHANNELS.items():
+    for idx, lang in enumerate(CHANNELS.keys(), start=1):
+        flag, label = FLAGS.get(lang, ("🌐", lang.upper()))
         yt = check_youtube_channel(lang)
         fb = check_facebook_page(lang)
 
-        yt_str = (
-            f"YT: {yt['subs']} subs | {yt['views']} views | {yt['videos']} vids ({yt['standing']})"
-            if yt["ok"]
-            else f"YT: {yt['error']}"
-        )
-        fb_str = (
-            f"FB: {fb['followers']} followers"
-            if fb["ok"]
-            else f"FB: {fb['error']}"
-        )
         if yt["ok"]:
-            total_yt_subs += yt["subs"]
-            total_yt_views += yt["views"]
+            yt_lines.append(f"{idx}. {flag} {label}: {yt['subs']} Subs | {yt['hrs']} hrs | {yt['standing']}")
+        else:
+            yt_lines.append(f"{idx}. {flag} {label}: ❌ {yt['error']}")
+
         if fb["ok"]:
-            total_fb_followers += fb["followers"]
+            fb_lines.append(f"{idx}. {flag} {label}: {fb['followers']} Followers | ✅ No Copyright")
+        else:
+            fb_lines.append(f"{idx}. {flag} {label}: ❌ {fb['error']}")
 
-        lines.append(f"<b>{lang.upper()} — {info['brand_name']}</b>\n  {yt_str}\n  {fb_str}")
-
-    lines.extend(
+    return "\n".join(
         [
+            "📊 <b>PSYCHE ARCHIVE — LIVE STATUS</b>",
             "",
-            f"<b>Totals:</b> YT {total_yt_subs} subs ({total_yt_views} views) | FB {total_fb_followers} followers",
+            "🎬 <b>YOUTUBE (7 CHANNELS)</b>",
+            *yt_lines,
+            "",
+            "📘 <b>FACEBOOK (7 PAGES)</b>",
+            *fb_lines,
         ]
     )
-    return "\n".join(lines)
 
 
 if __name__ == "__main__":

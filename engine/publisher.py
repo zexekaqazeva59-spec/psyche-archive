@@ -98,7 +98,7 @@ class Publisher:
             except Exception as exc:
                 logger.warning("[%s] YouTube thumbnail upload warning: %s", lang, exc)
 
-        url = f"https://youtu.be/{vid_id}"
+        url = f"https://www.youtube.com/shorts/{vid_id}" if spec.is_short else f"https://youtu.be/{vid_id}"
         logger.info("[%s] YouTube scheduled (%s): %s", lang, body["status"]["publishAt"], url)
         return {"video_id": vid_id, "url": url}
 

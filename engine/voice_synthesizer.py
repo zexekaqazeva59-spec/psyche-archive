@@ -251,44 +251,64 @@ class VoiceSynthesizer:
         font_info = resolve_font_for_language(lang, weight="bold")
         font_name = font_info["font_name"]
 
-        font_size = 68 if spec.is_short else 52
-        margin_v = 360 if spec.is_short else 72
-        max_words_per_line = 3 if (spec.is_short and lang not in ("ja", "ko")) else 6
+        font_size = (52 if lang in ("ja", "ko") else 58) if spec.is_short else (46 if lang in ("ja", "ko") else 50)
+        margin_v = 420 if spec.is_short else 72
+        max_chars_per_line = (13 if lang in ("ja", "ko") else 22) if spec.is_short else (26 if lang in ("ja", "ko") else 46)
+        max_words_per_line = 2 if (spec.is_short and lang not in ("ja", "ko")) else (3 if lang not in ("ja", "ko") else 1)
 
         header = f"""[Script Info]
 Title: Psyche Archive Subtitles
 ScriptType: v4.00+
 PlayResX: {spec.width}
 PlayResY: {spec.height}
-WrapStyle: 0
+WrapStyle: 2
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font_name},{font_size},&H00EAF1F4,&H0037AFD4,&H000B0807,&H9907080B,-1,0,0,0,100,100,0,0,1,4,2,2,60,60,{margin_v},1
+Style: Default,{font_name},{font_size},&H00EAF1F4,&H0037AFD4,&H000B0807,&H9907080B,-1,0,0,0,100,100,0,0,1,4,2,2,90,90,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+        def _wrap_ass(txt: str) -> str:
+            txt = txt.replace("\n", " ").replace("{", "(").replace("}", ")").strip()
+            if len(txt) <= max_chars_per_line:
+                return txt
+            if lang in ("ja", "ko"):
+                parts = [txt[i : i + max_chars_per_line] for i in range(0, len(txt), max_chars_per_line)]
+                return r"\N".join(parts[:2])
+            words_list = txt.split(" ")
+            l1, l2 = [], []
+            for wd in words_list:
+                if len(" ".join(l1 + [wd])) <= max_chars_per_line:
+                    l1.append(wd)
+                else:
+                    l2.append(wd)
+            return (" ".join(l1) + (r"\N" + " ".join(l2) if l2 else "")).strip()
+
         events: List[str] = []
         if words:
             group: List[Dict[str, Any]] = []
+            sep = "" if lang in ("ja", "ko") else " "
             for w in words:
                 group.append(w)
-                if len(group) >= max_words_per_line or str(w["text"]).endswith((".", "!", "?", "。", "！", "？")):
+                joined = sep.join(str(x["text"]).strip() for x in group).strip()
+                if (
+                    len(group) >= max_words_per_line
+                    or len(joined) >= max_chars_per_line * 2
+                    or str(w["text"]).endswith((".", "!", "?", "。", "！", "？"))
+                ):
                     start = _ass_timestamp(group[0]["start_ms"])
                     end = _ass_timestamp(group[-1]["end_ms"] + 60.0)
-                    sep = "" if lang in ("ja", "ko") else " "
-                    line = sep.join(str(x["text"]).strip() for x in group).strip()
-                    line = line.replace("\n", " ").replace("{", "(").replace("}", ")")
+                    line = _wrap_ass(joined)
                     if line:
                         events.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{line}")
                     group = []
             if group:
                 start = _ass_timestamp(group[0]["start_ms"])
                 end = _ass_timestamp(group[-1]["end_ms"] + 80.0)
-                sep = "" if lang in ("ja", "ko") else " "
-                line = sep.join(str(x["text"]).strip() for x in group).strip()
+                line = _wrap_ass(sep.join(str(x["text"]).strip() for x in group).strip())
                 if line:
                     events.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{line}")
         else:

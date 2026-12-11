@@ -107,7 +107,7 @@ class VideoComposer:
         font_info = resolve_font_for_language(lang, weight="bold")
         font_file = font_info.get("font_path", "").replace("\\", "/").replace(":", r"\:")
         font_opt = f":fontfile='{font_file}'" if font_file else ""
-        wm_y = "70" if spec.is_short else "36"
+        wm_y = "130" if spec.is_short else "36"
 
         vf_chain = (
             f"ass='{ass_escaped}',"

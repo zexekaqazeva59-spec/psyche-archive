@@ -7,7 +7,7 @@ import os
 import shutil
 import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -239,10 +239,19 @@ def run_pipeline(mode: str = "auto", region: str = "all", forced_topic: str = ""
         db.record_used_topic(topic, mode)
         db.log_activity("pipeline", f"Completed {mode} run {run_id}", meta={"topic": topic, "count": len(results)})
 
+        bst_dt = publish_at_utc.astimezone(timezone(timedelta(hours=6)))
+        ok_results = [r for r in results if r["status"] == "ok"]
+        en_title = next((r.get("title") for r in ok_results if r["language"] == "en"), None) or master_script.get("title", topic)
+        avg_dur = round(sum(r.get("duration", 0) for r in ok_results) / max(1, len(ok_results)), 1)
+
         lines = [
-            f"<b>Psyche Archive</b> | <code>{mode.upper()}</code> ({region})",
-            f"<b>Topic:</b> {topic}",
-            f"<b>Publish UTC:</b> {publish_at_utc.strftime('%Y-%m-%d %H:%M UTC')}",
+            f"⏰ <b>PRE-SCHEDULED ({region.upper()}) READY!</b>",
+            f"🎯 Launch: {bst_dt.strftime('%I:%M %p BST')} ({publish_at_utc.strftime('%H:%M UTC')})",
+            f"✨ {len(ok_results)} Channels Locked & Subtitled!",
+            "",
+            f"📌 Title: {en_title}",
+            f"⏱️ Duration: {avg_dur}s",
+            f"🏷️ Topic: {topic}",
             "",
         ]
         for r in sorted(results, key=lambda x: x["language"]):
@@ -250,11 +259,12 @@ def run_pipeline(mode: str = "auto", region: str = "all", forced_topic: str = ""
                 yt_link = r["youtube"].get("url") or r["youtube"].get("reason", "-")
                 fb_link = r["facebook"].get("url") or r["facebook"].get("reason", "-")
                 lines.append(
-                    f"✅ <b>{r['language'].upper()}</b> ({r['duration']}s)\n"
-                    f"   YT: {yt_link}\n   FB: {fb_link}"
+                    f"🌐 <b>[{r['language'].upper()}]:</b>\n"
+                    f"   🔴 YouTube: {yt_link}\n"
+                    f"   🔵 Facebook: {fb_link}"
                 )
             else:
-                lines.append(f"❌ <b>{r['language'].upper()}</b>: {r.get('error', 'unknown')}")
+                lines.append(f"❌ <b>[{r['language'].upper()}]:</b> {r.get('error', 'unknown')}")
 
         send_telegram_summary("\n".join(lines))
     finally:

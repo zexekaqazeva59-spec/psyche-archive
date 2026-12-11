@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The 2-Second Micro-Expression That Betrays a Pathological Liar",
+      "normalized_topic": "the 2second microexpression that betrays a pathological liar",
+      "mode": "short",
+      "created_at": "2026-12-11T03:33:54.583213+00:00"
+    },
+    {
       "topic": "The Quiet Predator: 3 Micro-Behaviors of People Who Test Your Boundaries",
       "normalized_topic": "the quiet predator 3 microbehaviors of people who test your boundaries",
       "mode": "short",
@@ -10,6 +16,52 @@
   ],
   "used_media_ids": [],
   "videos": [
+    {
+      "topic": "The 2-Second Micro-Expression That Betrays a Pathological Liar",
+      "language": "ko",
+      "mode": "short",
+      "title": "거짓말쟁이가 반드시 들키는 2초의 미세 표정",
+      "description": "교묘한 거짓말쟁이의 심리를 단번에 간파하는 법을 아시나요? 겉으로는 평온해 보여도, 무의식은 단 2초 동안의 스쳐 지나가는 미세 표정으로 진실을 누설합니다. 가면 뒤에 숨겨진 어두운 심리학과 거짓을 폭로하는 바디랭귀지의 비밀을 파헤칩니다.\n\n프사이 아카이브(Psyche Archive)를 구독하고 인간 행동, 인지 편향, 조종 전술에 대한 더 깊은 진실을 만나보세요. 똑바로 주시하고, 다시는 기만당하지 마십시오.\n\n#다크심리학 #프사이아카이브 #인간심리 #바디랭귀지",
+      "tags": [
+        "어두운 심리학",
+        "인간 행동",
+        "무의식",
+        "미세 표정",
+        "거짓말 탐지"
+      ],
+      "duration_seconds": 41.23,
+      "youtube_video_id": "3Np1PncCegc",
+      "youtube_url": "https://www.youtube.com/shorts/3Np1PncCegc",
+      "facebook_video_id": "1475939300612928",
+      "facebook_url": "https://www.facebook.com/reel/1475939300612928",
+      "publish_at": "2026-12-11T08:47:26.951663+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T03:33:53.839832+00:00"
+    },
+    {
+      "topic": "The 2-Second Micro-Expression That Betrays a Pathological Liar",
+      "language": "ja",
+      "mode": "short",
+      "title": "嘘つきが瞬時に暴かれる「2秒の微表情」の闇",
+      "description": "巧妙な嘘をつく人間を一瞬で見抜く方法を知っていますか？どれほど平静を装っても、潜在意識は必ず「たった2秒の微表情」で真実を漏らします。顔の表情に隠されたダーク心理学と、欺瞞を暴くボディランゲージの秘密を解き明かします。\n\n人間の心理、認知バイアス、そして巧妙な操作戦術の深層に迫る「Psyche Archive 日本語」チャンネル。チャンネル登録をして、二度と騙されない洞察力を手に入れましょう。\n\n#ダーク心理学 #サイケアーカイブ #人間心理 #ボディランゲージ",
+      "tags": [
+        "ダーク心理学",
+        "人間心理",
+        "潜在意識",
+        "微表情",
+        "嘘の見抜き方"
+      ],
+      "duration_seconds": 37.94,
+      "youtube_video_id": "tyzx3bnXUiU",
+      "youtube_url": "https://www.youtube.com/shorts/tyzx3bnXUiU",
+      "facebook_video_id": "1179336641274183",
+      "facebook_url": "https://www.facebook.com/reel/1179336641274183",
+      "publish_at": "2026-12-11T08:47:26.951663+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T03:33:33.565827+00:00"
+    },
     {
       "topic": "The Quiet Predator: 3 Micro-Behaviors of People Who Test Your Boundaries",
       "language": "ko",

@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
+      "normalized_topic": "the mimic trap how mirroring your worst habits forces psychological dependence",
+      "mode": "short",
+      "created_at": "2026-12-11T22:23:34.436188+00:00"
+    },
+    {
       "topic": "The Phantom Anchor: How Manipulators Implant False Memories Without You Realizing",
       "normalized_topic": "the phantom anchor how manipulators implant false memories without you realizing",
       "mode": "short",
@@ -33,9 +39,175 @@
     }
   ],
   "used_media_ids": [
-    "1283234"
+    "1283234",
+    "2569732",
+    "8035746",
+    "7543646",
+    "1283576",
+    "877834",
+    "6528080",
+    "1913637",
+    "9413772",
+    "7223300",
+    "10216710"
   ],
   "videos": [
+    {
+      "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
+      "language": "ko",
+      "mode": "short",
+      "title": "당신을 무너뜨리는 심리적 거울의 비밀",
+      "description": "다크 심리학과 인간 행동의 이면을 파헤치는 '싸이케 아카이브'입니다. 누군가 의도적으로 당신의 나쁜 습관과 약점을 미묘하게 따라 할 때, 그것은 단순한 호감이 아닙니다. 당신의 무의식을 지배하기 위한 치밀한 심리적 조종, 즉 '모방의 함정'입니다.\n\n의식의 경계 너머에서 작동하는 숨겨진 조종 전술을 지금 확인하세요. 구독을 통해 인간 내면의 어두운 진실을 마주해보세요.\n\n#다크심리학 #싸이케아카이브 #인간심리 #무의식 #가스라이팅",
+      "tags": [
+        "다크 심리학",
+        "인간 행동",
+        "무의식",
+        "인지 편향",
+        "심리적 조종"
+      ],
+      "duration_seconds": 63.6,
+      "youtube_video_id": "d3jkWRpCRTc",
+      "youtube_url": "https://www.youtube.com/shorts/d3jkWRpCRTc",
+      "facebook_video_id": "2950188932022544",
+      "facebook_url": "https://www.facebook.com/reel/2950188932022544",
+      "publish_at": "2026-12-12T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T22:23:33.727845+00:00"
+    },
+    {
+      "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
+      "language": "ja",
+      "mode": "short",
+      "title": "【ダーク心理学】悪質な「鏡合わせの罠」があなたを依存させる理由",
+      "description": "心理学的ミラーリングのダークなメカニズムと、操作的なパーソナリティがあなたの最も深い習慣につけ込み、見えない依存を作り出す手口を暴きます。誰かが密かにあなたの最悪の欠点を真似するとき、それはお世辞ではなく、あなたの潜在意識を書き換えるために計算し尽くされた罠なのです。\n\n「サイケ・アーカイブ」で人間の深層心理とダーク心理学の闇を覗きませんか？チャンネル登録して、無意識の領域で巧妙に仕掛けられる操作の罠を暴きましょう。\n\n#ダーク心理学 #サイケアーカイブ #人間心理 #潜在意識",
+      "tags": [
+        "ダーク心理学",
+        "人間心理",
+        "潜在意識",
+        "認知バイアス"
+      ],
+      "duration_seconds": 57.41,
+      "youtube_video_id": "yXXis9f97es",
+      "youtube_url": "https://www.youtube.com/shorts/yXXis9f97es",
+      "facebook_video_id": "2167648377449298",
+      "facebook_url": "https://www.facebook.com/reel/2167648377449298",
+      "publish_at": "2026-12-12T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T22:23:10.870045+00:00"
+    },
+    {
+      "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
+      "language": "pt",
+      "mode": "short",
+      "title": "A Armadilha Oculta do Espelhamento Psicológico",
+      "description": "Descubra os mecanismos sombrios do espelhamento psicológico e como personalidades manipuladoras exploram os seus hábitos mais profundos para criar uma dependência invisível. Quando alguém copia subtilmente os seus piores defeitos, não é flerte — é uma armadilha calculada para reescrever a sua mente subconsciente.\n\nMergulhe fundo na psicologia sombria e no comportamento humano com o Psyche Archive. Subscreva para desvendar as táticas ocultas de manipulação que operam bem abaixo da sua consciência.\n\n#PsicologiaSombria #PsycheArchive #ComportamentoHumano #MenteSubconsciente",
+      "tags": [
+        "psicologia sombria",
+        "comportamento humano",
+        "mente subconsciente",
+        "viés cognitivo"
+      ],
+      "duration_seconds": 49.7,
+      "youtube_video_id": "GAPDnB4Htp4",
+      "youtube_url": "https://www.youtube.com/shorts/GAPDnB4Htp4",
+      "facebook_video_id": "1001271345975670",
+      "facebook_url": "https://www.facebook.com/reel/1001271345975670",
+      "publish_at": "2026-12-12T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T22:22:19.760278+00:00"
+    },
+    {
+      "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
+      "language": "fr",
+      "mode": "short",
+      "title": "Le piège caché du miroir psychologique",
+      "description": "Découvrez les mécanismes sombres du mimétisme psychologique et la façon dont les personnalités manipulatrices exploitent vos pires habitudes pour créer une dépendance invisible. Lorsqu'une personne imite subtilement vos failles, ce n'est pas de la fascination, c'est un piège calculé.\n\nPlongez au cœur de la psychologie sombre et du comportement humain avec Psyche Archive.\n\n#PsychologieSombre #PsycheArchive #ComportementHumain #Subconscient",
+      "tags": [
+        "psychologie sombre",
+        "comportement humain",
+        "subconscient",
+        "biais cognitif",
+        "manipulation mentale"
+      ],
+      "duration_seconds": 42.29,
+      "youtube_video_id": "HYsRjAH3Qio",
+      "youtube_url": "https://www.youtube.com/shorts/HYsRjAH3Qio",
+      "facebook_video_id": "2413108576165868",
+      "facebook_url": "https://www.facebook.com/reel/2413108576165868",
+      "publish_at": "2026-12-12T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T22:21:24.559660+00:00"
+    },
+    {
+      "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
+      "language": "de",
+      "mode": "short",
+      "title": "Die verborgene Falle des psychologischen Spiegelns",
+      "description": "Entdecke die dunklen Mechanismen des psychologischen Spiegelns und wie manipulative Persönlichkeiten deine tiefsten Gewohnheiten ausnutzen, um eine unsichtbare Abhängigkeit zu erzeugen. Wenn jemand subtil deine schlimmsten Schwächen kopiert, ist das keine Schmeichelei – es ist eine kalkulierte Falle, die dein Unterbewusstsein neu programmiert.\n\nTauche tief ein in die dunkle Psychologie und das menschliche Verhalten mit Psyche Archive. Abonniere uns, um die verborgenen ManipulationsTaktiken aufzudecken, die knapp unter deiner Bewusstseinsschwelle lauern.\n\n#DunklePsychologie #PsycheArchive #MenschlichesVerhalten #Unterbewusstsein",
+      "tags": [
+        "dunkle psychologie",
+        "menschliches verhalten",
+        "unterbewusstsein",
+        "kognitive verzerrung"
+      ],
+      "duration_seconds": 51.34,
+      "youtube_video_id": "MZFRP3ajbCE",
+      "youtube_url": "https://www.youtube.com/shorts/MZFRP3ajbCE",
+      "facebook_video_id": "1177020004736991",
+      "facebook_url": "https://www.facebook.com/reel/1177020004736991",
+      "publish_at": "2026-12-12T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T22:20:47.188284+00:00"
+    },
+    {
+      "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
+      "language": "en",
+      "mode": "short",
+      "title": "The Hidden Trap Of Psychological Mirroring",
+      "description": "Discover the dark mechanics of psychological mirroring and how manipulative personalities exploit your deepest habits to create invisible dependence. When someone subtly copies your worst flaws, it is not flattery—it is a calculated trap designed to rewrite your subconscious mind.\n\nDive deep into dark psychology and human behavior with Psyche Archive. Subscribe to uncover the hidden manipulation tactics operating just beneath your conscious awareness.\n\n#DarkPsychology #PsycheArchive #HumanBehavior #SubconsciousMind",
+      "tags": [
+        "dark psychology",
+        "human behavior",
+        "subconscious mind",
+        "cognitive bias"
+      ],
+      "duration_seconds": 41.16,
+      "youtube_video_id": "64xldYAtcj0",
+      "youtube_url": "https://www.youtube.com/shorts/64xldYAtcj0",
+      "facebook_video_id": "1185336484052714",
+      "facebook_url": "https://www.facebook.com/reel/1185336484052714",
+      "publish_at": "2026-12-12T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T22:20:30.565483+00:00"
+    },
+    {
+      "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
+      "language": "es",
+      "mode": "short",
+      "title": "La Oculta Trampa del Espejismo Psicológico",
+      "description": "Descubre las oscuras mecánicas del espejo psicológico y cómo las personalidades manipuladoras explotan tus hábitos más profundos para crear una dependencia invisible. Cuando alguien copia sutilmente tus peores defectos, no es adulación; es una trampa calculada para reescribir tu mente subconsciente.\n\nSumérgete en la psicología oscura y el comportamiento humano con Psyche Archive. Suscríbete para descubrir las tácticas ocultas de manipulación que operan justo bajo tu conciencia.\n\n#PsicologiaOscura #PsycheArchive #ComportamientoHumano #MenteSubconsciente",
+      "tags": [
+        "psicologia oscura",
+        "comportamiento humano",
+        "mente subconsciente",
+        "sesgo cognitivo"
+      ],
+      "duration_seconds": 49.03,
+      "youtube_video_id": "3Za_i_L0jUQ",
+      "youtube_url": "https://www.youtube.com/shorts/3Za_i_L0jUQ",
+      "facebook_video_id": "3872593442883279",
+      "facebook_url": "https://www.facebook.com/reel/3872593442883279",
+      "publish_at": "2026-12-12T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T22:19:42.363159+00:00"
+    },
     {
       "topic": "The Phantom Anchor: How Manipulators Implant False Memories Without You Realizing",
       "language": "pt",

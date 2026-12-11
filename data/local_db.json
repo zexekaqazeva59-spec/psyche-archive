@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The 3-Second Pause: How Emotional Dampening Exposes Covert Narcissists",
+      "normalized_topic": "the 3second pause how emotional dampening exposes covert narcissists",
+      "mode": "short",
+      "created_at": "2026-12-11T03:43:23.155319+00:00"
+    },
+    {
       "topic": "The 2-Second Micro-Expression That Betrays a Pathological Liar",
       "normalized_topic": "the 2second microexpression that betrays a pathological liar",
       "mode": "short",
@@ -14,8 +20,56 @@
       "created_at": "2026-12-11T02:54:17.479589+00:00"
     }
   ],
-  "used_media_ids": [],
+  "used_media_ids": [
+    "1283234"
+  ],
   "videos": [
+    {
+      "topic": "The 3-Second Pause: How Emotional Dampening Exposes Covert Narcissists",
+      "language": "ko",
+      "mode": "short",
+      "title": "은밀한 나르시시스트를 순식간에 무너뜨리는 3초의 법칙",
+      "description": "은밀한 나르시시스트의 가면을 단번에 벗겨내는 심리적 함정을 발견하세요. 감정을 차단하고 계산된 3초의 침묵을 유지함으로써, 그들이 치밀하게 세운 가면을 부수고 숨겨진 본모습을 포착할 수 있습니다.\n\n잠재의식을 읽는 법을 마스터하고, 다크 심리학을 통해 가스라이팅과 조종 전술로부터 당신의 에너지를 보호하세요. 진정한 감정적 고요함 속에서 누가 먼저 무너지는지 관찰해 보세요.\n\n#다크심리학 #싸이케아카이브 #인간심리 #나르시시스트 #바디언어",
+      "tags": [
+        "다크 심리학",
+        "인간 행동",
+        "잠재의식",
+        "인지 편향",
+        "은밀한 나르시시즘"
+      ],
+      "duration_seconds": 43.37,
+      "youtube_video_id": "xYW99dwpWpo",
+      "youtube_url": "https://www.youtube.com/shorts/xYW99dwpWpo",
+      "facebook_video_id": "1115540661533502",
+      "facebook_url": "https://www.facebook.com/reel/1115540661533502",
+      "publish_at": "2026-12-11T08:56:32.463664+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T03:43:22.894077+00:00"
+    },
+    {
+      "topic": "The 3-Second Pause: How Emotional Dampening Exposes Covert Narcissists",
+      "language": "ja",
+      "mode": "short",
+      "title": "隠れナルシストを瞬時に暴く「3秒の罠」",
+      "description": "隠れナルシストの本性を一瞬で暴く、巧妙な心理的トラップとは？感情を抑え込み、計算された3秒間の沈黙を作ることで、彼らの完璧な仮面を剥ぎ取り、隠された素顔を浮き彫りにします。\n\nダーク心理学と深層心理をマスターし、巧妙な操作から自分のエネルギーを守りましょう。真の感情の静けさの中で、最初に動揺するのは誰か——。\n\n#ダーク心理学 #サイケアーカイブ #人間心理 #ナルシスト #ボディランゲージ",
+      "tags": [
+        "ダーク心理学",
+        "人間行動",
+        "潜在意識",
+        "認知バイアス",
+        "隠れナルシスト"
+      ],
+      "duration_seconds": 41.33,
+      "youtube_video_id": "A84YHAVjzkQ",
+      "youtube_url": "https://www.youtube.com/shorts/A84YHAVjzkQ",
+      "facebook_video_id": "1890572885452701",
+      "facebook_url": "https://www.facebook.com/reel/1890572885452701",
+      "publish_at": "2026-12-11T08:56:32.463664+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T03:43:18.991768+00:00"
+    },
     {
       "topic": "The 2-Second Micro-Expression That Betrays a Pathological Liar",
       "language": "ko",

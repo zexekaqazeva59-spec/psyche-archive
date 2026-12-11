@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Phantom Anchor: How Manipulators Implant False Memories Without You Realizing",
+      "normalized_topic": "the phantom anchor how manipulators implant false memories without you realizing",
+      "mode": "short",
+      "created_at": "2026-12-11T15:55:50.930555+00:00"
+    },
+    {
       "topic": "The Stare Void: How Unblinking Attention Forces Subconscious Compliance",
       "normalized_topic": "the stare void how unblinking attention forces subconscious compliance",
       "mode": "short",
@@ -30,6 +36,121 @@
     "1283234"
   ],
   "videos": [
+    {
+      "topic": "The Phantom Anchor: How Manipulators Implant False Memories Without You Realizing",
+      "language": "pt",
+      "mode": "short",
+      "title": "Eles Plantaram Memórias Que Você Nunca Viveu",
+      "description": "Descubra o mecanismo psicológico arrepiante por trás da âncora fantasma, uma tática sutil de manipulação usada para implantar memórias totalmente falsas na sua mente. Veja como manipuladores mestres reescrevem o seu passado sem que você perceba.\n\nInscreva-se no Psyche Archive Português para mais mergulhos profundos em psicologia sombria, vieses cognitivos e a mecânica oculta do comportamento humano.\n\n#PsicologiaSombria #PsycheArchive #ComportamentoHumano #MenteSubconsciente",
+      "tags": [
+        "psicologia sombria",
+        "comportamento humano",
+        "mente subconsciente",
+        "viés cognitivo",
+        "táticas de manipulação"
+      ],
+      "duration_seconds": 38.42,
+      "youtube_video_id": "Q_cGZipwgZY",
+      "youtube_url": "https://www.youtube.com/shorts/Q_cGZipwgZY",
+      "facebook_video_id": "1475668834772868",
+      "facebook_url": "https://www.facebook.com/reel/1475668834772868",
+      "publish_at": "2026-12-11T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T15:55:50.654299+00:00"
+    },
+    {
+      "topic": "The Phantom Anchor: How Manipulators Implant False Memories Without You Realizing",
+      "language": "fr",
+      "mode": "short",
+      "title": "Ils ont planté des souvenirs que vous n'avez jamais vécus",
+      "description": "Découvrez le mécanisme psychologique glaçant derrière l'ancre fantôme, une tactique de manipulation insidieuse utilisée pour implanter de faux souvenirs dans votre esprit. Voyez comment les maîtres manipulateurs réécrivent votre passé sans que vous ne vous en aperceviez.\n\nAbonnez-vous à Psyche Archive pour explorer les profondeurs de la psychologie noire, des biais cognitifs et des mécanismes cachés du comportement humain.\n\n#PsychologieNoire #PsycheArchive #ComportementHumain #Subconscient",
+      "tags": [
+        "psychologie noire",
+        "comportement humain",
+        "subconscient",
+        "biais cognitif",
+        "tactiques de manipulation"
+      ],
+      "duration_seconds": 34.18,
+      "youtube_video_id": "XKpMVp0-jSI",
+      "youtube_url": "https://www.youtube.com/shorts/XKpMVp0-jSI",
+      "facebook_video_id": "2683029138867963",
+      "facebook_url": "https://www.facebook.com/reel/2683029138867963",
+      "publish_at": "2026-12-11T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T15:55:31.455032+00:00"
+    },
+    {
+      "topic": "The Phantom Anchor: How Manipulators Implant False Memories Without You Realizing",
+      "language": "es",
+      "mode": "short",
+      "title": "Te Implantaron Recuerdos Que Nunca Viviste",
+      "description": "Descubre el inquietante mecanismo psicológico del 'ancla fantasma', una táctica de manipulación sigilosa utilizada para implantar recuerdos completamente falsos en tu mente. Observa cómo los maestros de la manipulación reescriben tu pasado sin que jamás lo notes.\n\nSuscríbete a Psyche Archive Español para explorar más a fondo la psicología oscura, los sesgos cognitivos y los mecanismos ocultos de la conducta humana.\n\n#PsicologiaOscura #PsycheArchive #ConductaHumana #MenteSubconsciente",
+      "tags": [
+        "psicologia oscura",
+        "conducta humana",
+        "mente subconsciente",
+        "sesgo cognitivo",
+        "tacticas de manipulacion"
+      ],
+      "duration_seconds": 36.29,
+      "youtube_video_id": "yzGAPnPmLR0",
+      "youtube_url": "https://www.youtube.com/shorts/yzGAPnPmLR0",
+      "facebook_video_id": "1180813114841795",
+      "facebook_url": "https://www.facebook.com/reel/1180813114841795",
+      "publish_at": "2026-12-11T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T15:55:04.074085+00:00"
+    },
+    {
+      "topic": "The Phantom Anchor: How Manipulators Implant False Memories Without You Realizing",
+      "language": "en",
+      "mode": "short",
+      "title": "They Planted Memories You Never Lived",
+      "description": "Discover the chilling psychological mechanism behind the phantom anchor, a stealthy manipulation tactic used to plant entirely false memories inside your mind. Watch how master manipulators rewrite your past without you ever realizing it.\n\nSubscribe to Psyche Archive for more deep-dives into dark psychology, cognitive biases, and the hidden mechanics of human behavior.\n\n#DarkPsychology #PsycheArchive #HumanBehavior #SubconsciousMind",
+      "tags": [
+        "dark psychology",
+        "human behavior",
+        "subconscious mind",
+        "cognitive bias",
+        "manipulation tactics"
+      ],
+      "duration_seconds": 28.8,
+      "youtube_video_id": "avU-Bii1wgM",
+      "youtube_url": "https://www.youtube.com/shorts/avU-Bii1wgM",
+      "facebook_video_id": "1517180483664177",
+      "facebook_url": "https://www.facebook.com/reel/1517180483664177",
+      "publish_at": "2026-12-11T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T15:54:54.185343+00:00"
+    },
+    {
+      "topic": "The Phantom Anchor: How Manipulators Implant False Memories Without You Realizing",
+      "language": "de",
+      "mode": "short",
+      "title": "Sie pflanzten Erinnerungen ein, die du nie erlebt hast",
+      "description": "Entdecke den unheimlichen psychologischen Mechanismus hinter dem Phantom-Anker – einer perfiden Manipulationstaktik, um völlig falsche Erinnerungen in deinem Geist zu verankern. Erlebe, wie Meister der Manipulation deine Vergangenheit umschreiben, ohne dass du es jemals bemerkst.\n\nAbonniere Psyche Archive für tiefere Einblicke in dunkle Psychologie, kognitive Verzerrungen und die verborgenen Mechanismen des menschlichen Verhaltens.\n\n#DunklePsychologie #PsycheArchive #MenschlichesVerhalten #Unterbewusstsein",
+      "tags": [
+        "dunkle psychologie",
+        "menschliches verhalten",
+        "unterbewusstsein",
+        "kognitive verzerrung",
+        "manipulationstaktiken"
+      ],
+      "duration_seconds": 39.74,
+      "youtube_video_id": "xDoMyw0ieNQ",
+      "youtube_url": "https://www.youtube.com/shorts/xDoMyw0ieNQ",
+      "facebook_video_id": "1055544264262987",
+      "facebook_url": "https://www.facebook.com/reel/1055544264262987",
+      "publish_at": "2026-12-11T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T15:54:42.584570+00:00"
+    },
     {
       "topic": "The Stare Void: How Unblinking Attention Forces Subconscious Compliance",
       "language": "ko",

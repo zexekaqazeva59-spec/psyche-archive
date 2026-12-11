@@ -52,7 +52,7 @@ def check_youtube_channel(lang: str) -> Dict[str, Any]:
         return {
             "ok": True,
             "subs": int(stats.get("subscriberCount", 0)),
-            "hrs": views // 60,
+            "views": views,
             "standing": "✅ No Copyright" if status.get("longUploadsStatus") != "disallowed" else "⚠️ Check Status",
         }
     except Exception as exc:
@@ -93,7 +93,7 @@ def build_status_report() -> str:
         fb = check_facebook_page(lang)
 
         if yt["ok"]:
-            yt_lines.append(f"{idx}. {flag} {label}: {yt['subs']} Subs | {yt['hrs']} hrs | {yt['standing']}")
+            yt_lines.append(f"{idx}. {flag} {label}: {yt['subs']} Subs | {yt['views']} Views | {yt['standing']}")
         else:
             yt_lines.append(f"{idx}. {flag} {label}: ❌ {yt['error']}")
 

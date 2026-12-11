@@ -1,8 +1,63 @@
 {
   "brand": "Psyche Archive",
-  "used_topics": [],
+  "used_topics": [
+    {
+      "topic": "The Quiet Predator: 3 Micro-Behaviors of People Who Test Your Boundaries",
+      "normalized_topic": "the quiet predator 3 microbehaviors of people who test your boundaries",
+      "mode": "short",
+      "created_at": "2026-12-11T02:54:17.479589+00:00"
+    }
+  ],
   "used_media_ids": [],
-  "videos": [],
+  "videos": [
+    {
+      "topic": "The Quiet Predator: 3 Micro-Behaviors of People Who Test Your Boundaries",
+      "language": "ko",
+      "mode": "short",
+      "title": "당신의 한계를 조용히 시험하는 사람들의 3가지 미세 행동",
+      "description": "누군가 당신의 인내심을 시험하기 위해 은근히 선을 넘고 있다는 느낌을 받은 적이 있나요? 이번 다크 심리학 분석에서는 당신도 모르게 경계심을 떠보는 은밀한 조종자들의 미세 행동을 파헤칩니다. 보이지 않는 체스 말처럼 다가오는 이들의 심리적 전략을 너무 늦기 전에 알아차리세요.\n\n다크 심리학, 인간 행동, 그리고 잠재의식의 숨겨진 메커니즘을 파헤치는 '프시케 아카이브(Psyche Archive)'를 구독하고 여러분의 생각을 댓글로 남겨주세요.\n\n#다크심리학 #프시케아카이브 #인간심리 #잠재의식 #심리전술",
+      "tags": [
+        "다크 심리학",
+        "인간 행동",
+        "잠재의식",
+        "경계선",
+        "가스라이팅",
+        "심리 조종"
+      ],
+      "duration_seconds": 72.91,
+      "youtube_video_id": "5PCSNw5yX2Q",
+      "youtube_url": "https://youtu.be/5PCSNw5yX2Q",
+      "facebook_video_id": "1771924900996723",
+      "facebook_url": "https://www.facebook.com/reel/1771924900996723",
+      "publish_at": "2026-12-11T08:06:11.873883+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T02:54:17.108872+00:00"
+    },
+    {
+      "topic": "The Quiet Predator: 3 Micro-Behaviors of People Who Test Your Boundaries",
+      "language": "ja",
+      "mode": "short",
+      "title": "あなたの境界線を試す「隠れた捕食者」の3つの微小行動",
+      "description": "何気ない態度であなたの反応を試していませんか？今回は、巧妙に境界線をテストする隠れた操作者たちの無言の微小行動をダーク心理学の視点から暴きます。手遅いになる前に、彼らの見えないチェスの手口を見破りましょう。\n\nPsyche Archive（サイケ・アーカイブ）では、ダーク心理学、人間行動、そして潜在意識の隠れたメカニズムについて深く掘り下げています。ご意見はぜひコメント欄にお寄せください。\n\n#ダーク心理学 #PsycheArchive #人間行動 #潜在意識 #人間関係の心理",
+      "tags": [
+        "ダーク心理学",
+        "人間行動",
+        "潜在意識",
+        "境界線",
+        "操作戦術"
+      ],
+      "duration_seconds": 59.98,
+      "youtube_video_id": "wzU1mexL85k",
+      "youtube_url": "https://youtu.be/wzU1mexL85k",
+      "facebook_video_id": "3759622870854423",
+      "facebook_url": "https://www.facebook.com/reel/3759622870854423",
+      "publish_at": "2026-12-11T08:06:11.873883+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-11T02:53:55.821793+00:00"
+    }
+  ],
   "activity_logs": [],
   "dashboard_settings": {
     "last_sync": null

@@ -85,7 +85,7 @@ Target scene count: {spec.scenes_min} to {spec.scenes_max} scenes.
 STRICT VISUAL & STYLE RULES:
 - 100% FACELESS: NEVER describe clear human faces, close-up eyes/mouths, real celebrities, or copyrighted movies.
 - Use ONLY mysterious dark silhouettes, dramatic shadows, abstract psychological art, obsidian/gold minimalist geometry, chess/mirror/labyrinth/neural metaphors, misty corridors, or moody atmospheric scenes.
-- Tone: Suspenseful, calm, authoritative, hypnotic documentary narration that hooks the viewer in the first 3 seconds and keeps retention high until the final second.
+- Tone: Suspenseful, calm, authoritative, hypnotic documentary narration. For Shorts, the VERY FIRST sentence (first 2 seconds) MUST be an instant shocking psychological hook or pattern-interrupt question—NO slow greetings or intros. Keep every scene punchy for high retention until the final second.
 - Each scene's "sfx_mood" must be one of: "space", "rain", "wind", "ocean", "whoosh".
 
 Return ONLY valid JSON with this exact schema:

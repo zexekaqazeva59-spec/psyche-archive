@@ -251,9 +251,11 @@ class VoiceSynthesizer:
         font_info = resolve_font_for_language(lang, weight="bold")
         font_name = font_info["font_name"]
 
-        font_size = (52 if lang in ("ja", "ko") else 58) if spec.is_short else (46 if lang in ("ja", "ko") else 50)
-        margin_v = 420 if spec.is_short else 72
-        max_chars_per_line = (13 if lang in ("ja", "ko") else 22) if spec.is_short else (26 if lang in ("ja", "ko") else 46)
+        font_size = (52 if lang in ("ja", "ko") else 60) if spec.is_short else (46 if lang in ("ja", "ko") else 50)
+        margin_v = 480 if spec.is_short else 72
+        margin_l = 90 if spec.is_short else 60
+        margin_r = 160 if spec.is_short else 60
+        max_chars_per_line = (12 if lang in ("ja", "ko") else 20) if spec.is_short else (26 if lang in ("ja", "ko") else 46)
         max_words_per_line = 2 if (spec.is_short and lang not in ("ja", "ko")) else (3 if lang not in ("ja", "ko") else 1)
 
         header = f"""[Script Info]
@@ -266,7 +268,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font_name},{font_size},&H00EAF1F4,&H0037AFD4,&H000B0807,&H9907080B,-1,0,0,0,100,100,0,0,1,4,2,2,90,90,{margin_v},1
+Style: Default,{font_name},{font_size},&H00FFFFFF,&H0037AFD4,&H0007080B,&HAA07080B,-1,0,0,0,100,100,0,0,1,5,2,2,{margin_l},{margin_r},{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -312,13 +314,42 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 if line:
                     events.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{line}")
         else:
-            # Fallback if WordBoundary was sparse
-            sents = _split_text_sentence_safe(fallback_text, max_chars=80)
-            step_ms = (duration_s * 1000.0) / max(1, len(sents))
-            for i, s in enumerate(sents):
-                events.append(
-                    f"Dialogue: 0,{_ass_timestamp(i * step_ms)},{_ass_timestamp((i + 1) * step_ms)},Default,,0,0,0,,{s}"
-                )
+            # Fallback when WordBoundary is absent: split into short punchy phrases proportional to length
+            clean_fb = re.sub(r"\s+", " ", fallback_text).strip()
+            max_chunk = max_chars_per_line * 2
+            chunks: List[str] = []
+            if lang in ("ja", "ko"):
+                # Split on punctuation first, then fixed CJK character chunks
+                raw_parts = re.split(r"(?<=[。！？.!?,、])\s*", clean_fb)
+                for part in raw_parts:
+                    part = part.strip()
+                    if not part:
+                        continue
+                    for idx in range(0, len(part), max_chunk):
+                        chunks.append(part[idx : idx + max_chunk])
+            else:
+                cur = ""
+                for wd in clean_fb.split(" "):
+                    if len(f"{cur} {wd}".strip()) <= max_chunk:
+                        cur = f"{cur} {wd}".strip()
+                    else:
+                        if cur:
+                            chunks.append(cur)
+                        cur = wd
+                if cur:
+                    chunks.append(cur)
+
+            total_chars = max(1, sum(len(c) for c in chunks))
+            cur_ms = 0.0
+            total_ms = max(1000.0, duration_s * 1000.0)
+            for c in chunks:
+                dur_c = total_ms * (len(c) / total_chars)
+                wrapped = _wrap_ass(c)
+                if wrapped:
+                    events.append(
+                        f"Dialogue: 0,{_ass_timestamp(cur_ms)},{_ass_timestamp(cur_ms + dur_c)},Default,,0,0,0,,{wrapped}"
+                    )
+                cur_ms += dur_c
 
         with open(out_ass, "w", encoding="utf-8") as fh:
             fh.write(header + "\n".join(events) + "\n")

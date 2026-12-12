@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Consensus Echo: How Manufactured Social Proof Rewires Moral Autonomy",
+      "normalized_topic": "the consensus echo how manufactured social proof rewires moral autonomy",
+      "mode": "deep_dive",
+      "created_at": "2026-12-12T23:15:46.742679+00:00"
+    },
+    {
       "topic": "The Compliance Loop: How Intentional Silence Hijacks Decision-Making",
       "normalized_topic": "the compliance loop how intentional silence hijacks decisionmaking",
       "mode": "short",
@@ -62,9 +68,179 @@
     "9413772",
     "7223300",
     "10216710",
-    "4945658"
+    "4945658",
+    "2933991",
+    "335965"
   ],
   "videos": [
+    {
+      "topic": "The Consensus Echo: How Manufactured Social Proof Rewires Moral Autonomy",
+      "language": "ko",
+      "mode": "deep_dive",
+      "title": "당신의 모든 결정을 조종하는 보이지 않는 코드",
+      "description": "조작된 현실의 어두운 이면으로 걸음을 내딛습니다. 사이기 아카이브(Psyche Archive)가 파헤치는 이번 심층 다큐멘터리에서는, 사회적 증거가 어떻게 무기화되어 도덕적 자율성을 재설정하고 의식적인 사고를 우회해 보이지 않는 합의의 메아리에 여러분의 정신을 가두는지 추적합니다.\n\n현대적인 동조 심리, 대중적 암시, 그리고 군중을 향해 자유 의지를 포기하게 만드는 인지적 방아쇠 뒤의 어두운 심리학을 검증하십시오. 당신 자신의 정신이 포획된 그 건축물을 알아차리기 위해 마지막 프레임까지 시선을 거두지 마십시오.\n\n#다크심리학 #사이기아카이브 #인간행동 #잠재의식",
+      "tags": [
+        "dark psychology",
+        "human behavior",
+        "subconscious mind",
+        "cognitive bias",
+        "social proof",
+        "manipulation tactics"
+      ],
+      "duration_seconds": 477.53,
+      "youtube_video_id": "H6KUqaM96qI",
+      "youtube_url": "https://youtu.be/H6KUqaM96qI",
+      "facebook_video_id": "1878713586802647",
+      "facebook_url": "https://www.facebook.com/1406745069199190/videos/1878713586802647",
+      "publish_at": "2026-12-13T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T23:15:45.471183+00:00"
+    },
+    {
+      "topic": "The Consensus Echo: How Manufactured Social Proof Rewires Moral Autonomy",
+      "language": "ja",
+      "mode": "deep_dive",
+      "title": "あなたの意思を乗っ取る「同調の罠」：見えない同調圧力の正体",
+      "description": "作られた現実に潜む、暗い構造へようこそ。Psyche Archiveの今回の深層心理分析では、社会的証明がどのように武器化され、私たちの道徳的自律性を書き換えているのかを暴きます。意識的思考をバイパスし、無意識のうちに群れへと縛り付けられる「同調エコー」の正体に迫ります。\n\n現代の同調圧力、集団心理、そして自由意志を群れに明け渡してしまう認知的トリガーの背後にあるダーク心理学を検証します。自身の精神が囚われている構造を見抜くため、最後の瞬間までご覧ください。\n\n#ダーク心理学 #サイケアーカイブ #人間心理 #潜在意識 #同調圧力",
+      "tags": [
+        "ダーク心理学",
+        "人間心理",
+        "潜在意識",
+        "認知バイアス",
+        "同調圧力",
+        "マインドコントロール"
+      ],
+      "duration_seconds": 475.97,
+      "youtube_video_id": "zREOtkspEuc",
+      "youtube_url": "https://youtu.be/zREOtkspEuc",
+      "facebook_video_id": "1853672389294202",
+      "facebook_url": "https://www.facebook.com/1512422405285526/videos/1853672389294202",
+      "publish_at": "2026-12-13T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T23:07:37.875381+00:00"
+    },
+    {
+      "topic": "The Consensus Echo: How Manufactured Social Proof Rewires Moral Autonomy",
+      "language": "pt",
+      "mode": "deep_dive",
+      "title": "O Código Invisível Que Controla Todas As Suas Decisões",
+      "description": "Entre na arquitetura sombria da realidade fabricada. Nesta imersão profunda, o Psyche Archive explora como a prova social é usada como arma para reescrever a autonomia moral, contornando o pensamento consciente e aprisionando sua mente no eco do consenso invisível.\n\nExamine a psicologia sombria por trás da conformidade moderna, da sugestão de massa e dos gatilhos cognitivos que fazem você entregar seu livre-arbítrio à multidão. Assista até o último frame para reconhecer a arquitetura do seu próprio cativeiro.\n\n#PsicologiaSombria #PsycheArchive #ComportamentoHumano #MenteSubconsciente",
+      "tags": [
+        "psicologia sombria",
+        "comportamento humano",
+        "mente subconsciente",
+        "viés cognitivo",
+        "prova social",
+        "táticas de manipulação"
+      ],
+      "duration_seconds": 392.98,
+      "youtube_video_id": "YHCx_S5Fd7g",
+      "youtube_url": "https://youtu.be/YHCx_S5Fd7g",
+      "facebook_video_id": "1491986272923077",
+      "facebook_url": "https://www.facebook.com/1481139475084928/videos/1491986272923077",
+      "publish_at": "2026-12-13T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T23:05:11.643496+00:00"
+    },
+    {
+      "topic": "The Consensus Echo: How Manufactured Social Proof Rewires Moral Autonomy",
+      "language": "fr",
+      "mode": "deep_dive",
+      "title": "Le Code Invisible Qui Dirige Chacune de Vos Décisions",
+      "description": "Plongez dans l'architecture ténébreuse de la réalité façonnée. Dans cette analyse approfondie, Psyche Archive explore comment la preuve sociale est instrumentalisée pour réécrire votre autonomie morale, contournant la pensée consciente pour lier votre esprit à l'écho invisible du consensus.\n\nExaminez la psychologie sombre derrière la conformité moderne, la suggestion de masse et les déclencheurs cognitifs qui vous poussent à abandonner votre libre arbitre à la foule. Regardez jusqu'à la dernière image pour reconnaître l'architecture de votre propre captivité.\n\n#PsychologieSombre #PsycheArchive #ComportementHumain #EspritSubconscient",
+      "tags": [
+        "psychologie sombre",
+        "comportement humain",
+        "esprit subconscient",
+        "biais cognitif",
+        "preuve sociale",
+        "tactiques de manipulation"
+      ],
+      "duration_seconds": 366.7,
+      "youtube_video_id": "WpebXLnAh28",
+      "youtube_url": "https://youtu.be/WpebXLnAh28",
+      "facebook_video_id": "1803197770794785",
+      "facebook_url": "https://www.facebook.com/1524989150697375/videos/1803197770794785",
+      "publish_at": "2026-12-13T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T22:53:39.409660+00:00"
+    },
+    {
+      "topic": "The Consensus Echo: How Manufactured Social Proof Rewires Moral Autonomy",
+      "language": "de",
+      "mode": "deep_dive",
+      "title": "Der unsichtbare Code, der jede deiner Entscheidungen steuert",
+      "description": "Tauche ein in die schattige Architektur der künstlich erzeugten Realität. In dieser tiefen Analyse erforscht Psyche Archive, wie Social Proof als Waffe eingesetzt wird, um deine moralische Autonomie neu zu programmieren, bewusstes Denken zu umgehen und deinen Geist an das unsichtbare Echo des Konsens zu binden.\n\nUntersuche die dunkle Psychologie hinter moderner Konformität, Massensuggestion und den kognitiven Auslösern, die dich deinen freien Willen an die Masse übergeben lassen. Schaue bis zum letzten Bild, um die Architektur deiner eigenen Gefangenschaft zu erkennen.\n\n#DunklePsychologie #PsycheArchive #MenschlichesVerhalten #Unterbewusstsein",
+      "tags": [
+        "dunkle psychologie",
+        "menschliches verhalten",
+        "unterbewusstsein",
+        "kognitive verzerrung",
+        "social proof",
+        "manipulationstaktiken"
+      ],
+      "duration_seconds": 411.58,
+      "youtube_video_id": "BlDYMNGPDDk",
+      "youtube_url": "https://youtu.be/BlDYMNGPDDk",
+      "facebook_video_id": "1174186148323421",
+      "facebook_url": "https://www.facebook.com/1465327796669419/videos/1174186148323421",
+      "publish_at": "2026-12-13T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T22:51:24.463271+00:00"
+    },
+    {
+      "topic": "The Consensus Echo: How Manufactured Social Proof Rewires Moral Autonomy",
+      "language": "en",
+      "mode": "deep_dive",
+      "title": "The Invisible Code That Controls Every Decision You Make",
+      "description": "Step into the shadowy architecture of manufactured reality. In this deep dive, Psyche Archive explores how social proof is weaponized to rewrite moral autonomy, bypassing conscious thought and binding your mind to the invisible consensus echo.\n\nExamine the dark psychology behind modern compliance, mass suggestion, and the cognitive triggers that make you surrender your free will to the crowd. Watch until the final frame to recognize the architecture of your own captivity.\n\n#DarkPsychology #PsycheArchive #HumanBehavior #SubconsciousMind",
+      "tags": [
+        "dark psychology",
+        "human behavior",
+        "subconscious mind",
+        "cognitive bias",
+        "social proof",
+        "manipulation tactics"
+      ],
+      "duration_seconds": 312.65,
+      "youtube_video_id": "J8gYwYMyCEY",
+      "youtube_url": "https://youtu.be/J8gYwYMyCEY",
+      "facebook_video_id": "4785144538475675",
+      "facebook_url": "https://www.facebook.com/1527228733802665/videos/4785144538475675",
+      "publish_at": "2026-12-13T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T22:40:46.613116+00:00"
+    },
+    {
+      "topic": "The Consensus Echo: How Manufactured Social Proof Rewires Moral Autonomy",
+      "language": "es",
+      "mode": "deep_dive",
+      "title": "El código invisible que controla cada decisión que tomas",
+      "description": "Adéntrate en la sombría arquitectura de la realidad manufacturada. En este análisis profundo, Psyche Archive explora cómo se utiliza la prueba social para reescribir la autonomía moral, eludiendo el pensamiento consciente y atando tu mente al invisible eco del consenso.\n\nExamina la psicología oscura detrás del cumplimiento moderno, la sugestión masiva y los detonantes cognitivos que te hacen entregar tu libre albedrío a la multitud. Quédate hasta el último fotograma para reconocer la arquitectura de tu propio cautiverio.\n\n#PsicologiaOscura #PsycheArchive #ComportamientoHumano #MenteSubconciente",
+      "tags": [
+        "psicología oscura",
+        "comportamiento humano",
+        "mente subconsciente",
+        "sesgo cognitivo",
+        "prueba social",
+        "tácticas de manipulación"
+      ],
+      "duration_seconds": 400.51,
+      "youtube_video_id": "kN7mpONA8AQ",
+      "youtube_url": "https://youtu.be/kN7mpONA8AQ",
+      "facebook_video_id": "1635006261269230",
+      "facebook_url": "https://www.facebook.com/1425273207345109/videos/1635006261269230",
+      "publish_at": "2026-12-13T02:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T22:38:07.879910+00:00"
+    },
     {
       "topic": "The Compliance Loop: How Intentional Silence Hijacks Decision-Making",
       "language": "pt",

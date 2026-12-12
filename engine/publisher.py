@@ -42,6 +42,7 @@ class Publisher:
         description: str,
         tags: list[str],
         publish_at_utc: datetime,
+        stagger_index: int = 0,
     ) -> Dict[str, Any]:
         if not self.should_publish_youtube():
             return {"skipped": True, "reason": f"TARGET_PLATFORM={self.target_platform}"}
@@ -64,6 +65,7 @@ class Publisher:
         yt_lang = CHANNELS[lang]["yt_language"]
         spec = FORMAT_SPECS[mode]
         clean_title = title[:95] if not spec.is_short else f"{title[:85]} #Shorts"
+        staggered_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
 
         body = {
             "snippet": {
@@ -76,7 +78,7 @@ class Publisher:
             },
             "status": {
                 "privacyStatus": "private",
-                "publishAt": publish_at_utc.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "publishAt": staggered_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "selfDeclaredMadeForKids": False,
             },
         }
@@ -131,14 +133,14 @@ class Publisher:
         sched_ts = int(scheduled_dt.timestamp())
 
         if spec.is_short:
-            return self._upload_fb_reel(page_id, page_token, video_path, f"{title}\n\n{description}")
+            return self._upload_fb_reel(page_id, page_token, video_path, f"{title}\n\n{description}", sched_ts)
 
         return self._upload_fb_resumable_video(
             page_id, page_token, video_path, title, description, sched_ts
         )
 
     def _upload_fb_reel(
-        self, page_id: str, token: str, video_path: Path, caption: str
+        self, page_id: str, token: str, video_path: Path, caption: str, scheduled_ts: int
     ) -> Dict[str, Any]:
         file_size = video_path.stat().st_size
         start_resp = requests.post(
@@ -169,12 +171,26 @@ class Publisher:
             data={
                 "upload_phase": "finish",
                 "video_id": video_id,
-                "video_state": "PUBLISHED",
+                "video_state": "SCHEDULED",
+                "scheduled_publish_time": str(scheduled_ts),
                 "description": caption[:2000],
                 "access_token": token,
             },
             timeout=60,
         )
+        if fin_resp.status_code != 200:
+            logger.warning("FB Reel SCHEDULED failed (%s), falling back to PUBLISHED", fin_resp.text[:120])
+            fin_resp = requests.post(
+                f"{FB_GRAPH_BASE}/{page_id}/video_reels",
+                data={
+                    "upload_phase": "finish",
+                    "video_id": video_id,
+                    "video_state": "PUBLISHED",
+                    "description": caption[:2000],
+                    "access_token": token,
+                },
+                timeout=60,
+            )
         fin_resp.raise_for_status()
         url = f"https://www.facebook.com/reel/{video_id}"
         return {"video_id": video_id, "url": url}

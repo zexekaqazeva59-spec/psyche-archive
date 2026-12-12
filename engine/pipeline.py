@@ -114,6 +114,7 @@ def process_language(
             description=full_desc,
             tags=localized.get("tags", []),
             publish_at_utc=publish_at_utc,
+            stagger_index=stagger_idx,
         )
 
         fb_res = publisher.publish_facebook(
@@ -246,7 +247,7 @@ def run_pipeline(mode: str = "auto", region: str = "all", forced_topic: str = ""
 
         lines = [
             f"⏰ <b>PRE-SCHEDULED ({region.upper()}) READY!</b>",
-            f"🎯 Launch: {bst_dt.strftime('%I:%M %p BST')} ({publish_at_utc.strftime('%H:%M UTC')})",
+            f"🎯 Launch: {bst_dt.strftime('%I:%M %p BST')} ({publish_at_utc.strftime('%H:%M UTC')}) [+5m stagger]",
             f"✨ {len(ok_results)} Channels Locked & Subtitled!",
             "",
             f"📌 Title: {en_title}",

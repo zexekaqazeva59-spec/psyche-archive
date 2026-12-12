@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Erasure Effect: How Intermittent Validation Rewires Your Brain to Crave Rejection",
+      "normalized_topic": "the erasure effect how intermittent validation rewires your brain to crave rejection",
+      "mode": "short",
+      "created_at": "2026-12-12T07:58:28.181751+00:00"
+    },
+    {
       "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
       "normalized_topic": "the mimic trap how mirroring your worst habits forces psychological dependence",
       "mode": "short",
@@ -52,6 +58,52 @@
     "10216710"
   ],
   "videos": [
+    {
+      "topic": "The Erasure Effect: How Intermittent Validation Rewires Your Brain to Crave Rejection",
+      "language": "ko",
+      "mode": "short",
+      "title": "당신의 뇌가 거절에 집착하는 소름 돋는 이유",
+      "description": "왜 일관 없는 다정함은 끊임없는 학대보다 더 깊이 영혼을 파고들까요? 간헐적 보상의 어두운 메커니즘인 '지워짐 효과(Erasure Effect)'가 어떻게 우리의 무의식을 조종하고 거절을 갈구하게 만드는지 파헤칩니다.\n\n인간의 심리와 인지 편향, 그리고 심리 조작의 흑막을 심층적으로 분석합니다. 당신의 관계 패턴을 돌아보고 댓글로 생각을 남겨주세요.\n\n#다크심리학 #싸이케아카이브 #인간심리 #무의식의비밀",
+      "tags": [
+        "다크 심리학",
+        "인간 행동",
+        "무의식",
+        "인지 편향",
+        "간헐적 보상"
+      ],
+      "duration_seconds": 49.66,
+      "youtube_video_id": "gGln_DxppIY",
+      "youtube_url": "https://www.youtube.com/shorts/gGln_DxppIY",
+      "facebook_video_id": "1107109235734968",
+      "facebook_url": "https://www.facebook.com/reel/1107109235734968",
+      "publish_at": "2026-12-12T11:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T07:58:27.552828+00:00"
+    },
+    {
+      "topic": "The Erasure Effect: How Intermittent Validation Rewires Your Brain to Crave Rejection",
+      "language": "ja",
+      "mode": "short",
+      "title": "なぜあなたの脳は「痛み」を求めてしまうのか",
+      "description": "一貫性のない冷たさが、なぜ定常的な優しさよりも深くあなたを縛りつけるのか？断続的な承認がもたらすダークな心理メカニズムと、「消去効果」が無意識を書き換えて拒絶を追わせる恐怖の真実を暴きます。\n\n人間の行動心理、認知バイアス、そして巧妙な心理操作の罠に深く迫ります。あなた自身のパターンを振り返り、ぜひコメント欄で意見を聞かせてください。\n\n#ダーク心理学 #サイケアーカイブ #人間行動 #潜在意識",
+      "tags": [
+        "ダーク心理学",
+        "人間行動",
+        "潜在意識",
+        "認知バイアス",
+        "断続的承認"
+      ],
+      "duration_seconds": 42.91,
+      "youtube_video_id": "lvJo5DkwAiY",
+      "youtube_url": "https://www.youtube.com/shorts/lvJo5DkwAiY",
+      "facebook_video_id": "1476493517239377",
+      "facebook_url": "https://www.facebook.com/reel/1476493517239377",
+      "publish_at": "2026-12-12T11:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T07:58:11.532939+00:00"
+    },
     {
       "topic": "The Mimic Trap: How Mirroring Your Worst Habits Forces Psychological Dependence",
       "language": "ko",

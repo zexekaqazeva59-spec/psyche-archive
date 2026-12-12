@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Compliance Loop: How Intentional Silence Hijacks Decision-Making",
+      "normalized_topic": "the compliance loop how intentional silence hijacks decisionmaking",
+      "mode": "short",
+      "created_at": "2026-12-12T15:29:28.146301+00:00"
+    },
+    {
       "topic": "The Erasure Effect: How Intermittent Validation Rewires Your Brain to Crave Rejection",
       "normalized_topic": "the erasure effect how intermittent validation rewires your brain to crave rejection",
       "mode": "short",
@@ -55,9 +61,125 @@
     "1913637",
     "9413772",
     "7223300",
-    "10216710"
+    "10216710",
+    "4945658"
   ],
   "videos": [
+    {
+      "topic": "The Compliance Loop: How Intentional Silence Hijacks Decision-Making",
+      "language": "pt",
+      "mode": "short",
+      "title": "O Poder Oculto do Silêncio",
+      "description": "Descobre a arma da psicologia negra conhecida como o ciclo da complacência. Ao instrumentalizar o silêncio intencional, os manipuladores criam um vazio psicológico que força o cérebro humano a entrar em pânico, pensar demais e ceder o controlo sem que uma única palavra seja dita.\n\nMergulha profundamente nos mecanismos subconscientes da pressão social e aprende a reconhecer quando a tua própria tomada de decisão está a ser sequestrada. Subscreve o Psyche Archive para mais segredos de psicologia negra e comportamento humano.\n\n#PsicologiaNegra #PsycheArchive #ComportamentoHumano #ControloMental",
+      "tags": [
+        "psicologia negra",
+        "comportamento humano",
+        "mente subconsciente",
+        "viés cognitivo",
+        "ciclo da complacência"
+      ],
+      "duration_seconds": 41.28,
+      "youtube_video_id": "GsgCUv7h9ms",
+      "youtube_url": "https://www.youtube.com/shorts/GsgCUv7h9ms",
+      "facebook_video_id": "1195856536351184",
+      "facebook_url": "https://www.facebook.com/reel/1195856536351184",
+      "publish_at": "2026-12-12T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T15:29:27.368672+00:00"
+    },
+    {
+      "topic": "The Compliance Loop: How Intentional Silence Hijacks Decision-Making",
+      "language": "fr",
+      "mode": "short",
+      "title": "Pourquoi le silence vous force à obéir",
+      "description": "Découvrez l'arme psychologique sombre connue sous le nom de boucle de conformité. En instrumentalisant le silence intentionnel, les maîtres manipulateurs créent un vide psychologique qui force le cerveau humain à paniquer, à trop réfléchir et à abandonner le contrôle sans qu'un seul mot ne soit prononcé.\n\nPlongez au cœur des mécanismes subconscients de la pression sociale et apprenez à repérer quand votre propre prise de décision est détournée. Abonnez-vous à Psyche Archive pour plus de secrets sur la psychologie noire et le comportement humain.\n\n#PsychologieSombre #PsycheArchive #ComportementHumain #Manipulation",
+      "tags": [
+        "psychologie sombre",
+        "comportement humain",
+        "esprit subconscient",
+        "biais cognitif",
+        "boucle de conformité"
+      ],
+      "duration_seconds": 41.14,
+      "youtube_video_id": "8dKtSyTwwoE",
+      "youtube_url": "https://www.youtube.com/shorts/8dKtSyTwwoE",
+      "facebook_video_id": "4270527429853368",
+      "facebook_url": "https://www.facebook.com/reel/4270527429853368",
+      "publish_at": "2026-12-12T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T15:29:02.985846+00:00"
+    },
+    {
+      "topic": "The Compliance Loop: How Intentional Silence Hijacks Decision-Making",
+      "language": "de",
+      "mode": "short",
+      "title": "Warum Schweigen Menschen dazu bringt, dir zu gehorchen",
+      "description": "Entdecke die dunkle psychologische Waffe der Compliance-Schleife. Durch gezieltes, intentionales Schweigen erzeugen Meistermanipulatoren ein psychologisches Vakuum, das das menschliche Gehirn in Panik versetzt, überdenken lässt und die Kontrolle abgibt – ganz ohne ein einziges Wort.\n\nTauche tief in die unterbewussten Mechanismen des sozialen Drucks ein und lerne zu erkennen, wann deine eigenen Entscheidungen manipuliert werden. Abonniere Psyche Archive für weitere Geheimnisse der dunklen Psychologie und des menschlichen Verhaltens.\n\n#DunklePsychologie #PsycheArchive #MenschlichesVerhalten #Gedankenkontrolle",
+      "tags": [
+        "dunkle psychologie",
+        "menschliches verhalten",
+        "unterbewusstsein",
+        "kognitive verzerrung",
+        "compliance schleife"
+      ],
+      "duration_seconds": 41.26,
+      "youtube_video_id": "wjKzhTduvxs",
+      "youtube_url": "https://www.youtube.com/shorts/wjKzhTduvxs",
+      "facebook_video_id": "2232661794794143",
+      "facebook_url": "https://www.facebook.com/reel/2232661794794143",
+      "publish_at": "2026-12-12T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T15:27:55.490247+00:00"
+    },
+    {
+      "topic": "The Compliance Loop: How Intentional Silence Hijacks Decision-Making",
+      "language": "en",
+      "mode": "short",
+      "title": "Why Silence Forces People To Obey You",
+      "description": "Discover the dark psychological weapon known as the compliance loop. By weaponizing intentional silence, master manipulators create a psychological void that forces the human brain to panic, overthink, and surrender control without a single word being spoken.\n\nDive deep into the subconscious mechanics of social pressure and learn how to recognize when your own decision-making is being hijacked. Subscribe to Psyche Archive for more dark psychology and human behavior secrets.\n\n#DarkPsychology #PsycheArchive #HumanBehavior #MindControl",
+      "tags": [
+        "dark psychology",
+        "human behavior",
+        "subconscious mind",
+        "cognitive bias",
+        "compliance loop"
+      ],
+      "duration_seconds": 31.9,
+      "youtube_video_id": "vEGEPhkI-Aw",
+      "youtube_url": "https://www.youtube.com/shorts/vEGEPhkI-Aw",
+      "facebook_video_id": "2735636953615088",
+      "facebook_url": "https://www.facebook.com/reel/2735636953615088",
+      "publish_at": "2026-12-12T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T15:27:54.822945+00:00"
+    },
+    {
+      "topic": "The Compliance Loop: How Intentional Silence Hijacks Decision-Making",
+      "language": "es",
+      "mode": "short",
+      "title": "Por Qué el Silencio Obliga a la Gente a Obedecerte",
+      "description": "Descubre el oscuro arma psicológica conocido como el bucle de sumisión. Al weaponizar el silencio intencional, los manipuladores expertos crean un vacío psicológico que obliga al cerebro humano a entrar en pánico, sobrepensar y ceder el control sin pronunciar una sola palabra.\n\nSumérgete en los mecanismos subconscientes de la presión social y aprende a reconocer cuándo están secuestrando tu propia toma de decisiones. Suscríbete a Psyche Archive para más secretos de psicología oscura y conducta humana.\n\n#PsicologiaOscura #PsycheArchive #ConductaHumana #ControlMental",
+      "tags": [
+        "psicologia oscura",
+        "conducta humana",
+        "mente subconsciente",
+        "sesgo cognitivo",
+        "bucle de sumision"
+      ],
+      "duration_seconds": 41.4,
+      "youtube_video_id": "veARButgTDs",
+      "youtube_url": "https://www.youtube.com/shorts/veARButgTDs",
+      "facebook_video_id": "1743123233901339",
+      "facebook_url": "https://www.facebook.com/reel/1743123233901339",
+      "publish_at": "2026-12-12T19:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-12T15:27:29.099036+00:00"
+    },
     {
       "topic": "The Erasure Effect: How Intermittent Validation Rewires Your Brain to Crave Rejection",
       "language": "ko",

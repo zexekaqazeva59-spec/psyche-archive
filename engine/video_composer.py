@@ -46,6 +46,8 @@ class VideoComposer:
         lang_offset = sum(ord(c) for c in lang) % 4
 
         clip_files: List[Path] = []
+        fade_d = min(0.35, scene_dur * 0.15)
+        fade_out_st = max(0.1, scene_dur - fade_d)
         for idx, img in enumerate(image_paths):
             clip_out = clip_dir / f"clip_{idx:03d}.mp4"
             zp = self._ken_burns_expr(idx + lang_offset, frames_per_scene, spec.width, spec.height)
@@ -59,7 +61,11 @@ class VideoComposer:
                     str(img),
                     "-vf",
                     f"scale={spec.width}:{spec.height}:force_original_aspect_ratio=increase,"
-                    f"crop={spec.width}:{spec.height},{zp},setsar=1",
+                    f"crop={spec.width}:{spec.height},{zp},"
+                    f"eq=contrast=1.08:brightness=-0.02:saturation=1.06,"
+                    f"vignette=PI/4.5,"
+                    f"fade=t=in:st=0:d={fade_d:.2f},fade=t=out:st={fade_out_st:.2f}:d={fade_d:.2f},"
+                    f"setsar=1",
                     "-t",
                     f"{scene_dur:.3f}",
                     "-r",

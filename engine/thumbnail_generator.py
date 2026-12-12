@@ -52,35 +52,37 @@ class ThumbnailGenerator:
 
             # Dark bottom & left gradient vignette for high-contrast typography
             for y in range(h):
-                alpha = int(195 * (y / h) ** 1.6)
+                alpha = int(210 * (y / h) ** 1.45)
                 draw_ov.line([(0, y), (w, y)], fill=(7, 8, 11, alpha))
-            for x in range(w // 2):
-                alpha = int(140 * (1.0 - (x / (w / 2))))
+            for x in range(int(w * 0.62)):
+                alpha = int(175 * (1.0 - (x / (w * 0.62))))
                 draw_ov.line([(x, 0), (x, h)], fill=(7, 8, 11, alpha))
 
             composed = Image.alpha_composite(base, overlay)
             draw = ImageDraw.Draw(composed)
 
-            # Gold accent bar
-            draw.rectangle([(90, 120), (104, 960)], fill=(212, 175, 55, 255))
+            # Subtle golden cinema frame & left accent bar
+            draw.rectangle([(24, 24), (w - 24, h - 24)], outline=(212, 175, 55, 110), width=3)
+            draw.rectangle([(88, 130), (104, 950)], fill=(212, 175, 55, 255))
 
             # Brand tag
             brand_font = self._load_font(lang, 36)
             brand_label = CHANNELS[lang]["watermark"]
-            draw.text((135, 130), brand_label, font=brand_font, fill=(212, 175, 55, 240))
+            draw.text((138, 135), brand_label, font=brand_font, fill=(212, 175, 55, 245))
 
-            # Bold hook text
+            # Bold high-CTR hook text (last line highlighted in gold for instant eye-catch)
             hook_clean = (hook_text or "THE HIDDEN TRUTH").strip().upper()
-            wrap_width = 12 if lang in ("ja", "ko") else 16
+            wrap_width = 11 if lang in ("ja", "ko") else 14
             lines = textwrap.wrap(hook_clean, width=wrap_width)[:3]
-            hook_font = self._load_font(lang, 118 if len(lines) <= 2 else 96)
+            hook_font = self._load_font(lang, 128 if len(lines) <= 2 else 104)
 
-            y_cursor = 340 if len(lines) <= 2 else 280
-            for line in lines:
-                # Subtle shadow
-                draw.text((140, y_cursor + 6), line, font=hook_font, fill=(0, 0, 0, 220))
-                draw.text((135, y_cursor), line, font=hook_font, fill=(244, 241, 234, 255))
-                y_cursor += 135
+            y_cursor = 320 if len(lines) <= 2 else 260
+            for idx, line in enumerate(lines):
+                is_last = idx == len(lines) - 1 and len(lines) > 1
+                text_color = (212, 175, 55, 255) if is_last else (244, 241, 234, 255)
+                draw.text((144, y_cursor + 7), line, font=hook_font, fill=(0, 0, 0, 235))
+                draw.text((138, y_cursor), line, font=hook_font, fill=text_color)
+                y_cursor += 145
 
             composed.convert("RGB").save(out_path, format="JPEG", quality=94)
         return out_path

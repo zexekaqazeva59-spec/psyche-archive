@@ -52,8 +52,9 @@ async function fetchYouTubeRow(ch, idx, env) {
     const s = item.statistics || {};
     const subs = s.subscriberCount || 0;
     const views = Number(s.viewCount || 0);
+    const hrs = Math.floor(views / 60);
     const copyright = item.status?.longUploadsStatus !== "disallowed" ? "✅ No Copyright" : "⚠️ Check Status";
-    return `${idx + 1}. ${ch.flag} ${ch.label}: ${subs} Subs | ${views} Views | ${copyright}`;
+    return `${idx + 1}. ${ch.flag} ${ch.label}: ${subs} Subs | ${hrs} hrs | ${copyright}`;
   } catch (err) {
     return `${idx + 1}. ${ch.flag} ${ch.label}: ❌ ${err.message}`;
   }

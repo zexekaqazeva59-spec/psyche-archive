@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Invisibility Anchor: How Subconscious Gaze Aversion Destroys Social Authority and Rewires Peripheral Dominance",
+      "normalized_topic": "the invisibility anchor how subconscious gaze aversion destroys social authority and rewires peripheral dominance",
+      "mode": "short",
+      "created_at": "2026-12-13T20:42:17.734208+00:00"
+    },
+    {
       "topic": "The Phantom Consensus: How Manufactured Social Proof Rewires Moral Autonomy in Real Time",
       "normalized_topic": "the phantom consensus how manufactured social proof rewires moral autonomy in real time",
       "mode": "medium",
@@ -258,9 +264,41 @@
     "3348989",
     "326923",
     "699697",
-    "1928727"
+    "1928727",
+    "4741598",
+    "6609820",
+    "273825",
+    "1905801",
+    "1712535",
+    "83550",
+    "5413170",
+    "10102767",
+    "8459167",
+    "6577149"
   ],
   "videos": [
+    {
+      "topic": "The Invisibility Anchor: How Subconscious Gaze Aversion Destroys Social Authority and Rewires Peripheral Dominance",
+      "language": "pt",
+      "mode": "short",
+      "title": "O Parasita Que Rouba Sua Alma Social",
+      "description": "Assista à análise psicológica completa aqui: https://youtu.be/t59tbXekMSg\n\nExiste um parasita psicológico invisível que opera nas sombras do seu subconsciente, mimetizando seus trejeitos para esvaziar gradualmente a sua verdadeira identidade social e dominar suas decisões diárias sem o seu consentimento. Neste corte urgente, revelamos como esse mecanismo de camuflagem neural destrói sua autonomia e subverte sua autoridade social.\n\nPara entender a anatomia completa desse ataque silencioso e descobrir o protocolo definitivo de defesa contra o parasita mental, assista hoje ao vídeo completo disponível no canal.\n\n#ParasitaMental #MimetismoSocial #AnatomiaDoEgo #EngenhariaSubconsciente #DefesaPsicologica",
+      "tags": [
+        "parasita psicologico",
+        "roubo de identidade",
+        "mimetismo social",
+        "psicologia sombria"
+      ],
+      "duration_seconds": 40.75,
+      "youtube_video_id": "cQ6sdK1zdOA",
+      "youtube_url": "https://www.youtube.com/shorts/cQ6sdK1zdOA",
+      "facebook_video_id": "3284657701735437",
+      "facebook_url": "https://www.facebook.com/reel/3284657701735437",
+      "publish_at": "2026-12-14T01:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-13T20:42:18.598709+00:00"
+    },
     {
       "topic": "The Phantom Consensus: How Manufactured Social Proof Rewires Moral Autonomy in Real Time",
       "language": "en",

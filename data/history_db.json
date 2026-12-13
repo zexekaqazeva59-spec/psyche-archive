@@ -214,18 +214,29 @@
     },
     "pt": {
       "topics": [
+        "The Invisibility Anchor: How Subconscious Gaze Aversion Destroys Social Authority and Rewires Peripheral Dominance",
         "The Mimicry Parasite: How Chameleon Behaviors Rewire the Subconscious to Steal Identities"
       ],
       "script_hashes": [
+        "2fcc7f4f562c0730c5b8dddecd61326413f906d41b4640d33ec7ae5aa5cd1050",
         "e3a1d7bcbf676bcce552a28d02d271c9796072017ac1febc66342e61f41b2691"
       ],
       "titles": [
+        "O Parasita Que Rouba Sua Alma Social",
         "O Parasita Psicológico Que Rouba Sua Identidade Sem Você Perceber"
       ],
       "description_sigs": [
+        "existe um parasita psicológico invisível que opera nas sombras do seu subconsciente mimetizando seus trejeitos para esvaziar gradualmente a sua verdadeira identidade social e dominar suas decisões diárias sem o seu consentimento neste corte urgente revelamos como esse mecanismo de camuflagem neural destrói sua autonomia e subverte sua autoridade social para entender a anatomia completa desse ataqu",
         "você já conheceu alguém que espelha cada gesto opinião e paixão sua apenas para perceber que essa pessoa está sugando lentamente a sua essência neste estudo de caso psicológico profundo revelamos a sombria realidade do comportamento camaleão e o parasita de mimetismo que reprograma sua mente subconsciente descubra os sinais comportamentais ocultos os vieses cognitivos e os padrões de influência ve"
       ],
       "hashtag_sets": [
+        [
+          "#ParasitaMental",
+          "#MimetismoSocial",
+          "#AnatomiaDoEgo",
+          "#EngenhariaSubconsciente",
+          "#DefesaPsicologica"
+        ],
         [
           "#EfeitoCamaleao",
           "#RouboDeIdentidade",
@@ -257,6 +268,16 @@
           "youtube_url": "https://youtu.be/t59tbXekMSg",
           "youtube_status": "scheduled",
           "facebook_url": "https://www.facebook.com/1481139475084928/videos/2297151990828923",
+          "facebook_status": "scheduled"
+        },
+        "short_3": {
+          "date_bdt": "2026-12-14",
+          "mode": "short",
+          "title": "O Parasita Que Rouba Sua Alma Social",
+          "publish_utc": "2026-12-14T01:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/cQ6sdK1zdOA",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/3284657701735437",
           "facebook_status": "scheduled"
         }
       }

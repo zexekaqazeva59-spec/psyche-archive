@@ -25,8 +25,9 @@ class ScriptGenerator:
     def _call_json(self, prompt: str, temperature: float = 0.8) -> Dict[str, Any]:
         last_err: Optional[Exception] = None
         for model_name in self.model_candidates:
-            for attempt in range(3):
+            for attempt in range(5):
                 try:
+                    time.sleep(1.2)
                     resp = self.client.models.generate_content(
                         model=model_name,
                         contents=prompt,
@@ -42,10 +43,17 @@ class ScriptGenerator:
                     return json.loads(text)
                 except Exception as exc:
                     last_err = exc
+                    msg = str(exc)
+                    is_rate_or_busy = any(k in msg for k in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE"))
+                    wait_s = 20 * (attempt + 1) if is_rate_or_busy else (2 ** attempt)
                     logger.warning(
-                        "Gemini %s attempt %d failed: %s", model_name, attempt + 1, exc
+                        "Gemini %s attempt %d failed (%s); sleeping %ds",
+                        model_name,
+                        attempt + 1,
+                        msg[:120],
+                        wait_s,
                     )
-                    time.sleep(2 ** attempt)
+                    time.sleep(wait_s)
         raise RuntimeError(f"Gemini generation failed: {last_err}")
 
     def pick_unique_topic(self, mode: str, forbidden_topics: List[str]) -> str:

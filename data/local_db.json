@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Erasure Effect: How Gradual Pronoun Shifts in Daily Speech Signal Complete Psychological Disconnect",
+      "normalized_topic": "the erasure effect how gradual pronoun shifts in daily speech signal complete psychological disconnect",
+      "mode": "short",
+      "created_at": "2026-12-13T19:43:49.752484+00:00"
+    },
+    {
       "topic": "The Mimicry Parasite: How Chameleon Behaviors Rewire the Subconscious to Steal Identities",
       "normalized_topic": "the mimicry parasite how chameleon behaviors rewire the subconscious to steal identities",
       "mode": "medium",
@@ -220,9 +226,42 @@
     "4297600",
     "10345738",
     "1089861",
-    "2060662"
+    "2060662",
+    "2395558",
+    "5096502",
+    "10324870",
+    "4775942",
+    "5144929",
+    "9413771",
+    "315291",
+    "4799250",
+    "8057248",
+    "7853561",
+    "5096532"
   ],
   "videos": [
+    {
+      "topic": "The Erasure Effect: How Gradual Pronoun Shifts in Daily Speech Signal Complete Psychological Disconnect",
+      "language": "es",
+      "mode": "short",
+      "title": "El Efecto Borrado: La Señal Verbal de que Ya Te Dejó",
+      "description": "Mira el análisis psicológico completo aquí: https://youtu.be/B59fX-uGWKY\n\nEl cambio gradual en la forma de hablar de una persona revela el distanciamiento psicológico mucho antes de que ocurra la ruptura física. Cuando el pronombre 'nosotros' desaparece sutilmente del vocabulario cotidiano, el cerebro ya está ejecutando una desconexión previa y preparando el terreno para el abandono definitivo.\n\nEn el episodio completo de hoy exploramos la psicología detrás de la retirada silenciosa, desglosando los patrones lingüísticos y comportamentales inconscientes que delatan a quien se ha ido mentalmente meses antes de pronunciar el adiós.\n\n#EfectoBorrado #RetiradaSilenciosa #PatronesDelLenguaje #DistanciamientoMental #PsicologiaDelLenguaje",
+      "tags": [
+        "efecto borrado",
+        "retirada silenciosa",
+        "lenguaje del desamor",
+        "psicologia de pareja"
+      ],
+      "duration_seconds": 40.87,
+      "youtube_video_id": "iDIEFzIxJf0",
+      "youtube_url": "https://www.youtube.com/shorts/iDIEFzIxJf0",
+      "facebook_video_id": "1221323700325679",
+      "facebook_url": "https://www.facebook.com/reel/1221323700325679",
+      "publish_at": "2026-12-14T00:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-13T19:43:50.969017+00:00"
+    },
     {
       "topic": "The Mimicry Parasite: How Chameleon Behaviors Rewire the Subconscious to Steal Identities",
       "language": "pt",

@@ -42,22 +42,33 @@
     },
     "es": {
       "topics": [
+        "The Erasure Effect: How Gradual Pronoun Shifts in Daily Speech Signal Complete Psychological Disconnect",
         "The Quiet Exit: Decoding the Behavioral Markers of Anticipatory Grief and Emotional Detachment Before a Relationship Ends",
         "The Mirror Trap: How Mimicking Micro-Postures Induces Forced Compliance Without Consent"
       ],
       "script_hashes": [
+        "3db1cb59ccdf3f056fb2179de4faeaeb511ea8f099b351f3030223fce3afe763",
         "d7c4b553c26dcee13601f0988169fbd68bee832282501180c1def90ae535dc4f",
         "66eecfa434933fa5828387c97f4b48988a2dfcbcdf3cdb57548f55ed7cb1c2f0"
       ],
       "titles": [
+        "El Efecto Borrado: La Señal Verbal de que Ya Te Dejó",
         "Se fue meses antes: la psicología oculta de la retirada silenciosa",
         "Ley #01 (Parte 1/5): La Trampa del Espejo"
       ],
       "description_sigs": [
+        "el cambio gradual en la forma de hablar de una persona revela el distanciamiento psicológico mucho antes de que ocurra la ruptura física cuando el pronombre nosotros desaparece sutilmente del vocabulario cotidiano el cerebro ya está ejecutando una desconexión previa y preparando el terreno para el abandono definitivo en el episodio completo de hoy exploramos la psicología detrás de la retirada sil",
         "alguna vez te has preguntado por qué alguien parece completamente indiferente cuando una relación termina en este análisis profundo decodificamos los mecanismos subconscientes del desapego emocional y el duelo anticipado descubre los marcadores conductuales ocultos que demuestran que una persona se rindió meses antes de hacer las maletas explora las cuatro fases psicológicas de la ruptura silencio",
         "descubre el mecanismo oculto detrás de la sincronización inconsciente de micro posturas una táctica de influencia oscura que hackea el cerebro humano para forzar la sumisión sin que la víctima lo note en este primer episodio de nuestra serie exclusiva analizamos cómo el reflejo corporal anula el pensamiento crítico preparando el terreno para el siguiente nivel de control mental que revelaremos en "
       ],
       "hashtag_sets": [
+        [
+          "#EfectoBorrado",
+          "#RetiradaSilenciosa",
+          "#PatronesDelLenguaje",
+          "#DistanciamientoMental",
+          "#PsicologiaDelLenguaje"
+        ],
         [
           "#DueloAnticipado",
           "#DesapegoEmocional",
@@ -106,6 +117,16 @@
           "youtube_url": "https://youtu.be/B59fX-uGWKY",
           "youtube_status": "scheduled",
           "facebook_url": "https://www.facebook.com/1425273207345109/videos/1846506936474548",
+          "facebook_status": "scheduled"
+        },
+        "short_3": {
+          "date_bdt": "2026-12-14",
+          "mode": "short",
+          "title": "El Efecto Borrado: La Señal Verbal de que Ya Te Dejó",
+          "publish_utc": "2026-12-14T00:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/iDIEFzIxJf0",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/1221323700325679",
           "facebook_status": "scheduled"
         }
       }

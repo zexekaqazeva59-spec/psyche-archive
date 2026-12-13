@@ -141,10 +141,11 @@ def determine_auto_mode_and_region(now_utc: Optional[datetime] = None) -> tuple[
     if 12 <= hour < 19:
         return "short", "west"
 
-    # Night Mega Slot (19:00 - 03:59 UTC)
-    if weekday in (1, 3):  # Tuesday, Thursday
+    # Night Mega Slot (19:00 - 03:59 UTC): map post-midnight jitter back to the evening slot day
+    effective_weekday = weekday if hour >= 19 else (now - timedelta(days=1)).weekday()
+    if effective_weekday in (1, 3):  # Tuesday, Thursday
         return "medium", "all"
-    if weekday == 5:  # Saturday
+    if effective_weekday == 5:  # Saturday
         return "deep_dive", "all"
     return "short", "all"
 

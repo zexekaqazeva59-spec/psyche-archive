@@ -42,7 +42,7 @@ def _split_text_sentence_safe(text: str, max_chars: int = 2400) -> List[str]:
 
 
 def _format_rate(pct: int) -> str:
-    pct = max(-18, min(22, pct))
+    pct = max(-24, min(25, pct))
     return f"+{pct}%" if pct >= 0 else f"{pct}%"
 
 
@@ -198,7 +198,7 @@ class VoiceSynthesizer:
         if duration_s > 0:
             if duration_s > spec.max_duration:
                 needed_pct = int(round(((duration_s / spec.max_duration) - 1.0) * 100.0)) + 2
-                rate_pct = min(22, max(4, needed_pct))
+                rate_pct = min(25, max(4, needed_pct))
                 logger.info(
                     "[%s] Voiceover %.1fs > max %ds. Recalibrating rate to %s",
                     lang,
@@ -213,7 +213,7 @@ class VoiceSynthesizer:
                 )
             elif duration_s < spec.min_duration:
                 needed_pct = -int(round((1.0 - (duration_s / spec.min_duration)) * 100.0)) - 2
-                rate_pct = max(-18, min(-4, needed_pct))
+                rate_pct = max(-24, min(-4, needed_pct))
                 logger.info(
                     "[%s] Voiceover %.1fs < min %ds. Recalibrating rate to %s",
                     lang,

@@ -244,14 +244,20 @@ def run_pipeline(mode: str = "auto", region: str = "all", forced_topic: str = ""
         ok_results = [r for r in results if r["status"] == "ok"]
         en_title = next((r.get("title") for r in ok_results if r["language"] == "en"), None) or master_script.get("title", topic)
         avg_dur = round(sum(r.get("duration", 0) for r in ok_results) / max(1, len(ok_results)), 1)
+        if avg_dur >= 60:
+            dur_display = f"{int(avg_dur // 60)} min {int(avg_dur % 60):02d}s"
+        else:
+            dur_display = f"{avg_dur}s"
+
+        mode_label = {"short": "SHORTS", "medium": "MEDIUM (8-12m)", "deep_dive": "DEEP-DIVE (30-40m)"}.get(mode, mode.upper())
 
         lines = [
-            f"⏰ <b>PRE-SCHEDULED ({region.upper()}) READY!</b>",
+            f"⏰ <b>PRE-SCHEDULED ({region.upper()} | {mode_label}) READY!</b>",
             f"🎯 Launch: {bst_dt.strftime('%I:%M %p BST')} ({publish_at_utc.strftime('%H:%M UTC')}) [+5m stagger]",
             f"✨ {len(ok_results)} Channels Locked & Subtitled!",
             "",
             f"📌 Title: {en_title}",
-            f"⏱️ Duration: {avg_dur}s",
+            f"⏱️ Duration: {dur_display}",
             f"🏷️ Topic: {topic}",
             "",
         ]

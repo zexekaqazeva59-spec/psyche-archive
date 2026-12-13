@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Default Fallacy: How Controlled Friction Rewires Your Brain into Total Subservience",
+      "normalized_topic": "the default fallacy how controlled friction rewires your brain into total subservience",
+      "mode": "short",
+      "created_at": "2026-12-13T08:20:46.421151+00:00"
+    },
+    {
       "topic": "The Shadow Ledger: How Unconscious Debt Mechanics Hijack Human Reciprocity",
       "normalized_topic": "the shadow ledger how unconscious debt mechanics hijack human reciprocity",
       "mode": "deep_dive",
@@ -129,6 +135,50 @@
     "458842"
   ],
   "videos": [
+    {
+      "topic": "The Default Fallacy: How Controlled Friction Rewires Your Brain into Total Subservience",
+      "language": "ko",
+      "mode": "short",
+      "title": "당신의 뇌가 순종을 갈망하는 이유",
+      "description": "모든 것이 편안해지는 그 순간, 왜 당신은 통제권을 넘겨버릴까요? '기본값의 오류'가 작동하는 어두운 메커니즘을 파헤치고, 통제된 마찰력이 어떻게 당신의 무의식을 완전한 복종으로 길들이는지 밝혀냅니다.\n\n어두운 심리학, 인지 편향, 그리고 매일의 선택을 조종하는 숨겨진 조작 전술 속으로 깊이 들어가 보세요. 인간 심리에 대한 더 많은 시네마틱 통찰을 위해 사이키 아카이브를 구독하세요.\n\n#다크심리학 #사이키아카이브 #인간행동 #무의식",
+      "tags": [
+        "다크 심리학",
+        "인간 행동",
+        "무의식",
+        "인지 편향"
+      ],
+      "duration_seconds": 49.2,
+      "youtube_video_id": "iNqYwmAl-ZM",
+      "youtube_url": "https://www.youtube.com/shorts/iNqYwmAl-ZM",
+      "facebook_video_id": "4565221703721452",
+      "facebook_url": "https://www.facebook.com/reel/4565221703721452",
+      "publish_at": "2026-12-13T11:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-13T08:20:45.700412+00:00"
+    },
+    {
+      "topic": "The Default Fallacy: How Controlled Friction Rewires Your Brain into Total Subservience",
+      "language": "ja",
+      "mode": "short",
+      "title": "なぜあなたの脳は「従属」を選んでしまうのか",
+      "description": "なぜ、楽な道を選んだ瞬間、あなたは誰かの支配下に置かれるのか？「デフォルトの錯誤」がもたらす闇のメカニズムと、コントロールされた摩擦が心を従属へと書き換える恐怖の真実を暴く。\n\nダーク心理学、認知バイアス、そして日常の選択を操る隠された操作戦術の深層へようこそ。人間の深層心理に迫るシネマティックな洞察をお届けする「Psyche Archive 日本語版」のチャンネル登録をお願いします。\n\n#ダーク心理学 #PsycheArchive #人間行動 #潜在意識",
+      "tags": [
+        "ダーク心理学",
+        "人間行動",
+        "潜在意識",
+        "認知バイアス"
+      ],
+      "duration_seconds": 47.69,
+      "youtube_video_id": "azOVr-cJNKQ",
+      "youtube_url": "https://www.youtube.com/shorts/azOVr-cJNKQ",
+      "facebook_video_id": "1015503917877436",
+      "facebook_url": "https://www.facebook.com/reel/1015503917877436",
+      "publish_at": "2026-12-13T11:30:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-13T08:20:39.781110+00:00"
+    },
     {
       "topic": "The Shadow Ledger: How Unconscious Debt Mechanics Hijack Human Reciprocity",
       "language": "ko",

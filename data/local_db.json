@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Mimicry Parasite: How Chameleon Behaviors Rewire the Subconscious to Steal Identities",
+      "normalized_topic": "the mimicry parasite how chameleon behaviors rewire the subconscious to steal identities",
+      "mode": "medium",
+      "created_at": "2026-12-13T18:40:36.939290+00:00"
+    },
+    {
       "topic": "The Compliance Siphon: How Intermittent Validation Traps the Subconscious Mind",
       "normalized_topic": "the compliance siphon how intermittent validation traps the subconscious mind",
       "mode": "short",
@@ -190,9 +196,58 @@
     "1869594",
     "8509281",
     "2260706",
-    "5446525"
+    "5446525",
+    "486583",
+    "6947342",
+    "1483681",
+    "1549096",
+    "4145069",
+    "6058990",
+    "7660302",
+    "9536049",
+    "9599968",
+    "9263545",
+    "195270",
+    "1883840",
+    "2390185",
+    "4276025",
+    "1593878",
+    "5243948",
+    "824558",
+    "5031117",
+    "5344157",
+    "5166361",
+    "4297600",
+    "10345738",
+    "1089861",
+    "2060662"
   ],
   "videos": [
+    {
+      "topic": "The Mimicry Parasite: How Chameleon Behaviors Rewire the Subconscious to Steal Identities",
+      "language": "pt",
+      "mode": "medium",
+      "title": "O Parasita Psicológico Que Rouba Sua Identidade Sem Você Perceber",
+      "description": "Você já conheceu alguém que espelha cada gesto, opinião e paixão sua, apenas para perceber que essa pessoa está sugando lentamente a sua essência? Neste estudo de caso psicológico profundo, revelamos a sombria realidade do comportamento camaleão e o parasita de mimetismo que reprograma sua mente subconsciente.\n\nDescubra os sinais comportamentais ocultos, os vieses cognitivos e os padrões de influência velada usados por predadores sociais para sequestrar identidades. Assista até o Capítulo 4 para aprender o mecanismo de defesa psicológico essencial para proteger seu eu autêntico.\n\n#EfeitoCamaleao #RouboDeIdentidade #PsicologiaSombria #ControleSubconsciente #PredadoresSociais",
+      "tags": [
+        "psicologia sombria",
+        "comportamento humano",
+        "mente subconsciente",
+        "viés cognitivo",
+        "influência social",
+        "manipulação mental",
+        "parasita psicológico"
+      ],
+      "duration_seconds": 698.83,
+      "youtube_video_id": "t59tbXekMSg",
+      "youtube_url": "https://youtu.be/t59tbXekMSg",
+      "facebook_video_id": "2297151990828923",
+      "facebook_url": "https://www.facebook.com/1481139475084928/videos/2297151990828923",
+      "publish_at": "2026-12-13T23:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-13T18:40:38.205525+00:00"
+    },
     {
       "topic": "The Compliance Siphon: How Intermittent Validation Traps the Subconscious Mind",
       "language": "en",

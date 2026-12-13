@@ -160,15 +160,53 @@
       }
     },
     "pt": {
-      "topics": [],
-      "script_hashes": [],
-      "titles": [],
-      "description_sigs": [],
-      "hashtag_sets": [],
+      "topics": [
+        "The Mimicry Parasite: How Chameleon Behaviors Rewire the Subconscious to Steal Identities"
+      ],
+      "script_hashes": [
+        "e3a1d7bcbf676bcce552a28d02d271c9796072017ac1febc66342e61f41b2691"
+      ],
+      "titles": [
+        "O Parasita Psicológico Que Rouba Sua Identidade Sem Você Perceber"
+      ],
+      "description_sigs": [
+        "você já conheceu alguém que espelha cada gesto opinião e paixão sua apenas para perceber que essa pessoa está sugando lentamente a sua essência neste estudo de caso psicológico profundo revelamos a sombria realidade do comportamento camaleão e o parasita de mimetismo que reprograma sua mente subconsciente descubra os sinais comportamentais ocultos os vieses cognitivos e os padrões de influência ve"
+      ],
+      "hashtag_sets": [
+        [
+          "#EfeitoCamaleao",
+          "#RouboDeIdentidade",
+          "#PsicologiaSombria",
+          "#ControleSubconsciente",
+          "#PredadoresSociais"
+        ]
+      ],
       "series_counter": 1,
       "series_theme": "As 5 Leis Silenciosas da Persuasão Sombria",
-      "daily_long_videos": {},
-      "slot_status": {}
+      "daily_long_videos": {
+        "2026-12-14": {
+          "mode": "medium",
+          "title": "O Parasita Psicológico Que Rouba Sua Identidade Sem Você Perceber",
+          "topic": "The Mimicry Parasite: How Chameleon Behaviors Rewire the Subconscious to Steal Identities",
+          "youtube_video_id": "t59tbXekMSg",
+          "youtube_url": "https://youtu.be/t59tbXekMSg",
+          "facebook_video_id": "2297151990828923",
+          "facebook_url": "https://www.facebook.com/1481139475084928/videos/2297151990828923",
+          "publish_utc": "2026-12-13T23:20:00+00:00"
+        }
+      },
+      "slot_status": {
+        "long": {
+          "date_bdt": "2026-12-14",
+          "mode": "medium",
+          "title": "O Parasita Psicológico Que Rouba Sua Identidade Sem Você Perceber",
+          "publish_utc": "2026-12-13T23:20:00+00:00",
+          "youtube_url": "https://youtu.be/t59tbXekMSg",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/1481139475084928/videos/2297151990828923",
+          "facebook_status": "scheduled"
+        }
+      }
     },
     "ja": {
       "topics": [],

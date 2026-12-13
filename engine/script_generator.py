@@ -1,4 +1,4 @@
-"""Gemini-powered Dark Psychology script generator with multi-chapter long-form engine."""
+"""Gemini-powered Dark Psychology script generator with 5-part series, funnel, and uniqueness engine."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from google import genai
 from google.genai import types
 
 from engine.config import CHANNELS, FORMAT_SPECS, logger
+from engine.history import HistoryManager
 
 
 class ScriptGenerator:
@@ -56,69 +57,143 @@ class ScriptGenerator:
                     time.sleep(wait_s)
         raise RuntimeError(f"Gemini generation failed: {last_err}")
 
-    def pick_unique_topic(self, mode: str, forbidden_topics: List[str]) -> str:
+    def pick_unique_topic(
+        self,
+        mode: str,
+        forbidden_topics: List[str],
+        history: Optional[HistoryManager] = None,
+        lang: str = "en",
+        series_context: str = "",
+    ) -> str:
         spec = FORMAT_SPECS[mode]
-        forbidden_block = "\n".join(f"- {t}" for t in forbidden_topics[:150]) or "- (none yet)"
-        prompt = f"""
-You are the chief creative director for "Psyche Archive", a suspenseful documentary channel about:
-Dark Psychology, Human Behavior, Subconscious Mind, Body Language Secrets, Cognitive Biases, and Manipulation Tactics.
+        forbidden_block = "\n".join(f"- {t}" for t in forbidden_topics[:180]) or "- (none yet)"
+        series_hint = f"\nSeries Context: {series_context}" if series_context else ""
 
-Generate ONE completely original, high-retention video topic suitable for a {mode} ({spec.min_duration}-{spec.max_duration}s) documentary.
+        for attempt in range(4):
+            prompt = f"""
+You are the chief creative director for "Psyche Archive", a suspenseful documentary channel about:
+Dark Psychology, Subconscious Behavior, Cognitive Biases, Body Language Secrets, and Social Influence.
+
+Generate ONE completely original, high-retention video topic suitable for a {mode} ({spec.min_duration}-{spec.max_duration}s) documentary.{series_hint}
 Rules:
 1. Must be gripping, curiosity-inducing, and deeply psychological (not generic self-help fluff).
-2. Must NOT overlap with or repeat any topic in the Forbidden List below.
+2. Must be <65% similar to ANY topic in the Forbidden List below (use a completely fresh angle, mechanism, or psychological law).
 3. Must work 100% faceless (abstract psychology, silhouettes, shadows, behavioral patterns).
 
-Forbidden List (DO NOT USE OR PARAPHRASE):
+Forbidden List (DO NOT REPEAT OR CLOSELY PARAPHRASE):
 {forbidden_block}
 
 Return ONLY valid JSON:
 {{"topic": "Your unique topic title in English"}}
 """
-        data = self._call_json(prompt, temperature=0.9)
-        topic = str(data.get("topic", "")).strip()
-        if not topic:
-            raise ValueError("Gemini returned empty topic.")
-        return topic
+            data = self._call_json(prompt, temperature=0.92)
+            topic = str(data.get("topic", "")).strip()
+            if not topic:
+                continue
+            if history is not None:
+                ok, reason = history.check_uniqueness(lang, topic, topic, "", [])
+                if not ok:
+                    logger.warning("[%s] Rejected candidate topic (%s); regenerating...", lang, reason)
+                    forbidden_block += f"\n- {topic}"
+                    continue
+            return topic
+        raise ValueError("Failed to generate a unique topic after retries.")
 
-    def _generate_short_master(self, topic: str) -> Dict[str, Any]:
+    def _build_dynamic_hashtags_rule(self, used_sets: List[List[str]], lang_name: str) -> str:
+        banned_examples = ", ".join(" ".join(s[:4]) for s in used_sets[:8]) or "none"
+        return (
+            f"Generate 5 fresh, video-specific hashtags in {lang_name} tied directly to this exact topic/bias/law. "
+            f"NEVER reuse static generic sets or copy these recent sets: [{banned_examples}]."
+        )
+
+    def _generate_short_script(
+        self,
+        topic: str,
+        lang: str,
+        slot_type: str,
+        history: HistoryManager,
+        long_video_info: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        ch = CHANNELS[lang]
         spec = FORMAT_SPECS["short"]
+        part, theme = history.get_series_state(lang)
+        next_part = 1 if part >= 5 else part + 1
+        badge_fmt = ch.get("series_badge_fmt", "PART {part}/5")
+        badge_text = badge_fmt.format(part=part)
+        series_title_tag = ch.get("series_title_fmt", "Law #{part:02d} (Part {part}/5)").format(part=part)
+        used_tags = history.get_used_hashtag_sets(lang)
+        hashtag_rule = self._build_dynamic_hashtags_rule(used_tags, ch["name"])
+
+        if slot_type == "short_3" and long_video_info:
+            long_title = long_video_info.get("title", topic)
+            long_mode_label = "30-40 minute deep-dive documentary" if long_video_info.get("mode") == "deep_dive" else "8-12 minute psychological case study"
+            series_badge = badge_fmt.format(part=part)
+            funnel_instructions = f"""
+ROLE: This is Daily Short #3 — a HIGH-TENSION CLIFFHANGER TEASER Funnel tied directly to TODAY'S FULL VIDEO:
+Full Video Title: "{long_title}" ({long_mode_label})
+Topic Core: "{long_video_info.get('topic', topic)}"
+
+STRUCTURE:
+- First 3 seconds: Shocking psychological pattern-interrupt or bold truth exposing the hidden danger inside "{long_title}".
+- Middle (10-12 fast visual cuts, ~2.5-3.5s per scene): Reveal the disturbing surface clue, escalating suspense.
+- Final 2 seconds: End on a sharp, unresolved curiosity cliffhanger telling the viewer that the full psychological breakdown / defense protocol is waiting in today's full episode (NEVER say generic "like and subscribe"!).
+- Title MUST be a native {ch['name']} curiosity-gap hook (max 70 chars) connecting to the full breakdown.
+"""
+        else:
+            series_badge = badge_text
+            funnel_instructions = f"""
+ROLE: This is Episode {part}/5 of a numbered 5-part mini-series ("{theme}") in native {ch['name']}.
+SERIES BADGE: "{badge_text}" | SERIES TAG FOR TITLE: "{series_title_tag}"
+
+STRUCTURE:
+- Title MUST natively integrate "{series_title_tag}" (max 75 chars total).
+- First 3 seconds (Scene 1): Open IMMEDIATELY with a psychological pattern-interrupt or unsettling behavioral truth (ZERO greetings, ZERO "welcome back").
+- Middle (10-12 fast visual scenes, 2.5-3.5s per scene): Unpack this specific psychological law/manipulation tactic with razor-sharp precision.
+- Final 2 seconds (Last scene): End with a 2-second curiosity cliffhanger CTA teasing Episode {next_part}/5 (e.g., teasing the even darker counter-tactic revealed in Part {next_part}/5). STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
+"""
+
         prompt = f"""
-You are writing for "Psyche Archive", a dark, cinematic, suspenseful documentary channel on Dark Psychology, Human Behavior, Subconscious Mind, Body Language Secrets, Cognitive Biases, and Manipulation Tactics.
+You are a native {ch['name']} master documentary writer for "{ch['brand_name']}" (Dark Psychology, Subconscious Behavior, Cognitive Biases, Body Language Secrets, Social Influence).
+Target Language: {ch['name']} (write 100% natively in {ch['name']}, EXCEPT visual_prompt and pixabay_query which must be in English).
 
 Topic: "{topic}"
-Format: short ({spec.min_duration}-{spec.max_duration} seconds)
-Target total narration word count: {spec.target_words_min} to {spec.target_words_max} words.
-Target scene count: {spec.scenes_min} to {spec.scenes_max} scenes.
+Format: Short ({spec.min_duration}-{spec.max_duration} seconds, STRICTLY 82-98 spoken words total so voiceover stays ~30-38s!).
+Scene count: 10 to 12 fast-paced scenes (~2.5-3.5s each).
 
-STRICT VISUAL & STYLE RULES:
-- 100% FACELESS: NEVER describe clear human faces, close-up eyes/mouths, real celebrities, or copyrighted movies.
-- Use ONLY mysterious dark silhouettes, dramatic shadows, abstract psychological art, obsidian/gold minimalist geometry, chess/mirror/labyrinth/neural metaphors, misty corridors, or moody atmospheric scenes.
-- Tone: Suspenseful, calm, authoritative, hypnotic documentary narration. For Shorts, the VERY FIRST sentence (first 2 seconds) MUST be an instant shocking psychological hook or pattern-interrupt question—NO slow greetings or intros. Keep every scene punchy for high retention until the final second.
+{funnel_instructions}
+
+STRICT RULES:
+- 100% FACELESS visual prompts: silhouettes, obsidian/gold shadows, geometric metaphors, mirrors, chessboards, foggy corridors—NO real human faces.
+- {hashtag_rule}
+- Write a unique 2-paragraph SEO description in {ch['name']} specific to this exact story (never boilerplate).
 - Each scene's "sfx_mood" must be one of: "space", "rain", "wind", "ocean", "whoosh".
 
 Return ONLY valid JSON:
 {{
   "topic": "{topic}",
-  "title": "High-CTR curiosity title (max 75 chars)",
-  "thumbnail_hook": "2-4 bold uppercase words for thumbnail",
-  "description": "Engaging 2-paragraph SEO description with call to reflection",
-  "hashtags": ["#DarkPsychology", "#PsycheArchive", "#HumanBehavior"],
-  "tags": ["dark psychology", "human behavior", "subconscious mind", "cognitive bias"],
+  "series_badge": "{series_badge}",
+  "series_part": {part},
+  "title": "Native localized title...",
+  "thumbnail_hook": "2-4 bold uppercase words in {ch['name']}",
+  "description": "Unique 2-paragraph native description...",
+  "hashtags": ["#SpecificTag1", "#SpecificTag2", "#SpecificTag3", "#SpecificTag4", "#SpecificTag5"],
+  "tags": ["native keyword 1", "native keyword 2", "native keyword 3", "native keyword 4"],
   "scenes": [
     {{
       "scene_number": 1,
-      "narration": "Spoken narration text for this scene...",
-      "visual_prompt": "Dark minimalist cinematic silhouette standing before a towering golden geometric monolith in obsidian fog, dramatic rim lighting, no face visible",
+      "narration": "Punchy native {ch['name']} narration...",
+      "visual_prompt": "Dark minimalist cinematic silhouette in obsidian corridor, warm gold rim light, no face visible",
       "pixabay_query": "dark silhouette shadow mist",
-      "sfx_mood": "space"
+      "sfx_mood": "whoosh"
     }}
   ]
 }}
 """
-        data = self._call_json(prompt, temperature=0.75)
+        data = self._call_json(prompt, temperature=0.78)
         if not data.get("scenes"):
-            raise ValueError("Master short script returned zero scenes.")
+            raise ValueError(f"Short script for {lang}/{slot_type} returned zero scenes.")
+        data.setdefault("series_badge", series_badge)
+        data.setdefault("series_part", part)
         return data
 
     def _generate_chapter_scenes(
@@ -131,31 +206,36 @@ Return ONLY valid JSON:
         scenes_per_chapter: int,
         words_per_scene: int,
         start_scene_num: int,
+        mode: str,
     ) -> List[Dict[str, Any]]:
         target_ch_words = scenes_per_chapter * words_per_scene
         intro_rule = (
-            "Open with an unforgettable, chilling 20-second psychological hook that pulls the listener straight into the hidden truth."
+            "Open with an unforgettable, chilling 20-second psychological pattern-interrupt hook that pulls the listener straight into the hidden truth."
             if chapter_num == 1
-            else f"Seamlessly continue from the previous chapter into Chapter {chapter_num} without greeting or restarting."
+            else (
+                f"Start Chapter {chapter_num} with a psychological RE-HOOK (an unsettling question or paradox that resets viewer attention at this 4-5 minute milestone) and continue seamlessly without greetings."
+                if mode == "deep_dive"
+                else f"Seamlessly continue into Chapter {chapter_num} with a fresh tension hook."
+            )
         )
         outro_rule = (
             "End with a haunting, thought-provoking closing psychological insight."
             if chapter_num == total_chapters
-            else "End with an open curiosity bridge pulling the viewer into the next chapter."
+            else "End with an open curiosity cliffhanger pulling the viewer into the next chapter."
         )
 
         prompt = f"""
-You are writing Chapter {chapter_num} of {total_chapters} for a long-form "Psyche Archive" Dark Psychology documentary.
+You are writing Chapter {chapter_num} of {total_chapters} for a "{mode}" "Psyche Archive" Dark Psychology documentary.
 Main Topic: "{topic}"
 Chapter Title: "{chapter_title}"
 Chapter Focus: {chapter_focus}
 
-CRITICAL LENGTH REQUIREMENT:
+CRITICAL LENGTH & RETENTION REQUIREMENTS:
 - Write EXACTLY {scenes_per_chapter} scenes (scene_number {start_scene_num} to {start_scene_num + scenes_per_chapter - 1}).
-- Each scene's "narration" MUST be {words_per_scene - 10} to {words_per_scene + 15} spoken words (about {target_ch_words} words total for this chapter). DO NOT write short 1-sentence summaries—write rich, deeply immersive, storytelling psychological analysis with vivid case-study examples, behavioral breakdowns, and suspenseful pacing.
+- Each scene's "narration" MUST be {words_per_scene - 10} to {words_per_scene + 15} spoken words (about {target_ch_words} words total for this chapter). Write deeply immersive storytelling psychological analysis, case-study dynamics, and behavioral breakdowns.
 - {intro_rule}
 - {outro_rule}
-- 100% FACELESS visual prompts: only silhouettes, shadows, obsidian/gold minimalist geometry, mirrors, chessboards, labyrinths, foggy architecture—NO real human faces.
+- 100% FACELESS visual prompts: silhouettes, shadows, obsidian/gold minimalist geometry, mirrors, chessboards, labyrinths—NO real human faces.
 - Each "sfx_mood" must be one of: "space", "rain", "wind", "ocean", "whoosh".
 
 Return ONLY valid JSON:
@@ -177,30 +257,38 @@ Return ONLY valid JSON:
             sc["scene_number"] = start_scene_num + offset
         return scenes
 
-    def generate_master_script(self, topic: str, mode: str) -> Dict[str, Any]:
-        if mode == "short":
-            return self._generate_short_master(topic)
-
+    def generate_long_master(self, topic: str, mode: str, history: HistoryManager, lang: str = "en") -> Dict[str, Any]:
         spec = FORMAT_SPECS[mode]
         num_chapters = 4 if mode == "medium" else 10
         scenes_per_ch = 6 if mode == "medium" else 5
-        words_per_scene = 72 if mode == "medium" else 108  # ~1728 words (medium) / ~5400 words (deep_dive)
+        words_per_scene = 72 if mode == "medium" else 108
+
+        style_hint = (
+            "an 8-12 minute high-retention psychological case-study video"
+            if mode == "medium"
+            else "a 30-40 minute mega deep-dive psychological documentary with re-hooks every 4-5 minutes"
+        )
+        used_tags = history.get_used_hashtag_sets(lang)
+        hashtag_rule = self._build_dynamic_hashtags_rule(used_tags, "English")
 
         outline_prompt = f"""
-You are planning a {spec.min_duration // 60}-{spec.max_duration // 60} minute "Psyche Archive" Dark Psychology documentary on:
+You are planning {style_hint} for "Psyche Archive" on:
 "{topic}"
 
-Create high-CTR YouTube/Facebook metadata AND a {num_chapters}-chapter documentary outline.
-Each chapter must cover a distinct psychological layer, cognitive mechanism, covert manipulation pattern, or real-world behavioral dynamic.
+Create high-CTR curiosity-gap YouTube/Facebook metadata AND a {num_chapters}-chapter documentary outline.
+Each chapter must explore a distinct psychological mechanism, hidden behavioral tell, cognitive bias, or covert influence pattern.
+- "title": High-CTR curiosity-gap title (max 75 chars)
+- "thumbnail_hook": 2-4 high-contrast uppercase words creating an irresistible curiosity gap
+- {hashtag_rule}
 
 Return ONLY valid JSON:
 {{
   "topic": "{topic}",
-  "title": "High-CTR curiosity documentary title (max 75 chars)",
-  "thumbnail_hook": "2-4 bold uppercase words for thumbnail",
+  "title": "High-CTR curiosity-gap title...",
+  "thumbnail_hook": "2-4 BOLD WORDS",
   "description": "Engaging 2-paragraph SEO description with chapter curiosity hooks",
-  "hashtags": ["#DarkPsychology", "#PsycheArchive", "#HumanBehavior"],
-  "tags": ["dark psychology", "human behavior", "subconscious mind", "cognitive bias", "manipulation tactics"],
+  "hashtags": ["#Tag1", "#Tag2", "#Tag3", "#Tag4", "#Tag5"],
+  "tags": ["dark psychology", "human behavior", "subconscious mind", "cognitive bias", "social influence"],
   "chapters": [
     {{"title": "Chapter 1 title", "focus": "Deep focus description..."}}
   ]
@@ -210,25 +298,25 @@ Return ONLY valid JSON:
         chapters = meta.get("chapters") or []
         while len(chapters) < num_chapters:
             idx = len(chapters) + 1
-            chapters.append({"title": f"Hidden Layer {idx}", "focus": f"Deep behavioral and subconscious dynamics of {topic} (Part {idx})."})
+            chapters.append({"title": f"Hidden Layer {idx}", "focus": f"Deep behavioral dynamics of {topic} (Part {idx})."})
         chapters = chapters[:num_chapters]
 
         all_scenes: List[Dict[str, Any]] = []
-        for idx, ch in enumerate(chapters, start=1):
-            logger.info("[%s] Generating chapter %d/%d: %s", mode, idx, num_chapters, ch.get("title"))
+        for idx, ch_item in enumerate(chapters, start=1):
+            logger.info("[%s] Generating chapter %d/%d: %s", mode, idx, num_chapters, ch_item.get("title"))
             ch_scenes = self._generate_chapter_scenes(
                 topic=topic,
                 chapter_num=idx,
                 total_chapters=num_chapters,
-                chapter_title=str(ch.get("title", f"Part {idx}")),
-                chapter_focus=str(ch.get("focus", topic)),
+                chapter_title=str(ch_item.get("title", f"Part {idx}")),
+                chapter_focus=str(ch_item.get("focus", topic)),
                 scenes_per_chapter=scenes_per_ch,
                 words_per_scene=words_per_scene,
                 start_scene_num=len(all_scenes) + 1,
+                mode=mode,
             )
             all_scenes.extend(ch_scenes)
 
-        # Safety expansion loop if LLM still under-generated total words
         extra_idx = 0
         while sum(len(s.get("narration", "").split()) for s in all_scenes) < int(spec.target_words_min * 0.92) and extra_idx < 4:
             extra_idx += 1
@@ -238,60 +326,44 @@ Return ONLY valid JSON:
                 chapter_num=num_chapters + extra_idx,
                 total_chapters=num_chapters + extra_idx,
                 chapter_title=f"Deep Behavioral Case Study {extra_idx}",
-                chapter_focus=f"Advanced psychological patterns, subtle cues, and defense strategies related to {topic}.",
+                chapter_focus=f"Advanced psychological patterns, subtle tells, and defense strategies related to {topic}.",
                 scenes_per_chapter=scenes_per_ch,
                 words_per_scene=words_per_scene,
                 start_scene_num=len(all_scenes) + 1,
+                mode=mode,
             )
             all_scenes.extend(extra_scenes)
-
-        total_words = sum(len(s.get("narration", "").split()) for s in all_scenes)
-        logger.info("[%s] Master script ready: %d scenes, %d words", mode, len(all_scenes), total_words)
 
         return {
             "topic": topic,
             "title": meta.get("title", topic[:75]),
             "thumbnail_hook": meta.get("thumbnail_hook", "THE HIDDEN TRUTH"),
             "description": meta.get("description", topic),
-            "hashtags": meta.get("hashtags", ["#DarkPsychology", "#PsycheArchive", "#HumanBehavior"]),
+            "hashtags": meta.get("hashtags", ["#DarkPsychology", "#SubconsciousMind", "#BehavioralAnalysis"]),
             "tags": meta.get("tags", ["dark psychology", "human behavior", "subconscious mind"]),
             "scenes": all_scenes,
         }
 
-    def localize_script(self, master: Dict[str, Any], lang: str, mode: str) -> Dict[str, Any]:
+    def localize_long_script(
+        self,
+        master: Dict[str, Any],
+        lang: str,
+        mode: str,
+        history: HistoryManager,
+    ) -> Dict[str, Any]:
         if lang == "en":
             return master
 
         ch = CHANNELS[lang]
-        spec = FORMAT_SPECS[mode]
-        if mode == "short":
-            prompt = f"""
-You are a native {ch['name']} documentary writer for "{ch['brand_name']}" (Dark Psychology & Human Behavior).
-Adapt (do NOT robotically translate) the following English script into natural, gripping, native {ch['name']}.
+        used_tags = history.get_used_hashtag_sets(lang)
+        hashtag_rule = self._build_dynamic_hashtags_rule(used_tags, ch["name"])
 
-Requirements:
-1. Keep the EXACT same number of scenes ({len(master['scenes'])}) and matching scene_number.
-2. Keep the narration pacing suitable for {spec.min_duration}-{spec.max_duration} seconds in {ch['name']}.
-3. Localize "title", "thumbnail_hook" (2-4 punchy words in {ch['name']}), "description", "hashtags", and "tags" for {ch['name']} YouTube/Facebook audiences.
-4. Keep "visual_prompt", "pixabay_query", and "sfx_mood" in English.
-
-Source JSON:
-{json.dumps(master, ensure_ascii=False)}
-
-Return ONLY valid JSON matching the exact same schema.
-"""
-            localized = self._call_json(prompt, temperature=0.65)
-            if not localized.get("scenes"):
-                raise ValueError(f"Localization to {lang} returned empty scenes.")
-            return localized
-
-        # Long-form localization: localize metadata once + scenes in batches of 6 so Gemini NEVER truncates
         meta_prompt = f"""
-Localize the following YouTube/Facebook documentary metadata into natural, compelling, native {ch['name']} for "{ch['brand_name']}" (Dark Psychology & Human Behavior):
-- title (max 75 chars)
+Localize the following YouTube/Facebook documentary metadata into natural, high-CTR, native {ch['name']} for "{ch['brand_name']}":
+- title (max 75 chars, curiosity-gap hook)
 - thumbnail_hook (2-4 punchy uppercase words in {ch['name']})
-- description (2 engaging paragraphs in {ch['name']})
-- hashtags (array of 3-5 hashtags)
+- description (2 unique engaging paragraphs in {ch['name']})
+- hashtags ({hashtag_rule})
 - tags (array of 5-8 SEO tags in {ch['name']})
 
 Source metadata:
@@ -310,7 +382,7 @@ Return ONLY valid JSON with those 5 keys.
             batch_prompt = f"""
 You are a native {ch['name']} documentary narrator for "{ch['brand_name']}".
 Adapt every single scene below into rich, gripping, full-length native {ch['name']}.
-CRITICAL RULE: Preserve 100% of the depth, detail, and speaking length of EVERY scene—DO NOT summarize, shorten, or skip any sentence!
+CRITICAL RULE: Preserve 100% of the depth, re-hooks, detail, and speaking length of EVERY scene—DO NOT summarize or shorten!
 
 Scenes to adapt:
 {json.dumps(batch_payload, ensure_ascii=False)}
@@ -334,3 +406,49 @@ Return ONLY valid JSON:
             "tags": loc_meta.get("tags", master["tags"]),
             "scenes": localized_scenes,
         }
+
+    def generate_for_language_slot(
+        self,
+        lang: str,
+        slot_type: str,
+        mode: str,
+        history: HistoryManager,
+        forced_topic: str = "",
+        long_video_info: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Generate a unique, localized script for one (lang, slot_type) with >65% similarity enforcement."""
+        forbidden = history.get_forbidden_topics(lang)
+        part, theme = history.get_series_state(lang)
+        series_ctx = f"Episode {part}/5 of '{theme}'" if slot_type in ("short_1", "short_2") else ""
+        if slot_type == "short_3" and long_video_info:
+            series_ctx = f"Cliffhanger teaser linked to today's full video: {long_video_info.get('topic', '')}"
+
+        for attempt in range(3):
+            topic = forced_topic.strip() or self.pick_unique_topic(
+                "short" if mode == "short" else mode,
+                forbidden,
+                history=history,
+                lang=lang,
+                series_context=series_ctx,
+            )
+            if mode == "short":
+                script = self._generate_short_script(topic, lang, slot_type, history, long_video_info=long_video_info)
+            else:
+                master = self.generate_long_master(topic, mode, history, lang=lang)
+                script = self.localize_long_script(master, lang, mode, history)
+
+            narration = " ".join(s.get("narration", "") for s in script["scenes"]).strip()
+            ok, reason = history.check_uniqueness(
+                lang=lang,
+                topic=topic,
+                title=script.get("title", ""),
+                description=script.get("description", ""),
+                hashtags=script.get("hashtags", []),
+                narration=narration,
+            )
+            if ok or forced_topic.strip():
+                return script
+            logger.warning("[%s] Uniqueness check rejected script (%s); retrying attempt %d", lang, reason, attempt + 1)
+            forbidden.append(topic)
+
+        raise RuntimeError(f"[{lang}] Could not generate a sufficiently unique script after 3 attempts.")

@@ -1,0 +1,83 @@
+{
+  "brand": "Psyche Archive",
+  "version": 2,
+  "languages": {
+    "en": {
+      "topics": [],
+      "script_hashes": [],
+      "titles": [],
+      "description_sigs": [],
+      "hashtag_sets": [],
+      "series_counter": 1,
+      "series_theme": "The 5 Silent Laws of Dark Persuasion",
+      "daily_long_videos": {},
+      "slot_status": {}
+    },
+    "es": {
+      "topics": [],
+      "script_hashes": [],
+      "titles": [],
+      "description_sigs": [],
+      "hashtag_sets": [],
+      "series_counter": 1,
+      "series_theme": "Las 5 Leyes Silenciosas de la Persuasión Oscura",
+      "daily_long_videos": {},
+      "slot_status": {}
+    },
+    "de": {
+      "topics": [],
+      "script_hashes": [],
+      "titles": [],
+      "description_sigs": [],
+      "hashtag_sets": [],
+      "series_counter": 1,
+      "series_theme": "Die 5 stillen Gesetze der dunklen Überzeugung",
+      "daily_long_videos": {},
+      "slot_status": {}
+    },
+    "fr": {
+      "topics": [],
+      "script_hashes": [],
+      "titles": [],
+      "description_sigs": [],
+      "hashtag_sets": [],
+      "series_counter": 1,
+      "series_theme": "Les 5 lois silencieuses de la persuasion sombre",
+      "daily_long_videos": {},
+      "slot_status": {}
+    },
+    "pt": {
+      "topics": [],
+      "script_hashes": [],
+      "titles": [],
+      "description_sigs": [],
+      "hashtag_sets": [],
+      "series_counter": 1,
+      "series_theme": "As 5 Leis Silenciosas da Persuasão Sombria",
+      "daily_long_videos": {},
+      "slot_status": {}
+    },
+    "ja": {
+      "topics": [],
+      "script_hashes": [],
+      "titles": [],
+      "description_sigs": [],
+      "hashtag_sets": [],
+      "series_counter": 1,
+      "series_theme": "静かな心理支配の5つの法則",
+      "daily_long_videos": {},
+      "slot_status": {}
+    },
+    "ko": {
+      "topics": [],
+      "script_hashes": [],
+      "titles": [],
+      "description_sigs": [],
+      "hashtag_sets": [],
+      "series_counter": 1,
+      "series_theme": "침묵의 심리 지배 5가지 법칙",
+      "daily_long_videos": {},
+      "slot_status": {}
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""FFmpeg video composer with 4 Ken Burns motions, ASS subtitles, watermark, and 30fps output."""
+"""FFmpeg video composer with 0.0s bright opening frames, 4 Ken Burns motions, and 9:16 Reel repurposer."""
 
 from __future__ import annotations
 
@@ -14,9 +14,9 @@ class VideoComposer:
         """4 distinct smooth Ken Burns motions to avoid static slides."""
         m = motion_idx % 4
         if m == 0:  # Slow zoom in center
-            return f"zoompan=z='min(zoom+0.0008,1.16)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps=30"
+            return f"zoompan=z='min(zoom+0.0009,1.16)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps=30"
         if m == 1:  # Slow zoom out
-            return f"zoompan=z='if(lte(zoom,1.0),1.15,max(1.001,zoom-0.0008))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps=30"
+            return f"zoompan=z='if(lte(zoom,1.0),1.15,max(1.001,zoom-0.0009))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps=30"
         if m == 2:  # Gentle pan left-to-right
             return f"zoompan=z='1.12':x='(iw-iw/zoom)*on/{max(1, frames)}':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps=30"
         # Gentle pan right-to-left
@@ -41,13 +41,10 @@ class VideoComposer:
         num_scenes = max(1, len(image_paths))
         scene_dur = duration_s / num_scenes
         frames_per_scene = max(30, int(round(scene_dur * spec.fps)))
-
-        # Per-language motion offset so all 7 channels feel subtly distinct
         lang_offset = sum(ord(c) for c in lang) % 4
 
         clip_files: List[Path] = []
-        fade_d = min(0.35, scene_dur * 0.15)
-        fade_out_st = max(0.1, scene_dur - fade_d)
+        # NO fade-from-black at 0.0s or between scenes so frame 1 is immediately bright and high-contrast
         for idx, img in enumerate(image_paths):
             clip_out = clip_dir / f"clip_{idx:03d}.mp4"
             zp = self._ken_burns_expr(idx + lang_offset, frames_per_scene, spec.width, spec.height)
@@ -62,9 +59,8 @@ class VideoComposer:
                     "-vf",
                     f"scale={spec.width}:{spec.height}:force_original_aspect_ratio=increase,"
                     f"crop={spec.width}:{spec.height},{zp},"
-                    f"eq=contrast=1.08:brightness=-0.02:saturation=1.06,"
-                    f"vignette=PI/4.5,"
-                    f"fade=t=in:st=0:d={fade_d:.2f},fade=t=out:st={fade_out_st:.2f}:d={fade_d:.2f},"
+                    f"eq=contrast=1.08:brightness=0.01:saturation=1.08,"
+                    f"vignette=PI/5,"
                     f"setsar=1",
                     "-t",
                     f"{scene_dur:.3f}",
@@ -107,18 +103,18 @@ class VideoComposer:
             check=True,
         )
 
-        # Burn ASS subtitles + subtle watermark + attach -14 LUFS audio
         ass_escaped = ass_path.as_posix().replace(":", r"\:")
         watermark = CHANNELS[lang]["watermark"].replace("'", "")
         font_info = resolve_font_for_language(lang, weight="bold")
         font_file = font_info.get("font_path", "").replace("\\", "/").replace(":", r"\:")
         font_opt = f":fontfile='{font_file}'" if font_file else ""
-        wm_y = "130" if spec.is_short else "36"
+        wm_y = "145" if spec.is_short else "36"
+        wm_x = "w-tw-48" if spec.is_short else "w-tw-36"
 
         vf_chain = (
             f"ass='{ass_escaped}',"
-            f"drawtext=text='{watermark}'{font_opt}:fontsize=24:fontcolor=0xD4AF37@0.42:"
-            f"x=w-tw-36:y={wm_y}:shadowcolor=0x000000@0.5:shadowx=1:shadowy=1"
+            f"drawtext=text='{watermark}'{font_opt}:fontsize=22:fontcolor=0xD4AF37@0.48:"
+            f"x={wm_x}:y={wm_y}:shadowcolor=0x000000@0.6:shadowx=1:shadowy=1"
         )
 
         subprocess.run(
@@ -156,10 +152,69 @@ class VideoComposer:
             check=True,
         )
 
-        # Cleanup intermediate clips
         for cf in clip_files:
             cf.unlink(missing_ok=True)
         raw_video.unlink(missing_ok=True)
         concat_txt.unlink(missing_ok=True)
-        logger.info("[%s] Composed video: %s", lang, out_mp4)
+        logger.info("[%s] Composed %s (%s): %s", lang, spec.aspect_ratio, mode, out_mp4)
         return out_mp4
+
+    def compose_repurposed_reel(
+        self,
+        source_16_9_mp4: Path,
+        top_hook: str,
+        bottom_cta: str,
+        lang: str,
+        out_9_16_mp4: Path,
+        max_duration_s: float = 38.0,
+    ) -> Path:
+        """Render a dedicated 9:16 Reel from a 16:9 video (blurred bg + centered 16:9 frame + safe-zone text)."""
+        out_9_16_mp4.parent.mkdir(parents=True, exist_ok=True)
+        font_info = resolve_font_for_language(lang, weight="black")
+        font_file = font_info.get("font_path", "").replace("\\", "/").replace(":", r"\:")
+        font_opt = f":fontfile='{font_file}'" if font_file else ""
+        top_clean = top_hook.replace("'", "").replace(":", " ")[:36]
+        bot_clean = bottom_cta.replace("'", "").replace(":", " ")[:40]
+
+        filter_complex = (
+            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=25:5,eq=brightness=-0.22[bg];"
+            "[0:v]scale=1080:-2:force_original_aspect_ratio=decrease[fg];"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+            f"drawtext=text='{top_clean}'{font_opt}:fontsize=48:fontcolor=0xD4AF37:x=(w-text_w)/2:y=260:shadowcolor=0x000000@0.8:shadowx=2:shadowy=2,"
+            f"drawtext=text='{bot_clean}'{font_opt}:fontsize=40:fontcolor=0xF4F1EA:x=(w-text_w)/2:y=h-380:shadowcolor=0x000000@0.8:shadowx=2:shadowy=2[v]"
+        )
+
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(source_16_9_mp4),
+                "-t",
+                f"{max_duration_s:.2f}",
+                "-filter_complex",
+                filter_complex,
+                "-map",
+                "[v]",
+                "-map",
+                "0:a?",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "21",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                "-movflags",
+                "+faststart",
+                str(out_9_16_mp4),
+            ],
+            capture_output=True,
+            check=True,
+        )
+        return out_9_16_mp4

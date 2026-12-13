@@ -1,19 +1,39 @@
 /**
  * Psyche Archive - Serverless Cloudflare Worker Telegram Status Bot
- * Handles /check, /chack, /status, check, chack across all 14 platforms (7 YT + 7 FB).
+ * Reports live YT/FB stats + daily 3 Shorts (S1, S2, S3) & alternating Long Video (8-12m / 30-40m) status.
  */
 
 const CHANNELS = [
-  { lang: "en", flag: "🇺🇸", label: "Psyche Archive", ytEnv: "YOUTUBE_REFRESH_TOKEN", fbIdEnv: "FB_PAGE_ID", fbTokEnv: "FB_PAGE_ACCESS_TOKEN" },
-  { lang: "es", flag: "🇪🇸", label: "Español", ytEnv: "YOUTUBE_REFRESH_TOKEN_ES", fbIdEnv: "FB_PAGE_ID_ES", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_ES" },
-  { lang: "de", flag: "🇩🇪", label: "Deutsch", ytEnv: "YOUTUBE_REFRESH_TOKEN_DE", fbIdEnv: "FB_PAGE_ID_DE", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_DE" },
-  { lang: "fr", flag: "🇫🇷", label: "Français", ytEnv: "YOUTUBE_REFRESH_TOKEN_FR", fbIdEnv: "FB_PAGE_ID_FR", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_FR" },
-  { lang: "pt", flag: "🇵🇹", label: "Português", ytEnv: "YOUTUBE_REFRESH_TOKEN_PT", fbIdEnv: "FB_PAGE_ID_PT", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_PT" },
-  { lang: "ja", flag: "🇯🇵", label: "日本語", ytEnv: "YOUTUBE_REFRESH_TOKEN_JA", fbIdEnv: "FB_PAGE_ID_JA", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_JA" },
-  { lang: "ko", flag: "🇰🇷", label: "한국어", ytEnv: "YOUTUBE_REFRESH_TOKEN_KO", fbIdEnv: "FB_PAGE_ID_KO", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_KO" },
+  { lang: "en", flag: "🇺🇸", label: "Psyche Archive", ytEnv: "YOUTUBE_REFRESH_TOKEN", fbIdEnv: "FB_PAGE_ID", fbTokEnv: "FB_PAGE_ACCESS_TOKEN", times: "S1 23:20 | S2 04:20 | L 06:50 | S3 08:50" },
+  { lang: "es", flag: "🇪🇸", label: "Español", ytEnv: "YOUTUBE_REFRESH_TOKEN_ES", fbIdEnv: "FB_PAGE_ID_ES", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_ES", times: "S1 18:50 | S2 01:20 | L 03:20 | S3 06:20" },
+  { lang: "de", flag: "🇩🇪", label: "Deutsch", ytEnv: "YOUTUBE_REFRESH_TOKEN_DE", fbIdEnv: "FB_PAGE_ID_DE", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_DE", times: "S1 18:20 | S2 23:20 | L 01:20 | S3 03:20" },
+  { lang: "fr", flag: "🇫🇷", label: "Français", ytEnv: "YOUTUBE_REFRESH_TOKEN_FR", fbIdEnv: "FB_PAGE_ID_FR", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_FR", times: "S1 18:35 | S2 23:35 | L 01:35 | S3 03:35" },
+  { lang: "pt", flag: "🇵🇹", label: "Português", ytEnv: "YOUTUBE_REFRESH_TOKEN_PT", fbIdEnv: "FB_PAGE_ID_PT", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_PT", times: "S1 21:20 | S2 03:20 | L 05:20 | S3 07:20" },
+  { lang: "ja", flag: "🇯🇵", label: "日本語", ytEnv: "YOUTUBE_REFRESH_TOKEN_JA", fbIdEnv: "FB_PAGE_ID_JA", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_JA", times: "S1 09:20 | S2 15:20 | L 17:20 | S3 19:20" },
+  { lang: "ko", flag: "🇰🇷", label: "한국어", ytEnv: "YOUTUBE_REFRESH_TOKEN_KO", fbIdEnv: "FB_PAGE_ID_KO", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_KO", times: "S1 09:50 | S2 15:50 | L 17:50 | S3 19:50" },
 ];
 
 const COMMANDS = new Set(["/check", "/chack", "/status", "check", "chack"]);
+const HISTORY_URL = "https://raw.githubusercontent.com/zexekaqazeva59-spec/psyche-archive/main/data/history_db.json";
+
+function getBdtTodayInfo() {
+  const bdtMs = Date.now() + 6 * 3600 * 1000;
+  const d = new Date(bdtMs);
+  const dateStr = d.toISOString().slice(0, 10);
+  const wd = d.getUTCDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+  const longMode = [6, 1, 3, 5].includes(wd) ? "8-12m" : "30-40m";
+  return { dateStr, longMode };
+}
+
+async function fetchHistory() {
+  try {
+    const r = await fetch(`${HISTORY_URL}?t=${Date.now()}`);
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
 
 async function getYouTubeAccessToken(clientId, clientSecret, refreshToken) {
   const res = await fetch("https://oauth2.googleapis.com/token", {
@@ -31,10 +51,24 @@ async function getYouTubeAccessToken(clientId, clientSecret, refreshToken) {
   return data.access_token;
 }
 
-async function fetchYouTubeRow(ch, idx, env) {
+function formatSlotSummary(langHistory, bdtDate) {
+  const slots = langHistory?.slot_status || {};
+  const badge = (key, tag) => {
+    const s = slots[key];
+    if (!s || s.date_bdt !== bdtDate) return `${tag}:⏳`;
+    if (s.youtube_status === "scheduled" && s.facebook_status === "scheduled") return `${tag}:✅`;
+    if (s.youtube_status === "quota_skipped") return `${tag}:🟡FB`;
+    if (s.youtube_status === "scheduled" || s.facebook_status === "scheduled") return `${tag}:✅`;
+    return `${tag}:⚠️`;
+  };
+  return `${badge("short_1", "S1")} ${badge("short_2", "S2")} ${badge("long", "L")} ${badge("short_3", "S3")}`;
+}
+
+async function fetchYouTubeRow(ch, idx, env, history, bdtDate) {
   const ytRefresh = env[ch.ytEnv];
+  const slotLine = formatSlotSummary(history?.languages?.[ch.lang], bdtDate);
   if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !ytRefresh) {
-    return `${idx + 1}. ${ch.flag} ${ch.label}: Not configured`;
+    return `${idx + 1}. ${ch.flag} ${ch.label}: Not configured | ${slotLine}`;
   }
   try {
     const accessToken = await getYouTubeAccessToken(
@@ -48,15 +82,15 @@ async function fetchYouTubeRow(ch, idx, env) {
     );
     const ytData = await ytRes.json();
     const item = ytData.items?.[0];
-    if (!item) return `${idx + 1}. ${ch.flag} ${ch.label}: Channel not found`;
+    if (!item) return `${idx + 1}. ${ch.flag} ${ch.label}: Not found | ${slotLine}`;
     const s = item.statistics || {};
     const subs = s.subscriberCount || 0;
     const views = Number(s.viewCount || 0);
     const hrs = Math.floor(views / 60);
-    const copyright = item.status?.longUploadsStatus !== "disallowed" ? "✅ No Copyright" : "⚠️ Check Status";
-    return `${idx + 1}. ${ch.flag} ${ch.label}: ${subs} Subs | ${hrs} hrs | ${copyright}`;
+    const copyright = item.status?.longUploadsStatus !== "disallowed" ? "✅ No Copyright" : "⚠️ Check";
+    return `${idx + 1}. ${ch.flag} ${ch.label}: ${subs} Subs | ${hrs} hrs | ${copyright}\n   📅 ${slotLine} (${ch.times} BDT)`;
   } catch (err) {
-    return `${idx + 1}. ${ch.flag} ${ch.label}: ❌ ${err.message}`;
+    return `${idx + 1}. ${ch.flag} ${ch.label}: ❌ ${err.message}\n   📅 ${slotLine}`;
   }
 }
 
@@ -97,15 +131,18 @@ export default {
     }
 
     if (COMMANDS.has(text)) {
+      const { dateStr, longMode } = getBdtTodayInfo();
+      const history = await fetchHistory();
       const [ytRows, fbRows] = await Promise.all([
-        Promise.all(CHANNELS.map((ch, i) => fetchYouTubeRow(ch, i, env))),
+        Promise.all(CHANNELS.map((ch, i) => fetchYouTubeRow(ch, i, env, history, dateStr))),
         Promise.all(CHANNELS.map((ch, i) => fetchFacebookRow(ch, i, env))),
       ]);
 
       const report = [
-        "📊 <b>PSYCHE ARCHIVE — LIVE STATUS</b>",
+        `📊 <b>PSYCHE ARCHIVE — LIVE STATUS</b>`,
+        `🗓️ <b>${dateStr} BDT</b> | Today's Long: <b>${longMode}</b>`,
         "",
-        "🎬 <b>YOUTUBE (7 CHANNELS)</b>",
+        "🎬 <b>YOUTUBE (7 CHANNELS + 4 DAILY SLOTS)</b>",
         ...ytRows,
         "",
         "📘 <b>FACEBOOK (7 PAGES)</b>",

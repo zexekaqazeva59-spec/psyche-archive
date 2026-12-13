@@ -1,10 +1,10 @@
-"""Thumbnail generator: 1920x1080 Cloudflare Flux 16:9 + dark vignette + bold Pillow typography."""
+"""High-CTR Thumbnail generator: 1920x1080 Flux 16:9 + bounding-box safe Pillow typography."""
 
 from __future__ import annotations
 
 import textwrap
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -26,6 +26,35 @@ class ThumbnailGenerator:
                 logger.warning("Failed to load font %s: %s", fpath, exc)
         return ImageFont.load_default()
 
+    def _fit_hook_lines(
+        self,
+        draw: ImageDraw.ImageDraw,
+        hook_text: str,
+        lang: str,
+        max_width_px: int,
+        max_height_px: int,
+    ) -> Tuple[List[str], ImageFont.FreeTypeFont | ImageFont.ImageFont, int]:
+        is_cjk = lang in ("ja", "ko")
+        clean = (hook_text or "THE HIDDEN TRUTH").strip().upper()
+        wrap_w = 10 if is_cjk else 13
+        lines = textwrap.wrap(clean, width=wrap_w)[:3] or [clean]
+
+        for size in range(132, 48, -6):
+            font = self._load_font(lang, size)
+            widths = []
+            heights = []
+            for line in lines:
+                bbox = draw.textbbox((0, 0), line, font=font)
+                widths.append(bbox[2] - bbox[0])
+                heights.append(bbox[3] - bbox[1])
+            line_gap = int(size * 0.18)
+            total_h = sum(heights) + line_gap * max(0, len(lines) - 1)
+            if max(widths) <= max_width_px and total_h <= max_height_px:
+                return lines, font, size + line_gap
+
+        fallback_font = self._load_font(lang, 52)
+        return lines, fallback_font, 64
+
     def generate_thumbnail(
         self,
         hook_text: str,
@@ -33,6 +62,7 @@ class ThumbnailGenerator:
         lang: str,
         out_path: Path,
         fallback_image: Optional[Path] = None,
+        mode: str = "medium",
     ) -> Path:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         w, h = 1920, 1080
@@ -50,39 +80,40 @@ class ThumbnailGenerator:
             overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
             draw_ov = ImageDraw.Draw(overlay)
 
-            # Dark bottom & left gradient vignette for high-contrast typography
             for y in range(h):
-                alpha = int(210 * (y / h) ** 1.45)
+                alpha = int(212 * (y / h) ** 1.45)
                 draw_ov.line([(0, y), (w, y)], fill=(7, 8, 11, alpha))
-            for x in range(int(w * 0.62)):
-                alpha = int(175 * (1.0 - (x / (w * 0.62))))
+            for x in range(int(w * 0.65)):
+                alpha = int(185 * (1.0 - (x / (w * 0.65))))
                 draw_ov.line([(x, 0), (x, h)], fill=(7, 8, 11, alpha))
 
             composed = Image.alpha_composite(base, overlay)
             draw = ImageDraw.Draw(composed)
 
-            # Subtle golden cinema frame & left accent bar
-            draw.rectangle([(24, 24), (w - 24, h - 24)], outline=(212, 175, 55, 110), width=3)
-            draw.rectangle([(88, 130), (104, 950)], fill=(212, 175, 55, 255))
+            # Distinct border & accent framing for 8-12m vs 30-40m documentaries
+            accent_color = (212, 175, 55, 255) if mode != "deep_dive" else (230, 185, 65, 255)
+            draw.rectangle([(24, 24), (w - 24, h - 24)], outline=(212, 175, 55, 120), width=4)
+            draw.rectangle([(88, 120), (104, 960)], fill=accent_color)
 
-            # Brand tag
-            brand_font = self._load_font(lang, 36)
+            brand_font = self._load_font(lang, 34)
             brand_label = CHANNELS[lang]["watermark"]
-            draw.text((138, 135), brand_label, font=brand_font, fill=(212, 175, 55, 245))
+            if mode == "deep_dive":
+                brand_label = f"{brand_label}  •  FULL DOCUMENTARY"
+            elif mode == "medium":
+                brand_label = f"{brand_label}  •  CASE STUDY"
+            draw.text((138, 128), brand_label, font=brand_font, fill=accent_color)
 
-            # Bold high-CTR hook text (last line highlighted in gold for instant eye-catch)
-            hook_clean = (hook_text or "THE HIDDEN TRUTH").strip().upper()
-            wrap_width = 11 if lang in ("ja", "ko") else 14
-            lines = textwrap.wrap(hook_clean, width=wrap_width)[:3]
-            hook_font = self._load_font(lang, 128 if len(lines) <= 2 else 104)
-
-            y_cursor = 320 if len(lines) <= 2 else 260
+            # Strict bounding box inside 80% safe width (x=138..1674)
+            lines, hook_font, step_y = self._fit_hook_lines(
+                draw, hook_text, lang, max_width_px=1500, max_height_px=640
+            )
+            y_cursor = 300 if len(lines) <= 2 else 240
             for idx, line in enumerate(lines):
                 is_last = idx == len(lines) - 1 and len(lines) > 1
-                text_color = (212, 175, 55, 255) if is_last else (244, 241, 234, 255)
+                text_color = accent_color if is_last else (244, 241, 234, 255)
                 draw.text((144, y_cursor + 7), line, font=hook_font, fill=(0, 0, 0, 235))
                 draw.text((138, y_cursor), line, font=hook_font, fill=text_color)
-                y_cursor += 145
+                y_cursor += step_y
 
             composed.convert("RGB").save(out_path, format="JPEG", quality=94)
         return out_path

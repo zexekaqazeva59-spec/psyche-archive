@@ -24,7 +24,11 @@
       "yt_token_env": "YOUTUBE_REFRESH_TOKEN",
       "fb_page_id_env": "FB_PAGE_ID",
       "fb_token_env": "FB_PAGE_ACCESS_TOKEN",
-      "sfx_preference": ["space", "wind", "rain"]
+      "sfx_preference": ["space", "wind", "rain"],
+      "series_badge_fmt": "PART {part}/5",
+      "series_title_fmt": "Law #{part:02d} (Part {part}/5)",
+      "funnel_cta_prefix": "Watch the full psychological breakdown here:",
+      "bio": "Psyche Archive decodes dark psychology, covert social influence, cognitive biases, and hidden human behavior in numbered 5-part mini-series and deep-dive documentaries. Subscribe and follow the series from Part 1/5."
     },
     "es": {
       "code": "es",
@@ -38,7 +42,11 @@
       "yt_token_env": "YOUTUBE_REFRESH_TOKEN_ES",
       "fb_page_id_env": "FB_PAGE_ID_ES",
       "fb_token_env": "FB_PAGE_ACCESS_TOKEN_ES",
-      "sfx_preference": ["space", "wind", "ocean"]
+      "sfx_preference": ["space", "wind", "ocean"],
+      "series_badge_fmt": "PARTE {part}/5",
+      "series_title_fmt": "Ley #{part:02d} (Parte {part}/5)",
+      "funnel_cta_prefix": "Mira el análisis psicológico completo aquí:",
+      "bio": "Psyche Archive Español revela la psicología oscura, los sesgos cognitivos, el lenguaje corporal y la influencia social en miniseries numeradas de 5 partes y documentales profundos. Suscríbete y sigue cada episodio."
     },
     "de": {
       "code": "de",
@@ -52,7 +60,11 @@
       "yt_token_env": "YOUTUBE_REFRESH_TOKEN_DE",
       "fb_page_id_env": "FB_PAGE_ID_DE",
       "fb_token_env": "FB_PAGE_ACCESS_TOKEN_DE",
-      "sfx_preference": ["rain", "wind", "space"]
+      "sfx_preference": ["rain", "wind", "space"],
+      "series_badge_fmt": "TEIL {part}/5",
+      "series_title_fmt": "Gesetz #{part:02d} (Teil {part}/5)",
+      "funnel_cta_prefix": "Die vollständige psychologische Analyse hier ansehen:",
+      "bio": "Psyche Archive Deutsch entschlüsselt dunkle Psychologie, kognitive Verzerrungen, Körpersprache und verdeckte Beeinflussung in nummerierten 5-teiligen Miniserien und tiefgehenden Dokumentationen."
     },
     "fr": {
       "code": "fr",
@@ -66,7 +78,11 @@
       "yt_token_env": "YOUTUBE_REFRESH_TOKEN_FR",
       "fb_page_id_env": "FB_PAGE_ID_FR",
       "fb_token_env": "FB_PAGE_ACCESS_TOKEN_FR",
-      "sfx_preference": ["rain", "space", "wind"]
+      "sfx_preference": ["rain", "space", "wind"],
+      "series_badge_fmt": "PARTIE {part}/5",
+      "series_title_fmt": "Loi #{part:02d} (Partie {part}/5)",
+      "funnel_cta_prefix": "Regardez l'analyse psychologique complète ici :",
+      "bio": "Psyche Archive Français décrypte la psychologie sombre, les biais cognitifs, le langage corporel et l'influence sociale à travers des mini-séries en 5 parties et des documentaires immersifs."
     },
     "pt": {
       "code": "pt",
@@ -80,7 +96,11 @@
       "yt_token_env": "YOUTUBE_REFRESH_TOKEN_PT",
       "fb_page_id_env": "FB_PAGE_ID_PT",
       "fb_token_env": "FB_PAGE_ACCESS_TOKEN_PT",
-      "sfx_preference": ["ocean", "space", "rain"]
+      "sfx_preference": ["ocean", "space", "rain"],
+      "series_badge_fmt": "PARTE {part}/5",
+      "series_title_fmt": "Lei #{part:02d} (Parte {part}/5)",
+      "funnel_cta_prefix": "Assista à análise psicológica completa aqui:",
+      "bio": "Psyche Archive Português revela psicologia sombria, vieses cognitivos, linguagem corporal e influência social em minisséries numeradas de 5 partes e documentários profundos."
     },
     "ja": {
       "code": "ja",
@@ -94,7 +114,11 @@
       "yt_token_env": "YOUTUBE_REFRESH_TOKEN_JA",
       "fb_page_id_env": "FB_PAGE_ID_JA",
       "fb_token_env": "FB_PAGE_ACCESS_TOKEN_JA",
-      "sfx_preference": ["rain", "wind", "space"]
+      "sfx_preference": ["rain", "wind", "space"],
+      "series_badge_fmt": "第{part}/5話",
+      "series_title_fmt": "法則#{part:02d} (第{part}/5話)",
+      "funnel_cta_prefix": "本編の完全解説はこちら：",
+      "bio": "Psyche Archive 日本語は、ダーク心理学・認知バイアス・潜在意識・行動心理の秘密を全5話の連続シリーズと深掘りドキュメンタリーで解説します。"
     },
     "ko": {
       "code": "ko",
@@ -108,7 +132,11 @@
       "yt_token_env": "YOUTUBE_REFRESH_TOKEN_KO",
       "fb_page_id_env": "FB_PAGE_ID_KO",
       "fb_token_env": "FB_PAGE_ACCESS_TOKEN_KO",
-      "sfx_preference": ["space", "rain", "wind"]
+      "sfx_preference": ["space", "rain", "wind"],
+      "series_badge_fmt": "{part}/5부",
+      "series_title_fmt": "법칙 #{part:02d} ({part}/5부)",
+      "funnel_cta_prefix": "전체 심층 심리 분석 영상 보기:",
+      "bio": "Psyche Archive 한국어는 다크 심리학, 잠재의식, 인지 편향, 바디랭귀지의 비밀을 5부작 미니 시리즈와 심층 다큐멘터리로 해부합니다."
     }
   }
 }

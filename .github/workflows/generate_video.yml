@@ -1,13 +1,6 @@
 name: Psyche Archive - Video Factory
 
 on:
-  schedule:
-    # Slot 1: Asia Shorts (ja, ko) -> 06:17 UTC run, 11:30 UTC publish
-    - cron: '17 6 * * *'
-    # Slot 2: West Shorts (en, es, de, fr, pt) -> 14:17 UTC run, 19:30 UTC publish
-    - cron: '17 14 * * *'
-    # Slot 3: Night Mega Slot -> 21:17 UTC run, 02:30 UTC publish (Tue/Thu Medium, Sat Deep-Dive, else 2nd Shorts)
-    - cron: '17 21 * * *'
   workflow_call:
     inputs:
       mode:
@@ -103,6 +96,7 @@ jobs:
           RUN_REGION: ${{ inputs.region || github.event.inputs.region || 'all' }}
           FORCE_TOPIC: ${{ inputs.topic || github.event.inputs.topic || '' }}
           TARGET_PLATFORM: ${{ inputs.platform || github.event.inputs.platform || 'all' }}
+          SKIP_API_JITTER: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -142,13 +136,16 @@ jobs:
         run: |
           rm -rf temp/* output/*
 
-      - name: Commit updated local_db.json
+      - name: Commit updated history_db.json and local_db.json
         if: success()
         run: |
           git config user.name "psyche-archive-bot"
           git config user.email "bot@psyche-archive.local"
-          git add data/local_db.json
+          git add data/history_db.json data/local_db.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore(db): update local_db.json after run [skip ci]"
-            git push
+            git commit -m "chore(db): update history & local db after manual run [skip ci]"
+            for i in 1 2 3 4; do
+              git pull --rebase origin main && git push && break
+              sleep $((i * 5))
+            done
           fi

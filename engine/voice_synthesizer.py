@@ -1,9 +1,8 @@
-"""Edge-TTS voiceover synthesis with 2400-char chunking, auto-speed calibration, and ASS subtitles."""
+"""Edge-TTS voiceover synthesis with 2400-char chunking, strict 80% safe-zone wrapping & dynamic down-scaling."""
 
 from __future__ import annotations
 
 import asyncio
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -32,7 +31,6 @@ def _split_text_sentence_safe(text: str, max_chars: int = 2400) -> List[str]:
             if len(sent) <= max_chars:
                 current = sent
             else:
-                # Hard wrap ultra-long sentence
                 for idx in range(0, len(sent), max_chars):
                     chunks.append(sent[idx : idx + max_chars])
                 current = ""
@@ -42,7 +40,7 @@ def _split_text_sentence_safe(text: str, max_chars: int = 2400) -> List[str]:
 
 
 def _format_rate(pct: int) -> str:
-    pct = max(-24, min(25, pct))
+    pct = max(-24, min(30, pct))
     return f"+{pct}%" if pct >= 0 else f"{pct}%"
 
 
@@ -81,6 +79,77 @@ def _ass_timestamp(ms: float) -> str:
     m = total_m % 60
     h = total_m // 60
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def _estimate_text_px(text: str, font_size: int, is_cjk: bool) -> float:
+    """Conservative glyph advance width estimator so lines never exceed 80% frame width."""
+    factor = 1.02 if is_cjk else 0.62
+    return len(text) * font_size * factor
+
+
+def _fit_text_and_scale(
+    raw_text: str,
+    base_font_size: int,
+    max_width_px: float,
+    is_cjk: bool,
+) -> Tuple[str, Optional[int]]:
+    """Wrap into <= 2 lines inside max_width_px and dynamically downscale if needed."""
+    txt = re.sub(r"\s+", " ", raw_text).replace("{", "(").replace("}", ")").strip()
+    if not txt:
+        return "", None
+
+    # Compute max chars per line for base font size
+    char_px = base_font_size * (1.02 if is_cjk else 0.62)
+    max_chars = max(8, int(max_width_px // max(1.0, char_px)))
+
+    if len(txt) <= max_chars:
+        lines = [txt]
+    elif is_cjk:
+        mid = min(max_chars, max(1, (len(txt) + 1) // 2))
+        lines = [txt[:mid], txt[mid : mid * 2]]
+        if len(txt) > mid * 2:
+            # Wrap into 3 lines or shrink font
+            chunk_len = max(8, (len(txt) + 2) // 3)
+            lines = [txt[i : i + chunk_len] for i in range(0, len(txt), chunk_len)][:3]
+    else:
+        words = txt.split(" ")
+        lines = []
+        cur = ""
+        for wd in words:
+            cand = f"{cur} {wd}".strip()
+            if len(cand) <= max_chars:
+                cur = cand
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = wd
+        if cur:
+            lines.append(cur)
+        if len(lines) > 3:
+            # Re-balance into 2-3 even lines and scale down
+            avg = max(12, (len(txt) + 2) // 3)
+            lines = []
+            cur = ""
+            for wd in words:
+                cand = f"{cur} {wd}".strip()
+                if len(cand) <= avg:
+                    cur = cand
+                else:
+                    if cur:
+                        lines.append(cur)
+                    cur = wd
+            if cur:
+                lines.append(cur)
+
+    longest = max(lines, key=len)
+    est_px = _estimate_text_px(longest, base_font_size, is_cjk)
+    scaled_size: Optional[int] = None
+    if est_px > max_width_px:
+        ratio = max_width_px / est_px
+        scaled_size = max(26, int(base_font_size * ratio * 0.94))
+
+    joined = r"\N".join(l for l in lines if l)
+    return joined, scaled_size
 
 
 class VoiceSynthesizer:
@@ -179,6 +248,7 @@ class VoiceSynthesizer:
         lang: str,
         mode: str,
         work_dir: Path,
+        series_badge: str = "",
     ) -> Dict[str, Any]:
         work_dir.mkdir(parents=True, exist_ok=True)
         ch = CHANNELS[lang]
@@ -194,41 +264,36 @@ class VoiceSynthesizer:
             )
         )
 
-        # Auto-calibrate speed (-18% to +22%) to hit target duration range
-        if duration_s > 0:
+        # Up to 2 calibration passes to strictly fit target duration range
+        for cal_pass in range(2):
+            if duration_s <= 0:
+                break
             if duration_s > spec.max_duration:
-                needed_pct = int(round(((duration_s / spec.max_duration) - 1.0) * 100.0)) + 2
-                rate_pct = min(25, max(4, needed_pct))
-                logger.info(
-                    "[%s] Voiceover %.1fs > max %ds. Recalibrating rate to %s",
-                    lang,
-                    duration_s,
-                    spec.max_duration,
-                    _format_rate(rate_pct),
-                )
-                audio_path, words, duration_s = asyncio.run(
-                    self._synthesize_all_chunks(
-                        chunks, voice, fallback, _format_rate(rate_pct), work_dir, f"{lang}_{mode}_cal"
-                    )
-                )
+                delta = int(round(((duration_s / spec.max_duration) - 1.0) * 100.0)) + 3
+                rate_pct = min(30, rate_pct + max(4, delta))
             elif duration_s < spec.min_duration:
-                needed_pct = -int(round((1.0 - (duration_s / spec.min_duration)) * 100.0)) - 2
-                rate_pct = max(-24, min(-4, needed_pct))
-                logger.info(
-                    "[%s] Voiceover %.1fs < min %ds. Recalibrating rate to %s",
-                    lang,
-                    duration_s,
-                    spec.min_duration,
-                    _format_rate(rate_pct),
+                delta = int(round((1.0 - (duration_s / spec.min_duration)) * 100.0)) + 3
+                rate_pct = max(-24, rate_pct - max(4, delta))
+            else:
+                break
+
+            logger.info(
+                "[%s] Pass %d calibrating voiceover %.1fs -> rate %s",
+                lang,
+                cal_pass + 1,
+                duration_s,
+                _format_rate(rate_pct),
+            )
+            audio_path, words, duration_s = asyncio.run(
+                self._synthesize_all_chunks(
+                    chunks, voice, fallback, _format_rate(rate_pct), work_dir, f"{lang}_{mode}_c{cal_pass}"
                 )
-                audio_path, words, duration_s = asyncio.run(
-                    self._synthesize_all_chunks(
-                        chunks, voice, fallback, _format_rate(rate_pct), work_dir, f"{lang}_{mode}_cal"
-                    )
-                )
+            )
 
         ass_path = work_dir / f"{lang}_{mode}.ass"
-        self.build_ass_subtitles(words, full_text, duration_s, lang, mode, ass_path)
+        self.build_ass_subtitles(
+            words, full_text, duration_s, lang, mode, ass_path, series_badge=series_badge
+        )
 
         return {
             "audio_path": audio_path,
@@ -246,17 +311,24 @@ class VoiceSynthesizer:
         lang: str,
         mode: str,
         out_ass: Path,
+        series_badge: str = "",
     ) -> None:
         spec = FORMAT_SPECS[mode]
+        is_cjk = lang in ("ja", "ko")
         font_info = resolve_font_for_language(lang, weight="bold")
         font_name = font_info["font_name"]
 
-        font_size = (52 if lang in ("ja", "ko") else 60) if spec.is_short else (46 if lang in ("ja", "ko") else 50)
+        # Strict 80% max frame width safe-zone bounding box
+        safe_width_px = spec.width * 0.78 if spec.is_short else spec.width * 0.80
+        margin_l = int(spec.width * 0.10)
+        margin_r = max(int(spec.width * 0.14), 160) if spec.is_short else int(spec.width * 0.10)
         margin_v = 480 if spec.is_short else 72
-        margin_l = 90 if spec.is_short else 60
-        margin_r = 160 if spec.is_short else 60
-        max_chars_per_line = (12 if lang in ("ja", "ko") else 20) if spec.is_short else (26 if lang in ("ja", "ko") else 46)
-        max_words_per_line = 2 if (spec.is_short and lang not in ("ja", "ko")) else (3 if lang not in ("ja", "ko") else 1)
+        base_font_size = (48 if is_cjk else 56) if spec.is_short else (44 if is_cjk else 48)
+        max_chars_per_line = (12 if is_cjk else 20) if spec.is_short else (26 if is_cjk else 46)
+        max_words_per_line = 2 if (spec.is_short and not is_cjk) else (3 if not is_cjk else 1)
+
+        badge_size = 38 if spec.is_short else 32
+        badge_margin_v = 145 if spec.is_short else 42
 
         header = f"""[Script Info]
 Title: Psyche Archive Subtitles
@@ -268,31 +340,30 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font_name},{font_size},&H00FFFFFF,&H0037AFD4,&H0007080B,&HAA07080B,-1,0,0,0,100,100,0,0,1,5,2,2,{margin_l},{margin_r},{margin_v},1
+Style: Default,{font_name},{base_font_size},&H00FFFFFF,&H0037AFD4,&H0007080B,&HAA07080B,-1,0,0,0,100,100,0,0,1,5,2,2,{margin_l},{margin_r},{margin_v},1
+Style: Badge,{font_name},{badge_size},&H0037AFD4,&H00FFFFFF,&H0007080B,&HCC07080B,-1,0,0,0,100,100,1,0,3,6,0,7,{margin_l},{margin_r},{badge_margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-        def _wrap_ass(txt: str) -> str:
-            txt = txt.replace("\n", " ").replace("{", "(").replace("}", ")").strip()
-            if len(txt) <= max_chars_per_line:
-                return txt
-            if lang in ("ja", "ko"):
-                parts = [txt[i : i + max_chars_per_line] for i in range(0, len(txt), max_chars_per_line)]
-                return r"\N".join(parts[:2])
-            words_list = txt.split(" ")
-            l1, l2 = [], []
-            for wd in words_list:
-                if len(" ".join(l1 + [wd])) <= max_chars_per_line:
-                    l1.append(wd)
-                else:
-                    l2.append(wd)
-            return (" ".join(l1) + (r"\N" + " ".join(l2) if l2 else "")).strip()
-
         events: List[str] = []
+
+        if series_badge:
+            badge_clean = series_badge.replace("{", "(").replace("}", ")").strip()
+            events.append(f"Dialogue: 1,0:00:00.00,0:00:03.60,Badge,,0,0,0,,{badge_clean}")
+
+        def _emit_dialogue(start_ms: float, end_ms: float, raw_txt: str) -> None:
+            wrapped, scaled_sz = _fit_text_and_scale(raw_txt, base_font_size, safe_width_px, is_cjk)
+            if not wrapped:
+                return
+            prefix = f"{{\\fs{scaled_sz}}}" if scaled_sz else ""
+            events.append(
+                f"Dialogue: 0,{_ass_timestamp(start_ms)},{_ass_timestamp(end_ms)},Default,,0,0,0,,{prefix}{wrapped}"
+            )
+
         if words:
             group: List[Dict[str, Any]] = []
-            sep = "" if lang in ("ja", "ko") else " "
+            sep = "" if is_cjk else " "
             for w in words:
                 group.append(w)
                 joined = sep.join(str(x["text"]).strip() for x in group).strip()
@@ -301,25 +372,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     or len(joined) >= max_chars_per_line * 2
                     or str(w["text"]).endswith((".", "!", "?", "。", "！", "？"))
                 ):
-                    start = _ass_timestamp(group[0]["start_ms"])
-                    end = _ass_timestamp(group[-1]["end_ms"] + 60.0)
-                    line = _wrap_ass(joined)
-                    if line:
-                        events.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{line}")
+                    _emit_dialogue(group[0]["start_ms"], group[-1]["end_ms"] + 60.0, joined)
                     group = []
             if group:
-                start = _ass_timestamp(group[0]["start_ms"])
-                end = _ass_timestamp(group[-1]["end_ms"] + 80.0)
-                line = _wrap_ass(sep.join(str(x["text"]).strip() for x in group).strip())
-                if line:
-                    events.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{line}")
+                joined = sep.join(str(x["text"]).strip() for x in group).strip()
+                _emit_dialogue(group[0]["start_ms"], group[-1]["end_ms"] + 80.0, joined)
         else:
-            # Fallback when WordBoundary is absent: split into short punchy phrases proportional to length
             clean_fb = re.sub(r"\s+", " ", fallback_text).strip()
             max_chunk = max_chars_per_line * 2
             chunks: List[str] = []
-            if lang in ("ja", "ko"):
-                # Split on punctuation first, then fixed CJK character chunks
+            if is_cjk:
                 raw_parts = re.split(r"(?<=[。！？.!?,、])\s*", clean_fb)
                 for part in raw_parts:
                     part = part.strip()
@@ -344,11 +406,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             total_ms = max(1000.0, duration_s * 1000.0)
             for c in chunks:
                 dur_c = total_ms * (len(c) / total_chars)
-                wrapped = _wrap_ass(c)
-                if wrapped:
-                    events.append(
-                        f"Dialogue: 0,{_ass_timestamp(cur_ms)},{_ass_timestamp(cur_ms + dur_c)},Default,,0,0,0,,{wrapped}"
-                    )
+                _emit_dialogue(cur_ms, cur_ms + dur_c, c)
                 cur_ms += dur_c
 
         with open(out_ass, "w", encoding="utf-8") as fh:

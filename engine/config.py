@@ -1,4 +1,4 @@
-"""Centralized configuration, schedule logic, and cross-platform font resolution."""
+"""Centralized configuration, 28-slot BDT->UTC prime-time schedule, and cross-platform font resolution."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import subprocess
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from dotenv import load_dotenv
 
@@ -24,6 +24,9 @@ OUTPUT_DIR = BASE_DIR / "output"
 SFX_DIR = BASE_DIR / "sfx"
 FONTS_DIR = BASE_DIR / "fonts"
 LOCAL_DB_PATH = BASE_DIR / "data" / "local_db.json"
+HISTORY_DB_PATH = BASE_DIR / "data" / "history_db.json"
+
+BDT_TZ = timezone(timedelta(hours=6))
 
 for _dir in (TEMP_DIR, OUTPUT_DIR, LOCAL_DB_PATH.parent):
     _dir.mkdir(parents=True, exist_ok=True)
@@ -70,7 +73,7 @@ FORMAT_SPECS: Dict[str, FormatSpec] = {
         target_words_min=85,
         target_words_max=105,
         scenes_min=10,
-        scenes_max=12,
+        scenes_max=14,
         is_short=True,
         aspect_ratio="9:16",
     ),
@@ -114,6 +117,99 @@ CHANNELS_CONFIG = load_channels_config()
 CHANNELS: Dict[str, Dict[str, Any]] = CHANNELS_CONFIG["channels"]
 
 
+# Exact Country Prime-Time Schedule (BDT = UTC+6, Render 6h early, +20m offset from Horizon Archive)
+# Format: (lang, slot_type): {"publish_bdt": (HH, MM), "render_utc": (HH, MM), "publish_utc": (HH, MM)}
+COUNTRY_SCHEDULE: Dict[Tuple[str, str], Dict[str, Tuple[int, int]]] = {
+    # Japanese (Tokyo)
+    ("ja", "short_1"): {"publish_bdt": (9, 20), "render_utc": (21, 20), "publish_utc": (3, 20)},
+    ("ja", "short_2"): {"publish_bdt": (15, 20), "render_utc": (3, 20), "publish_utc": (9, 20)},
+    ("ja", "long"): {"publish_bdt": (17, 20), "render_utc": (5, 20), "publish_utc": (11, 20)},
+    ("ja", "short_3"): {"publish_bdt": (19, 20), "render_utc": (7, 20), "publish_utc": (13, 20)},
+    # Korean (Seoul)
+    ("ko", "short_1"): {"publish_bdt": (9, 50), "render_utc": (21, 50), "publish_utc": (3, 50)},
+    ("ko", "short_2"): {"publish_bdt": (15, 50), "render_utc": (3, 50), "publish_utc": (9, 50)},
+    ("ko", "long"): {"publish_bdt": (17, 50), "render_utc": (5, 50), "publish_utc": (11, 50)},
+    ("ko", "short_3"): {"publish_bdt": (19, 50), "render_utc": (7, 50), "publish_utc": (13, 50)},
+    # German (Berlin)
+    ("de", "short_1"): {"publish_bdt": (18, 20), "render_utc": (6, 20), "publish_utc": (12, 20)},
+    ("de", "short_2"): {"publish_bdt": (23, 20), "render_utc": (11, 20), "publish_utc": (17, 20)},
+    ("de", "long"): {"publish_bdt": (1, 20), "render_utc": (13, 20), "publish_utc": (19, 20)},
+    ("de", "short_3"): {"publish_bdt": (3, 20), "render_utc": (15, 20), "publish_utc": (21, 20)},
+    # French (Paris)
+    ("fr", "short_1"): {"publish_bdt": (18, 35), "render_utc": (6, 35), "publish_utc": (12, 35)},
+    ("fr", "short_2"): {"publish_bdt": (23, 35), "render_utc": (11, 35), "publish_utc": (17, 35)},
+    ("fr", "long"): {"publish_bdt": (1, 35), "render_utc": (13, 35), "publish_utc": (19, 35)},
+    ("fr", "short_3"): {"publish_bdt": (3, 35), "render_utc": (15, 35), "publish_utc": (21, 35)},
+    # Spanish (Spain / LatAm)
+    ("es", "short_1"): {"publish_bdt": (18, 50), "render_utc": (6, 50), "publish_utc": (12, 50)},
+    ("es", "short_2"): {"publish_bdt": (1, 20), "render_utc": (13, 20), "publish_utc": (19, 20)},
+    ("es", "long"): {"publish_bdt": (3, 20), "render_utc": (15, 20), "publish_utc": (21, 20)},
+    ("es", "short_3"): {"publish_bdt": (6, 20), "render_utc": (18, 20), "publish_utc": (0, 20)},
+    # Portuguese (Brazil)
+    ("pt", "short_1"): {"publish_bdt": (21, 20), "render_utc": (9, 20), "publish_utc": (15, 20)},
+    ("pt", "short_2"): {"publish_bdt": (3, 20), "render_utc": (15, 20), "publish_utc": (21, 20)},
+    ("pt", "long"): {"publish_bdt": (5, 20), "render_utc": (17, 20), "publish_utc": (23, 20)},
+    ("pt", "short_3"): {"publish_bdt": (7, 20), "render_utc": (19, 20), "publish_utc": (1, 20)},
+    # English (US / UK)
+    ("en", "short_1"): {"publish_bdt": (23, 20), "render_utc": (11, 20), "publish_utc": (17, 20)},
+    ("en", "short_2"): {"publish_bdt": (4, 20), "render_utc": (16, 20), "publish_utc": (22, 20)},
+    ("en", "long"): {"publish_bdt": (6, 50), "render_utc": (18, 50), "publish_utc": (0, 50)},
+    ("en", "short_3"): {"publish_bdt": (8, 50), "render_utc": (20, 50), "publish_utc": (2, 50)},
+}
+
+
+def resolve_cron_tasks(cron_expr: str, pipeline_kind: str = "all") -> List[Tuple[str, str]]:
+    """Map exact GitHub Actions cron expression (e.g. '20 11 * * *') to (lang, slot_type) list."""
+    parts = (cron_expr or "").strip().split()
+    if len(parts) < 2:
+        return []
+    try:
+        minute = int(parts[0])
+        hour = int(parts[1])
+    except ValueError:
+        return []
+
+    matches: List[Tuple[str, str]] = []
+    for (lang, slot_type), times in COUNTRY_SCHEDULE.items():
+        if pipeline_kind == "shorts" and not slot_type.startswith("short_"):
+            continue
+        if pipeline_kind == "long" and slot_type != "long":
+            continue
+        r_h, r_m = times["render_utc"]
+        if r_h == hour and r_m == minute:
+            matches.append((lang, slot_type))
+    return sorted(matches)
+
+
+def compute_exact_publish_utc(
+    lang: str,
+    slot_type: str,
+    now_utc: Optional[datetime] = None,
+) -> datetime:
+    """Compute exact target UTC publish datetime (~6h after render, always >= 20m in the future)."""
+    now = now_utc or datetime.now(timezone.utc)
+    entry = COUNTRY_SCHEDULE.get((lang, slot_type))
+    if not entry:
+        return now + timedelta(hours=6)
+
+    p_h, p_m = entry["publish_utc"]
+    candidate = now.replace(hour=p_h, minute=p_m, second=0, microsecond=0)
+    if candidate <= now + timedelta(minutes=20):
+        candidate = candidate + timedelta(days=1)
+    return candidate
+
+
+def get_alternating_long_mode(publish_utc: datetime) -> str:
+    """Alternate Long Video mode by target publish day of week (BDT):
+    - Sat (5), Mon (0), Wed (2), Fri (4): 8-12 min case-study ('medium')
+    - Sun (6), Tue (1), Thu (3): 30-40 min mega deep-dive ('deep_dive')
+    """
+    publish_bdt = publish_utc.astimezone(BDT_TZ)
+    if publish_bdt.weekday() in (5, 0, 2, 4):
+        return "medium"
+    return "deep_dive"
+
+
 def get_languages_for_region(region: str) -> List[str]:
     region_norm = (region or "all").strip().lower()
     if region_norm == "all":
@@ -124,30 +220,9 @@ def get_languages_for_region(region: str) -> List[str]:
 
 
 def determine_auto_mode_and_region(now_utc: Optional[datetime] = None) -> tuple[str, str]:
-    """Resolve mode & region for our 3 non-conflicting daily UTC slots:
-    - Slot 1 (06:17 UTC): Asia Shorts (ja, ko) -> publish 11:30 UTC
-    - Slot 2 (14:17 UTC): West Shorts (en, es, de, fr, pt) -> publish 19:30 UTC
-    - Slot 3 (21:17 UTC): Night Mega Slot -> publish 02:30 UTC (+1 day):
-        Tue (1) & Thu (3): Medium (8-12m) all 7 languages
-        Sat (5): Deep-Dive (30-40m) all 7 languages
-        Sun (6), Mon (0), Wed (2), Fri (4): 2nd Shorts all 7 languages
-    """
+    """Legacy fallback auto-resolver when triggered manually without a cron slot."""
     now = now_utc or datetime.now(timezone.utc)
-    hour = now.hour
-    weekday = now.weekday()  # Mon=0 .. Sun=6
-
-    if 4 <= hour < 12:
-        return "short", "asia"
-    if 12 <= hour < 19:
-        return "short", "west"
-
-    # Night Mega Slot (19:00 - 03:59 UTC): map post-midnight jitter back to the evening slot day
-    effective_weekday = weekday if hour >= 19 else (now - timedelta(days=1)).weekday()
-    if effective_weekday in (1, 3):  # Tuesday, Thursday
-        return "medium", "all"
-    if effective_weekday == 5:  # Saturday
-        return "deep_dive", "all"
-    return "short", "all"
+    return get_alternating_long_mode(now + timedelta(hours=6)), "all"
 
 
 def compute_publish_at_utc(
@@ -155,27 +230,9 @@ def compute_publish_at_utc(
     mode: str,
     now_utc: Optional[datetime] = None,
 ) -> datetime:
-    """Compute scheduled publish UTC timestamp with a 5+ hour safety buffer."""
+    """Fallback publish timestamp (~6 hours ahead) when not triggered by a country slot."""
     now = now_utc or datetime.now(timezone.utc)
-    reg = (region or "all").lower()
-
-    if reg == "asia" and mode == "short" and 4 <= now.hour < 12:
-        target = now.replace(hour=11, minute=30, second=0, microsecond=0)
-    elif reg == "west" and mode == "short" and 12 <= now.hour < 19:
-        target = now.replace(hour=19, minute=30, second=0, microsecond=0)
-    else:
-        # Night Mega Slot publishes at 02:30 UTC next day (or today if after midnight)
-        if now.hour >= 19:
-            target = (now + timedelta(days=1)).replace(
-                hour=2, minute=30, second=0, microsecond=0
-            )
-        else:
-            target = now.replace(hour=2, minute=30, second=0, microsecond=0)
-
-    # Guarantee at least 30 minutes lead time for manual/late runs
-    if target <= now + timedelta(minutes=30):
-        target = now + timedelta(hours=5, minutes=15)
-    return target
+    return now + timedelta(hours=6)
 
 
 def _fc_match(pattern: str) -> Optional[str]:
@@ -202,7 +259,6 @@ def resolve_font_for_language(lang: str, weight: str = "bold") -> Dict[str, str]
     is_cjk = lang in ("ja", "ko")
     is_windows = platform.system().lower() == "windows"
 
-    # 1. Check bundled fonts directory first
     if FONTS_DIR.exists():
         for ext in ("*.ttf", "*.otf", "*.ttc"):
             for fp in FONTS_DIR.glob(ext):
@@ -248,7 +304,6 @@ def resolve_font_for_language(lang: str, weight: str = "bold") -> Dict[str, str]
                 "font_path": chosen,
             }
 
-    # Latin languages (en, es, de, fr, pt)
     if is_windows:
         win_candidates = [
             ("Montserrat", r"C:\Windows\Fonts\Montserrat-Black.ttf"),
@@ -261,7 +316,6 @@ def resolve_font_for_language(lang: str, weight: str = "bold") -> Dict[str, str]
                 return {"font_name": fname, "font_path": fpath}
         return {"font_name": "Arial", "font_path": r"C:\Windows\Fonts\arial.ttf"}
 
-    # Linux (ubuntu-latest with fonts-montserrat / fonts-dejavu-core)
     pattern = "Montserrat:black" if weight == "black" else "Montserrat:bold"
     matched = _fc_match(pattern) or _fc_match("Montserrat") or _fc_match("DejaVu Sans:bold")
     linux_fallbacks = [

@@ -1,8 +1,9 @@
-"""Multi-platform publisher: YouTube Data API v3 + Facebook Graph API v21.0."""
+"""Multi-platform publisher: YouTube Data API v3 + Facebook Graph API v21.0 with quota & jitter guards."""
 
 from __future__ import annotations
 
 import os
+import random
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -12,6 +13,7 @@ import requests
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 from engine.config import CHANNELS, FORMAT_SPECS, get_env_for_channel, logger
@@ -25,6 +27,14 @@ class Publisher:
         self.yt_client_id = os.getenv("YOUTUBE_CLIENT_ID", "").strip()
         self.yt_client_secret = os.getenv("YOUTUBE_CLIENT_SECRET", "").strip()
         self.target_platform = os.getenv("TARGET_PLATFORM", "all").strip().lower()
+        self.skip_jitter = os.getenv("SKIP_API_JITTER", "0").strip() == "1"
+
+    def _apply_jitter(self, label: str) -> None:
+        if self.skip_jitter:
+            return
+        delay_s = random.randint(180, 720)  # 3 to 12 minutes randomized jitter
+        logger.info("[%s] Applying randomized API jitter delay: %ds (%.1fm)", label, delay_s, delay_s / 60.0)
+        time.sleep(delay_s)
 
     def should_publish_youtube(self) -> bool:
         return self.target_platform in ("all", "youtube")
@@ -52,57 +62,76 @@ class Publisher:
         if not (self.yt_client_id and self.yt_client_secret and refresh_token):
             return {"skipped": True, "reason": f"Missing YouTube credentials for {lang}"}
 
-        creds = Credentials(
-            token=None,
-            refresh_token=refresh_token,
-            token_uri="https://oauth2.googleapis.com/token",
-            client_id=self.yt_client_id,
-            client_secret=self.yt_client_secret,
-        )
-        creds.refresh(Request())
-        youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
+        self._apply_jitter(f"YT:{lang}")
 
-        yt_lang = CHANNELS[lang]["yt_language"]
-        spec = FORMAT_SPECS[mode]
-        clean_title = title[:95] if not spec.is_short else f"{title[:85]} #Shorts"
-        staggered_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
+        try:
+            creds = Credentials(
+                token=None,
+                refresh_token=refresh_token,
+                token_uri="https://oauth2.googleapis.com/token",
+                client_id=self.yt_client_id,
+                client_secret=self.yt_client_secret,
+            )
+            creds.refresh(Request())
+            youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
 
-        body = {
-            "snippet": {
-                "title": clean_title,
-                "description": description[:4900],
-                "tags": tags[:25],
-                "categoryId": "27",  # Education / Psychology
-                "defaultLanguage": yt_lang,
-                "defaultAudioLanguage": yt_lang,
-            },
-            "status": {
-                "privacyStatus": "private",
-                "publishAt": staggered_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "selfDeclaredMadeForKids": False,
-            },
-        }
+            yt_lang = CHANNELS[lang]["yt_language"]
+            spec = FORMAT_SPECS[mode]
+            clean_title = title[:95] if not spec.is_short else f"{title[:85]} #Shorts"
+            staggered_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
 
-        media = MediaFileUpload(str(video_path), chunksize=8 * 1024 * 1024, resumable=True)
-        req = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+            body = {
+                "snippet": {
+                    "title": clean_title,
+                    "description": description[:4900],
+                    "tags": tags[:25],
+                    "categoryId": "27",  # Education / Psychology
+                    "defaultLanguage": yt_lang,
+                    "defaultAudioLanguage": yt_lang,
+                },
+                "status": {
+                    "privacyStatus": "private",
+                    "publishAt": staggered_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "selfDeclaredMadeForKids": False,
+                },
+            }
 
-        response = None
-        while response is None:
-            _, response = req.next_chunk()
+            media = MediaFileUpload(str(video_path), chunksize=8 * 1024 * 1024, resumable=True)
+            req = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
-        vid_id = response["id"]
-        if thumbnail_path and thumbnail_path.exists() and not spec.is_short:
-            try:
-                youtube.thumbnails().set(
-                    videoId=vid_id,
-                    media_body=MediaFileUpload(str(thumbnail_path)),
-                ).execute()
-            except Exception as exc:
-                logger.warning("[%s] YouTube thumbnail upload warning: %s", lang, exc)
+            response = None
+            while response is None:
+                _, response = req.next_chunk()
 
-        url = f"https://www.youtube.com/shorts/{vid_id}" if spec.is_short else f"https://youtu.be/{vid_id}"
-        logger.info("[%s] YouTube scheduled (%s): %s", lang, body["status"]["publishAt"], url)
-        return {"video_id": vid_id, "url": url}
+            vid_id = response["id"]
+            if thumbnail_path and thumbnail_path.exists() and not spec.is_short:
+                try:
+                    youtube.thumbnails().set(
+                        videoId=vid_id,
+                        media_body=MediaFileUpload(str(thumbnail_path)),
+                    ).execute()
+                except Exception as exc:
+                    logger.warning("[%s] YouTube thumbnail upload warning: %s", lang, exc)
+
+            url = f"https://www.youtube.com/shorts/{vid_id}" if spec.is_short else f"https://youtu.be/{vid_id}"
+            logger.info("[%s] YouTube scheduled (%s): %s", lang, body["status"]["publishAt"], url)
+            return {"video_id": vid_id, "url": url}
+
+        except HttpError as exc:
+            err_str = str(exc)
+            status_code = getattr(exc.resp, "status", None)
+            if status_code == 403 or any(
+                k in err_str for k in ("quotaExceeded", "uploadLimitExceeded", "rateLimitExceeded")
+            ):
+                logger.warning("[%s] YouTube quota/upload limit hit (%s); continuing to Facebook!", lang, err_str[:180])
+                return {"skipped": True, "quota_exceeded": True, "reason": "YouTube quota/upload limit reached"}
+            raise
+        except Exception as exc:
+            err_str = str(exc)
+            if "403" in err_str and ("quota" in err_str.lower() or "uploadlimit" in err_str.lower()):
+                logger.warning("[%s] YouTube quota/upload limit hit (%s); continuing to Facebook!", lang, err_str[:180])
+                return {"skipped": True, "quota_exceeded": True, "reason": "YouTube quota/upload limit reached"}
+            raise
 
     def publish_facebook(
         self,
@@ -123,8 +152,9 @@ class Publisher:
         if not (page_id and page_token):
             return {"skipped": True, "reason": f"Missing Facebook credentials for {lang}"}
 
+        self._apply_jitter(f"FB:{lang}")
+
         spec = FORMAT_SPECS[mode]
-        # Ensure >= 15 minutes buffer & 5-minute staggered delay between pages
         scheduled_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
         min_allowed = datetime.now(timezone.utc) + timedelta(minutes=16)
         if scheduled_dt < min_allowed:
@@ -132,6 +162,7 @@ class Publisher:
 
         sched_ts = int(scheduled_dt.timestamp())
 
+        # Strict aspect-ratio endpoint guard: 9:16 -> video_reels, 16:9 -> horizontal /videos only
         if spec.is_short:
             return self._upload_fb_reel(page_id, page_token, video_path, f"{title}\n\n{description}", sched_ts)
 

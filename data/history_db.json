@@ -304,15 +304,42 @@
       }
     },
     "ja": {
-      "topics": [],
-      "script_hashes": [],
-      "titles": [],
-      "description_sigs": [],
-      "hashtag_sets": [],
-      "series_counter": 1,
+      "topics": [
+        "The Mimicry Mirror: How Synchronized Micro-Postures Hijack Trust and Weaponize Subconscious Compliance"
+      ],
+      "script_hashes": [
+        "f818a0b425b072d0da8738bbd0ef58657efa4f097e3a4d0d7a007c4bff03bcc9"
+      ],
+      "titles": [
+        "無意識の罠：相手の仕草を鏡写しにする同調の心理法則#01 (第1/5話)"
+      ],
+      "description_sigs": [
+        "他人の無意識な動きや微細な姿勢を鏡写しのように同期させることで 警戒心を解き 強制的に信頼をハッキングするダークな心理技術 ミラーリング効果 この静かな同調行動が どのように人間の深層心理を操り 思考を誘導するのかそのメカニズムを解き明かします psyche archive 日本語 の静かな心理支配の5つの法則シリーズ第1弾 無意識の防壁を突破され 支配下に置かれる恐怖のメカニズムを直視せよ 次回のさらなる深層へ続く ミラーリング効果 心理支配 ダーク心理学 無意識の罠 ボディーランゲージ"
+      ],
+      "hashtag_sets": [
+        [
+          "#ミラーリング効果",
+          "#心理支配",
+          "#ダーク心理学",
+          "#無意識の罠",
+          "#ボディーランゲージ"
+        ]
+      ],
+      "series_counter": 2,
       "series_theme": "静かな心理支配の5つの法則",
       "daily_long_videos": {},
-      "slot_status": {}
+      "slot_status": {
+        "short_1": {
+          "date_bdt": "2026-12-14",
+          "mode": "short",
+          "title": "無意識の罠：相手の仕草を鏡写しにする同調の心理法則#01 (第1/5話)",
+          "publish_utc": "2026-12-14T03:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/iy7hak1dCSY",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/1707901014403255",
+          "facebook_status": "scheduled"
+        }
+      }
     },
     "ko": {
       "topics": [],

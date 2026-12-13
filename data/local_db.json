@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Compliance Siphon: How Intermittent Validation Traps the Subconscious Mind",
+      "normalized_topic": "the compliance siphon how intermittent validation traps the subconscious mind",
+      "mode": "short",
+      "created_at": "2026-12-13T17:46:38.568494+00:00"
+    },
+    {
       "topic": "The Quiet Exit: Decoding the Behavioral Markers of Anticipatory Grief and Emotional Detachment Before a Relationship Ends",
       "normalized_topic": "the quiet exit decoding the behavioral markers of anticipatory grief and emotional detachment before a relationship ends",
       "mode": "medium",
@@ -173,9 +179,42 @@
     "4658244",
     "10528056",
     "1283237",
-    "20326"
+    "20326",
+    "66291",
+    "2390302",
+    "2188472",
+    "2912873",
+    "4702140",
+    "7048170",
+    "6585335",
+    "1869594",
+    "8509281",
+    "2260706",
+    "5446525"
   ],
   "videos": [
+    {
+      "topic": "The Compliance Siphon: How Intermittent Validation Traps the Subconscious Mind",
+      "language": "en",
+      "mode": "short",
+      "title": "The Compliance Siphon: Law #01 (Part 1/5)",
+      "description": "Uncover the chilling mechanics of the compliance siphon, a dark psychological trap where intermittent validation rewires your subconscious to crave approval from manipulators. By starving your ego of predictable praise and feeding it at random intervals, architects of social influence create an unbreakable loop of emotional dependency and absolute behavioral control.\n\nIn this first installment of our five-part mini-series, we expose how your brain's reward centers are weaponized against you. Discover the hidden warning signs of variable reinforcement before the next episode reveals the clandestine counter-tactic to sever this invisible leash forever.\n\n#DarkPsychology #IntermittentValidation #SubconsciousControl #SocialInfluence #ComplianceSiphon",
+      "tags": [
+        "compliance siphon",
+        "intermittent validation",
+        "dark psychology laws",
+        "subconscious manipulation"
+      ],
+      "duration_seconds": 34.2,
+      "youtube_video_id": "Z7Fq182KSgw",
+      "youtube_url": "https://www.youtube.com/shorts/Z7Fq182KSgw",
+      "facebook_video_id": "1725627632248582",
+      "facebook_url": "https://www.facebook.com/reel/1725627632248582",
+      "publish_at": "2026-12-13T22:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-13T17:46:39.887616+00:00"
+    },
     {
       "topic": "The Quiet Exit: Decoding the Behavioral Markers of Anticipatory Grief and Emotional Detachment Before a Relationship Ends",
       "language": "es",

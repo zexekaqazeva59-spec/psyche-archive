@@ -3,15 +3,42 @@
   "version": 2,
   "languages": {
     "en": {
-      "topics": [],
-      "script_hashes": [],
-      "titles": [],
-      "description_sigs": [],
-      "hashtag_sets": [],
-      "series_counter": 1,
+      "topics": [
+        "The Compliance Siphon: How Intermittent Validation Traps the Subconscious Mind"
+      ],
+      "script_hashes": [
+        "90932abb37c4c360897336deab69563083d64c9065365273a4380adf94194296"
+      ],
+      "titles": [
+        "The Compliance Siphon: Law #01 (Part 1/5)"
+      ],
+      "description_sigs": [
+        "uncover the chilling mechanics of the compliance siphon a dark psychological trap where intermittent validation rewires your subconscious to crave approval from manipulators by starving your ego of predictable praise and feeding it at random intervals architects of social influence create an unbreakable loop of emotional dependency and absolute behavioral control in this first installment of our f"
+      ],
+      "hashtag_sets": [
+        [
+          "#DarkPsychology",
+          "#IntermittentValidation",
+          "#SubconsciousControl",
+          "#SocialInfluence",
+          "#ComplianceSiphon"
+        ]
+      ],
+      "series_counter": 2,
       "series_theme": "The 5 Silent Laws of Dark Persuasion",
       "daily_long_videos": {},
-      "slot_status": {}
+      "slot_status": {
+        "short_2": {
+          "date_bdt": "2026-12-14",
+          "mode": "short",
+          "title": "The Compliance Siphon: Law #01 (Part 1/5)",
+          "publish_utc": "2026-12-13T22:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/Z7Fq182KSgw",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/1725627632248582",
+          "facebook_status": "scheduled"
+        }
+      }
     },
     "es": {
       "topics": [

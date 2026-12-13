@@ -1,54 +1,27 @@
-"""Live 14-platform status checker (7 YouTube channels + 7 Facebook pages + 4 daily slots)."""
+"""Live 14-platform status checker (7 YouTube channels + 7 Facebook pages)."""
 
 from __future__ import annotations
 
-import json
 import os
-from datetime import datetime
 from typing import Any, Dict, List
 
 import requests
 from dotenv import load_dotenv
 
-from engine.config import BASE_DIR, BDT_TZ, CHANNELS, HISTORY_DB_PATH, get_alternating_long_mode, get_env_for_channel
+from engine.config import BASE_DIR, CHANNELS, get_env_for_channel
 
 load_dotenv(BASE_DIR / ".env", override=True)
 
 FB_GRAPH_BASE = "https://graph.facebook.com/v21.0"
 FLAGS = {
-    "en": ("🇺🇸", "Psyche Archive", "S1 23:20 | S2 04:20 | L 06:50 | S3 08:50"),
-    "es": ("🇪🇸", "Español", "S1 18:50 | S2 01:20 | L 03:20 | S3 06:20"),
-    "de": ("🇩🇪", "Deutsch", "S1 18:20 | S2 23:20 | L 01:20 | S3 03:20"),
-    "fr": ("🇫🇷", "Français", "S1 18:35 | S2 23:35 | L 01:35 | S3 03:35"),
-    "pt": ("🇵🇹", "Português", "S1 21:20 | S2 03:20 | L 05:20 | S3 07:20"),
-    "ja": ("🇯🇵", "日本語", "S1 09:20 | S2 15:20 | L 17:20 | S3 19:20"),
-    "ko": ("🇰🇷", "한국어", "S1 09:50 | S2 15:50 | L 17:50 | S3 19:50"),
+    "en": ("🇺🇸", "Psyche Archive"),
+    "es": ("🇪🇸", "Español"),
+    "de": ("🇩🇪", "Deutsch"),
+    "fr": ("🇫🇷", "Français"),
+    "pt": ("🇵🇹", "Português"),
+    "ja": ("🇯🇵", "日本語"),
+    "ko": ("🇰🇷", "한국어"),
 }
-
-
-def _load_history() -> Dict[str, Any]:
-    if not HISTORY_DB_PATH.exists():
-        return {}
-    try:
-        return json.loads(HISTORY_DB_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
-
-
-def _format_slots(lang_hist: Dict[str, Any], bdt_date: str) -> str:
-    slots = lang_hist.get("slot_status", {})
-    parts = []
-    for key, tag in (("short_1", "S1"), ("short_2", "S2"), ("long", "L"), ("short_3", "S3")):
-        s = slots.get(key)
-        if not s or s.get("date_bdt") != bdt_date:
-            parts.append(f"{tag}:⏳")
-        elif s.get("youtube_status") == "quota_skipped":
-            parts.append(f"{tag}:🟡FB")
-        elif s.get("youtube_status") == "scheduled" or s.get("facebook_status") == "scheduled":
-            parts.append(f"{tag}:✅")
-        else:
-            parts.append(f"{tag}:⚠️")
-    return " ".join(parts)
 
 
 def check_youtube_channel(lang: str) -> Dict[str, Any]:
@@ -120,27 +93,18 @@ def check_facebook_page(lang: str) -> Dict[str, Any]:
 
 
 def build_status_report() -> str:
-    now_bdt = datetime.now(BDT_TZ)
-    bdt_date = now_bdt.strftime("%Y-%m-%d")
-    long_mode = "8-12m" if get_alternating_long_mode(now_bdt) == "medium" else "30-40m"
-    hist = _load_history().get("languages", {})
-
     yt_lines: List[str] = []
     fb_lines: List[str] = []
 
     for idx, lang in enumerate(CHANNELS.keys(), start=1):
-        flag, label, times = FLAGS.get(lang, ("🌐", lang.upper(), ""))
+        flag, label = FLAGS.get(lang, ("🌐", lang.upper()))
         yt = check_youtube_channel(lang)
         fb = check_facebook_page(lang)
-        slot_str = _format_slots(hist.get(lang, {}), bdt_date)
 
         if yt["ok"]:
-            yt_lines.append(
-                f"{idx}. {flag} {label}: {yt['subs']} Subs | {yt['hrs']} hrs | {yt['standing']}\n"
-                f"   📅 {slot_str} ({times} BDT)"
-            )
+            yt_lines.append(f"{idx}. {flag} {label}: {yt['subs']} Subs | {yt['hrs']} hrs | {yt['standing']}")
         else:
-            yt_lines.append(f"{idx}. {flag} {label}: ❌ {yt['error']}\n   📅 {slot_str}")
+            yt_lines.append(f"{idx}. {flag} {label}: ❌ {yt['error']}")
 
         if fb["ok"]:
             fb_lines.append(f"{idx}. {flag} {label}: {fb['followers']} Followers | ✅ No Copyright")
@@ -150,9 +114,8 @@ def build_status_report() -> str:
     return "\n".join(
         [
             "📊 <b>PSYCHE ARCHIVE — LIVE STATUS</b>",
-            f"🗓️ <b>{bdt_date} BDT</b> | Today's Long: <b>{long_mode}</b>",
             "",
-            "🎬 <b>YOUTUBE (7 CHANNELS + 4 DAILY SLOTS)</b>",
+            "🎬 <b>YOUTUBE (7 CHANNELS)</b>",
             *yt_lines,
             "",
             "📘 <b>FACEBOOK (7 PAGES)</b>",

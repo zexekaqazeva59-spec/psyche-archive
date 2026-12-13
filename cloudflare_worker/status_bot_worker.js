@@ -1,6 +1,7 @@
 /**
  * Psyche Archive - Serverless Cloudflare Worker Telegram Status Bot
- * Reports live YT/FB stats + daily 3 Shorts (S1, S2, S3) & alternating Long Video (8-12m / 30-40m) status.
+ * /check, /chack, /status -> Clean 14-platform live status
+ * /slots -> Optional daily 4-slot (3 Shorts + alternating Long) schedule view
  */
 
 const CHANNELS = [
@@ -13,14 +14,15 @@ const CHANNELS = [
   { lang: "ko", flag: "🇰🇷", label: "한국어", ytEnv: "YOUTUBE_REFRESH_TOKEN_KO", fbIdEnv: "FB_PAGE_ID_KO", fbTokEnv: "FB_PAGE_ACCESS_TOKEN_KO", times: "S1 09:50 | S2 15:50 | L 17:50 | S3 19:50" },
 ];
 
-const COMMANDS = new Set(["/check", "/chack", "/status", "check", "chack"]);
+const CHECK_COMMANDS = new Set(["/check", "/chack", "/status", "check", "chack"]);
+const SLOT_COMMANDS = new Set(["/slots", "slots"]);
 const HISTORY_URL = "https://raw.githubusercontent.com/zexekaqazeva59-spec/psyche-archive/main/data/history_db.json";
 
 function getBdtTodayInfo() {
   const bdtMs = Date.now() + 6 * 3600 * 1000;
   const d = new Date(bdtMs);
   const dateStr = d.toISOString().slice(0, 10);
-  const wd = d.getUTCDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+  const wd = d.getUTCDay();
   const longMode = [6, 1, 3, 5].includes(wd) ? "8-12m" : "30-40m";
   return { dateStr, longMode };
 }
@@ -51,24 +53,10 @@ async function getYouTubeAccessToken(clientId, clientSecret, refreshToken) {
   return data.access_token;
 }
 
-function formatSlotSummary(langHistory, bdtDate) {
-  const slots = langHistory?.slot_status || {};
-  const badge = (key, tag) => {
-    const s = slots[key];
-    if (!s || s.date_bdt !== bdtDate) return `${tag}:⏳`;
-    if (s.youtube_status === "scheduled" && s.facebook_status === "scheduled") return `${tag}:✅`;
-    if (s.youtube_status === "quota_skipped") return `${tag}:🟡FB`;
-    if (s.youtube_status === "scheduled" || s.facebook_status === "scheduled") return `${tag}:✅`;
-    return `${tag}:⚠️`;
-  };
-  return `${badge("short_1", "S1")} ${badge("short_2", "S2")} ${badge("long", "L")} ${badge("short_3", "S3")}`;
-}
-
-async function fetchYouTubeRow(ch, idx, env, history, bdtDate) {
+async function fetchYouTubeRow(ch, idx, env) {
   const ytRefresh = env[ch.ytEnv];
-  const slotLine = formatSlotSummary(history?.languages?.[ch.lang], bdtDate);
   if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !ytRefresh) {
-    return `${idx + 1}. ${ch.flag} ${ch.label}: Not configured | ${slotLine}`;
+    return `${idx + 1}. ${ch.flag} ${ch.label}: Not configured`;
   }
   try {
     const accessToken = await getYouTubeAccessToken(
@@ -82,15 +70,15 @@ async function fetchYouTubeRow(ch, idx, env, history, bdtDate) {
     );
     const ytData = await ytRes.json();
     const item = ytData.items?.[0];
-    if (!item) return `${idx + 1}. ${ch.flag} ${ch.label}: Not found | ${slotLine}`;
+    if (!item) return `${idx + 1}. ${ch.flag} ${ch.label}: Channel not found`;
     const s = item.statistics || {};
     const subs = s.subscriberCount || 0;
     const views = Number(s.viewCount || 0);
     const hrs = Math.floor(views / 60);
-    const copyright = item.status?.longUploadsStatus !== "disallowed" ? "✅ No Copyright" : "⚠️ Check";
-    return `${idx + 1}. ${ch.flag} ${ch.label}: ${subs} Subs | ${hrs} hrs | ${copyright}\n   📅 ${slotLine} (${ch.times} BDT)`;
+    const copyright = item.status?.longUploadsStatus !== "disallowed" ? "✅ No Copyright" : "⚠️ Check Status";
+    return `${idx + 1}. ${ch.flag} ${ch.label}: ${subs} Subs | ${hrs} hrs | ${copyright}`;
   } catch (err) {
-    return `${idx + 1}. ${ch.flag} ${ch.label}: ❌ ${err.message}\n   📅 ${slotLine}`;
+    return `${idx + 1}. ${ch.flag} ${ch.label}: ❌ ${err.message}`;
   }
 }
 
@@ -115,6 +103,18 @@ async function fetchFacebookRow(ch, idx, env) {
   }
 }
 
+function formatSlotSummary(langHistory, bdtDate) {
+  const slots = langHistory?.slot_status || {};
+  const badge = (key, tag) => {
+    const s = slots[key];
+    if (!s || s.date_bdt !== bdtDate) return `${tag}:⏳`;
+    if (s.youtube_status === "quota_skipped") return `${tag}:🟡FB`;
+    if (s.youtube_status === "scheduled" || s.facebook_status === "scheduled") return `${tag}:✅`;
+    return `${tag}:⚠️`;
+  };
+  return `${badge("short_1", "S1")} ${badge("short_2", "S2")} ${badge("long", "L")} ${badge("short_3", "S3")}`;
+}
+
 export default {
   async fetch(request, env) {
     if (request.method !== "POST") {
@@ -130,25 +130,36 @@ export default {
       return new Response("Unauthorized chat", { status: 200 });
     }
 
-    if (COMMANDS.has(text)) {
-      const { dateStr, longMode } = getBdtTodayInfo();
-      const history = await fetchHistory();
+    let report = "";
+    if (CHECK_COMMANDS.has(text)) {
       const [ytRows, fbRows] = await Promise.all([
-        Promise.all(CHANNELS.map((ch, i) => fetchYouTubeRow(ch, i, env, history, dateStr))),
+        Promise.all(CHANNELS.map((ch, i) => fetchYouTubeRow(ch, i, env))),
         Promise.all(CHANNELS.map((ch, i) => fetchFacebookRow(ch, i, env))),
       ]);
-
-      const report = [
-        `📊 <b>PSYCHE ARCHIVE — LIVE STATUS</b>`,
-        `🗓️ <b>${dateStr} BDT</b> | Today's Long: <b>${longMode}</b>`,
+      report = [
+        "📊 <b>PSYCHE ARCHIVE — LIVE STATUS</b>",
         "",
-        "🎬 <b>YOUTUBE (7 CHANNELS + 4 DAILY SLOTS)</b>",
+        "🎬 <b>YOUTUBE (7 CHANNELS)</b>",
         ...ytRows,
         "",
         "📘 <b>FACEBOOK (7 PAGES)</b>",
         ...fbRows,
       ].join("\n");
+    } else if (SLOT_COMMANDS.has(text)) {
+      const { dateStr, longMode } = getBdtTodayInfo();
+      const history = await fetchHistory();
+      const rows = CHANNELS.map(
+        (ch, i) =>
+          `${i + 1}. ${ch.flag} <b>${ch.label}</b>: ${formatSlotSummary(history?.languages?.[ch.lang], dateStr)}\n   ⏰ ${ch.times} BDT`
+      );
+      report = [
+        `🗓️ <b>DAILY SLOTS — ${dateStr} BDT</b> (Long: <b>${longMode}</b>)`,
+        "",
+        ...rows,
+      ].join("\n");
+    }
 
+    if (report) {
       await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

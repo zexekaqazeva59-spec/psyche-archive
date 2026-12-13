@@ -14,15 +14,42 @@
       "slot_status": {}
     },
     "es": {
-      "topics": [],
-      "script_hashes": [],
-      "titles": [],
-      "description_sigs": [],
-      "hashtag_sets": [],
-      "series_counter": 1,
+      "topics": [
+        "The Mirror Trap: How Mimicking Micro-Postures Induces Forced Compliance Without Consent"
+      ],
+      "script_hashes": [
+        "66eecfa434933fa5828387c97f4b48988a2dfcbcdf3cdb57548f55ed7cb1c2f0"
+      ],
+      "titles": [
+        "Ley #01 (Parte 1/5): La Trampa del Espejo"
+      ],
+      "description_sigs": [
+        "descubre el mecanismo oculto detrás de la sincronización inconsciente de micro posturas una táctica de influencia oscura que hackea el cerebro humano para forzar la sumisión sin que la víctima lo note en este primer episodio de nuestra serie exclusiva analizamos cómo el reflejo corporal anula el pensamiento crítico preparando el terreno para el siguiente nivel de control mental que revelaremos en "
+      ],
+      "hashtag_sets": [
+        [
+          "#PsicologiaOscura",
+          "#LenguajeCorporal",
+          "#ManipulacionMental",
+          "#SesgosCognitivos",
+          "#ControlSocial"
+        ]
+      ],
+      "series_counter": 2,
       "series_theme": "Las 5 Leyes Silenciosas de la Persuasión Oscura",
       "daily_long_videos": {},
-      "slot_status": {}
+      "slot_status": {
+        "short_2": {
+          "date_bdt": "2026-12-14",
+          "mode": "short",
+          "title": "Ley #01 (Parte 1/5): La Trampa del Espejo",
+          "publish_utc": "2026-12-13T19:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/u-D7265bXRU",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/1225258226682842",
+          "facebook_status": "scheduled"
+        }
+      }
     },
     "de": {
       "topics": [],

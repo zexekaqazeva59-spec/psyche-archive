@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Phantom Agreement: How Interrupted Eye Contact Triggers Subconscious Compliance",
+      "normalized_topic": "the phantom agreement how interrupted eye contact triggers subconscious compliance",
+      "mode": "short",
+      "created_at": "2026-12-13T12:53:27.121801+00:00"
+    },
+    {
       "topic": "The Default Fallacy: How Controlled Friction Rewires Your Brain into Total Subservience",
       "normalized_topic": "the default fallacy how controlled friction rewires your brain into total subservience",
       "mode": "short",
@@ -132,9 +138,43 @@
     "2847724",
     "2864647",
     "2508733",
-    "458842"
+    "458842",
+    "4807350",
+    "5630886",
+    "590490",
+    "6017581",
+    "10529756",
+    "7555693",
+    "4768502",
+    "4248008",
+    "7604619",
+    "6508068",
+    "3881133"
   ],
   "videos": [
+    {
+      "topic": "The Phantom Agreement: How Interrupted Eye Contact Triggers Subconscious Compliance",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #01 (Partie 1/5) : Le regard coupé qui force l'accord secret",
+      "description": "Découvrez le mécanisme insidieux de l'accord fantôme dans ce premier épisode de notre série sur les lois de la persuasion sombre. Lorsque quelqu'un rompt le contact visuel juste après une question, votre cerveau reptilien interprète ce vide comme une validation tacite et s'empresse de plier.\n\nPsyche Archive Français analyse les failles du subconscient et les biais cognitifs utilisés en manipulation sociale. Apprenez à décoder ces signaux non-verbaux pour reprendre le contrôle de vos décisions avant de découvrir la contre-tactique redoutable de la partie suivante.\n\n#PsychologieSombre #BiaisCognitif #ManipulationMentale #LangageCorporel #InfluenceSociale",
+      "tags": [
+        "accord fantome",
+        "contact visuel",
+        "persuasion sombre",
+        "biais cognitifs",
+        "psychologie comportementale"
+      ],
+      "duration_seconds": 32.06,
+      "youtube_video_id": "8I4nDxP2vbg",
+      "youtube_url": "https://www.youtube.com/shorts/8I4nDxP2vbg",
+      "facebook_video_id": "2946137265767774",
+      "facebook_url": "https://www.facebook.com/reel/2946137265767774",
+      "publish_at": "2026-12-13T17:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-13T12:53:28.444336+00:00"
+    },
     {
       "topic": "The Default Fallacy: How Controlled Friction Rewires Your Brain into Total Subservience",
       "language": "ko",

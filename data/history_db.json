@@ -36,15 +36,42 @@
       "slot_status": {}
     },
     "fr": {
-      "topics": [],
-      "script_hashes": [],
-      "titles": [],
-      "description_sigs": [],
-      "hashtag_sets": [],
-      "series_counter": 1,
+      "topics": [
+        "The Phantom Agreement: How Interrupted Eye Contact Triggers Subconscious Compliance"
+      ],
+      "script_hashes": [
+        "ace4247eee40d470906bb2601bd7ea35bd1330d7d3273529fe0012a75bb31cb3"
+      ],
+      "titles": [
+        "Loi #01 (Partie 1/5) : Le regard coupé qui force l'accord secret"
+      ],
+      "description_sigs": [
+        "découvrez le mécanisme insidieux de l accord fantôme dans ce premier épisode de notre série sur les lois de la persuasion sombre lorsque quelqu un rompt le contact visuel juste après une question votre cerveau reptilien interprète ce vide comme une validation tacite et s empresse de plier psyche archive français analyse les failles du subconscient et les biais cognitifs utilisés en manipulation so"
+      ],
+      "hashtag_sets": [
+        [
+          "#PsychologieSombre",
+          "#BiaisCognitif",
+          "#ManipulationMentale",
+          "#LangageCorporel",
+          "#InfluenceSociale"
+        ]
+      ],
+      "series_counter": 2,
       "series_theme": "Les 5 lois silencieuses de la persuasion sombre",
       "daily_long_videos": {},
-      "slot_status": {}
+      "slot_status": {
+        "short_2": {
+          "date_bdt": "2026-12-13",
+          "mode": "short",
+          "title": "Loi #01 (Partie 1/5) : Le regard coupé qui force l'accord secret",
+          "publish_utc": "2026-12-13T17:35:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/8I4nDxP2vbg",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/2946137265767774",
+          "facebook_status": "scheduled"
+        }
+      }
     },
     "pt": {
       "topics": [],

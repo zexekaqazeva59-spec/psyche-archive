@@ -339,34 +339,47 @@ def run_pipeline(
     if not results:
         return
 
-    # Build concise Telegram notification (NO pin alerts)
+    # Build Horizon-matched Telegram notification (NO pin alerts)
     lines: List[str] = []
+    ok_results = [r for r in results if r["status"] == "ok"]
+    if ok_results:
+        first = ok_results[0]
+        pub_utc = first["publish_utc"]
+        bst_dt = pub_utc.astimezone(BDT_TZ)
+        mode_label = {
+            "short": "SHORT",
+            "medium": "MEDIUM 8-12m",
+            "deep_dive": "DEEP-DIVE 30-40m",
+        }.get(first["mode"], first["mode"].upper())
+        scope_label = first["slot_type"].upper() if len(ok_results) == 1 else f"ALL | {mode_label}"
+
+        lines.extend(
+            [
+                f"⏰ <b>PRE-SCHEDULED ({scope_label}) READY!</b>",
+                f"🎯 Launch: {bst_dt.strftime('%I:%M %p BST')} ({pub_utc.strftime('%H:%M UTC')})",
+                f"✨ {len(ok_results)} Channel{'s' if len(ok_results) > 1 else ''} Locked & Subtitled!",
+                "",
+                f"📌 Title: {first['title']}",
+                f"⏱️ Duration: {_format_duration_display(first['duration'])}",
+                f"🏷️ Topic: {first.get('topic', '-')}",
+                "",
+            ]
+        )
+
     for r in results:
         if r["status"] == "ok":
-            pub_utc = r["publish_utc"]
-            bst_dt = pub_utc.astimezone(BDT_TZ)
-            mode_label = {
-                "short": "SHORT",
-                "medium": "MEDIUM (8-12m)",
-                "deep_dive": "DEEP-DIVE (30-40m)",
-            }.get(r["mode"], r["mode"].upper())
             yt_val = r["youtube"].get("url") or r["youtube"].get("reason", "-")
             fb_val = r["facebook"].get("url") or r["facebook"].get("reason", "-")
-            lines.extend(
-                [
-                    f"⏰ <b>PRE-SCHEDULED [{r['language'].upper()} | {r['slot_type'].upper()} | {mode_label}]</b>",
-                    f"🎯 Launch: {bst_dt.strftime('%I:%M %p BDT')} ({pub_utc.strftime('%H:%M UTC')})",
-                    f"📌 Title: {r['title']}",
-                    f"⏱️ Duration: {_format_duration_display(r['duration'])}",
-                    f"🔴 YouTube: {yt_val}",
-                    f"🔵 Facebook: {fb_val}",
-                ]
+            lines.append(
+                f"🌐 <b>[{r['language'].upper()}]:</b>\n"
+                f"   🔴 YouTube: {yt_val}\n"
+                f"   🔵 Facebook: {fb_val}"
             )
             if r.get("long_link"):
-                lines.append(f"🔗 Linked Long Video: {r['long_link']}")
+                lines.append(f"   🔗 Long Video: {r['long_link']}")
             lines.append("")
         else:
-            lines.append(f"❌ <b>[{r['language'].upper()} | {r['slot_type'].upper()}]</b>: {r.get('error', 'unknown')}\n")
+            lines.append(f"❌ <b>[{r['language'].upper()} | {r['slot_type'].upper()}]:</b> {r.get('error', 'unknown')}\n")
 
     send_telegram_summary("\n".join(lines).strip())
     db.log_activity("pipeline", f"Completed {len(results)} tasks in run {run_id}")

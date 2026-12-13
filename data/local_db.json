@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Silence Threshold: How Strategic Conversational Pauses Hijack Decision-Making Subconsciously",
+      "normalized_topic": "the silence threshold how strategic conversational pauses hijack decisionmaking subconsciously",
+      "mode": "short",
+      "created_at": "2026-12-13T22:02:57.345091+00:00"
+    },
+    {
       "topic": "The Invisibility Anchor: How Subconscious Gaze Aversion Destroys Social Authority and Rewires Peripheral Dominance",
       "normalized_topic": "the invisibility anchor how subconscious gaze aversion destroys social authority and rewires peripheral dominance",
       "mode": "short",
@@ -274,9 +280,39 @@
     "5413170",
     "10102767",
     "8459167",
-    "6577149"
+    "6577149",
+    "10427641",
+    "10226776",
+    "10469379",
+    "515923",
+    "7915031",
+    "4651185",
+    "6183296",
+    "2561960"
   ],
   "videos": [
+    {
+      "topic": "The Silence Threshold: How Strategic Conversational Pauses Hijack Decision-Making Subconsciously",
+      "language": "en",
+      "mode": "short",
+      "title": "Why Strangers Steal Your Moral Compass Instantly",
+      "description": "Watch the full psychological breakdown here: https://youtu.be/yjMN0hEnVFQ\n\nHave you ever wondered why your deepest ethical boundaries dissolve the moment you enter a crowded room of strangers? In today's deep dive, we expose the exact subconscious mechanics behind the phantom consensus and how manufactured social proof rewires your moral autonomy in real time. \n\nDiscover the dark psychology of social influence and learn why your brain instantly surrenders its core values under invisible pressure. Watch the full breakdown on Psyche Archive to uncover the hidden defense protocols against psychological manipulation.\n\n#MoralSurrender #PhantomConsent #EthicalBlindspot #GroupthinkMatrix #SubconsciousShield",
+      "tags": [
+        "moral autonomy",
+        "social proof",
+        "dark psychology",
+        "behavioral control"
+      ],
+      "duration_seconds": 39.12,
+      "youtube_video_id": "yERkaruDufU",
+      "youtube_url": "https://www.youtube.com/shorts/yERkaruDufU",
+      "facebook_video_id": "1702556414900909",
+      "facebook_url": "https://www.facebook.com/reel/1702556414900909",
+      "publish_at": "2026-12-14T02:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-13T22:02:58.551785+00:00"
+    },
     {
       "topic": "The Invisibility Anchor: How Subconscious Gaze Aversion Destroys Social Authority and Rewires Peripheral Dominance",
       "language": "pt",

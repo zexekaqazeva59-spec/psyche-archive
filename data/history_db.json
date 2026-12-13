@@ -4,22 +4,33 @@
   "languages": {
     "en": {
       "topics": [
+        "The Silence Threshold: How Strategic Conversational Pauses Hijack Decision-Making Subconsciously",
         "The Phantom Consensus: How Manufactured Social Proof Rewires Moral Autonomy in Real Time",
         "The Compliance Siphon: How Intermittent Validation Traps the Subconscious Mind"
       ],
       "script_hashes": [
+        "0c065a1defc53a3e71cf3e164fefd698acf78c3caf7d96e198a1b2db9898e24a",
         "f223dd0aa1f00cc8f443f3a25f06093b9c3850dbdf164c3a7e26d424ac348217",
         "90932abb37c4c360897336deab69563083d64c9065365273a4380adf94194296"
       ],
       "titles": [
+        "Why Strangers Steal Your Moral Compass Instantly",
         "Why Your Brain Instantly Surrenders Its Morals To Strangers",
         "The Compliance Siphon: Law #01 (Part 1/5)"
       ],
       "description_sigs": [
+        "have you ever wondered why your deepest ethical boundaries dissolve the moment you enter a crowded room of strangers in today s deep dive we expose the exact subconscious mechanics behind the phantom consensus and how manufactured social proof rewires your moral autonomy in real time discover the dark psychology of social influence and learn why your brain instantly surrenders its core values unde",
         "ever wonder why your strongest moral convictions suddenly vanish when everyone around you disagrees in this deep dive psychological case study we expose the phantom consensus a covert manipulation matrix where manufactured social proof hijacks your moral autonomy in real time discover the hidden behavioral tells and cognitive biases that force your brain to override its own ethical compass to fit ",
         "uncover the chilling mechanics of the compliance siphon a dark psychological trap where intermittent validation rewires your subconscious to crave approval from manipulators by starving your ego of predictable praise and feeding it at random intervals architects of social influence create an unbreakable loop of emotional dependency and absolute behavioral control in this first installment of our f"
       ],
       "hashtag_sets": [
+        [
+          "#MoralSurrender",
+          "#PhantomConsent",
+          "#EthicalBlindspot",
+          "#GroupthinkMatrix",
+          "#SubconsciousShield"
+        ],
         [
           "#PhantomConsensus",
           "#MoralAutonomy",
@@ -68,6 +79,16 @@
           "youtube_url": "https://youtu.be/yjMN0hEnVFQ",
           "youtube_status": "scheduled",
           "facebook_url": "https://www.facebook.com/1527228733802665/videos/1212090181380624",
+          "facebook_status": "scheduled"
+        },
+        "short_3": {
+          "date_bdt": "2026-12-14",
+          "mode": "short",
+          "title": "Why Strangers Steal Your Moral Compass Instantly",
+          "publish_utc": "2026-12-14T02:50:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/yERkaruDufU",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/1702556414900909",
           "facebook_status": "scheduled"
         }
       }

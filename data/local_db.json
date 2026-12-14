@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Extraction Loop: How Strategic Micro-Nods Weaponize Mirror Neurons to Induce Blind Capitulation",
+      "normalized_topic": "the extraction loop how strategic micronods weaponize mirror neurons to induce blind capitulation",
+      "mode": "short",
+      "created_at": "2026-12-14T09:28:56.478514+00:00"
+    },
+    {
       "topic": "The Mimicry Trap: How Subconscious Postural Echoing Forces Compliance Without Consent",
       "normalized_topic": "the mimicry trap how subconscious postural echoing forces compliance without consent",
       "mode": "short",
@@ -328,9 +334,40 @@
     "4317099",
     "474124",
     "1859616",
-    "6680399"
+    "6680399",
+    "7830087",
+    "2979094",
+    "6183295",
+    "1852934",
+    "1265563",
+    "863667",
+    "1190507",
+    "8070703"
   ],
   "videos": [
+    {
+      "topic": "The Extraction Loop: How Strategic Micro-Nods Weaponize Mirror Neurons to Induce Blind Capitulation",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #02 (Partie 2/5) : Le piège des micro-signes",
+      "description": "Découvrez comment un simple mouvement inconscient de la tête suffit à pirater vos neurones miroirs et à briser votre résistance mentale. Cette deuxième loi explore les mécanismes obscurs de la soumission induite par la synchronisation comportementale.\n\nDans cet épisode de notre mini-série dédiée aux influences invisibles, décryptez la boucle d'extraction qui pousse l'esprit à céder sans un mot. Préparez-vous à affronter la réalité de la manipulation sociale avant de découvrir l'arme ultime dans l'épisode suivant.\n\n#BoucleExtraction #NeuronesMiroirs #SoumissionAveugle #InfluenceSubliminale #PsychologieComportementale",
+      "tags": [
+        "micro-nod",
+        "neurones miroirs",
+        "soumission",
+        "manipulation",
+        "psychologie sombre"
+      ],
+      "duration_seconds": 29.4,
+      "youtube_video_id": "1zytb3dQIeQ",
+      "youtube_url": "https://www.youtube.com/shorts/1zytb3dQIeQ",
+      "facebook_video_id": "1413372417341941",
+      "facebook_url": "https://www.facebook.com/reel/1413372417341941",
+      "publish_at": "2026-12-14T12:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-14T09:28:57.769840+00:00"
+    },
     {
       "topic": "The Mimicry Trap: How Subconscious Postural Echoing Forces Compliance Without Consent",
       "language": "de",

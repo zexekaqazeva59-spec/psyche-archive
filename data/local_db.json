@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Premature Ghost: How Subconscious Over-Correction Signals an Imminent Betrayal",
+      "normalized_topic": "the premature ghost how subconscious overcorrection signals an imminent betrayal",
+      "mode": "short",
+      "created_at": "2026-12-14T19:56:49.633779+00:00"
+    },
+    {
       "topic": "The Compliance Mirage: How Manufactured Cognitive Dissonance Weaponizes Self-Justification to Rewrite Moral Boundaries",
       "normalized_topic": "the compliance mirage how manufactured cognitive dissonance weaponizes selfjustification to rewrite moral boundaries",
       "mode": "deep_dive",
@@ -428,9 +434,36 @@
     "6047465",
     "2604159",
     "1155421",
-    "1936954"
+    "1936954",
+    "4214414",
+    "8544672",
+    "7468593",
+    "4830751",
+    "171976"
   ],
   "videos": [
+    {
+      "topic": "The Premature Ghost: How Subconscious Over-Correction Signals an Imminent Betrayal",
+      "language": "es",
+      "mode": "short",
+      "title": "El fantasma prematuro: cuando fingen cercanía antes de huir",
+      "description": "Mira el análisis psicológico completo aquí: https://youtu.be/B59fX-uGWKY\n\nExiste una señal oscura en la psicología humana: cuando alguien planea traicionarte o abandonarte, su subconsciente sobrecompensa con amabilidad fingida días antes. Analizamos cómo el cerebro humano intenta borrar su culpa simulando una conexión que ya está muerta en su interior.\n\nEste cortometraje revela el mecanismo oculto detrás de la retirada silenciosa. Descubre la anatomía completa de este sesgo de defensa y los protocolos exactos para identificar la mentira antes de que el golpe sea irreversible en el episodio completo de hoy.\n\n#FantasmaPrematuro #SobrecompensacionOculta #TraicionSilenciosa #PsicologiaDelEngaño #SeñalesDeAbandono",
+      "tags": [
+        "retirada silenciosa",
+        "psicologia oscura",
+        "duelo anticipado",
+        "conducta subconsciente"
+      ],
+      "duration_seconds": 41.04,
+      "youtube_video_id": "R3QiqNWS1iE",
+      "youtube_url": "https://www.youtube.com/shorts/R3QiqNWS1iE",
+      "facebook_video_id": "1203754402184754",
+      "facebook_url": "https://www.facebook.com/reel/1203754402184754",
+      "publish_at": "2026-12-15T00:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-14T19:56:50.861336+00:00"
+    },
     {
       "topic": "The Compliance Mirage: How Manufactured Cognitive Dissonance Weaponizes Self-Justification to Rewrite Moral Boundaries",
       "language": "pt",

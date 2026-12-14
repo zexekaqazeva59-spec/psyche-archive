@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Mimicry Mirror: How Synchronized Micro-Movements Weaponize Trust Without Consensual Awareness",
+      "normalized_topic": "the mimicry mirror how synchronized micromovements weaponize trust without consensual awareness",
+      "mode": "short",
+      "created_at": "2026-12-14T10:46:44.696299+00:00"
+    },
+    {
       "topic": "The Erasure Effect: How Anticipated Loss Triggers Subconscious Panic and Manufactured Obsession",
       "normalized_topic": "the erasure effect how anticipated loss triggers subconscious panic and manufactured obsession",
       "mode": "short",
@@ -354,9 +360,37 @@
     "2961723",
     "4950141",
     "6885229",
-    "6947339"
+    "6947339",
+    "5807013",
+    "76893",
+    "4465032",
+    "629431",
+    "913046",
+    "10528343"
   ],
   "videos": [
+    {
+      "topic": "The Mimicry Mirror: How Synchronized Micro-Movements Weaponize Trust Without Consensual Awareness",
+      "language": "ko",
+      "mode": "short",
+      "title": "무의식을 속여 신뢰를 빼앗는 미러링 법칙 #01 (1/5부)",
+      "description": "누군가와 이야기를 나눌 때 유독 빨리 친밀감을 느낀 적이 있으신가요? 이는 단순한 호감이 아니라, 상대방이 당신의 무의식을 겨냥해 미세한 신체 동작을 동기화하고 있는 '미러링 기법'일 가능성이 큽니다. 상대가 호흡 주기와 눈밝임, 몸의 기울임을 똑같이 복사하는 순간, 당신의 뇌는 상대를 비판 없이 신뢰하도록 지배당합니다.\n\n'침묵의 심리 지배 5가지 법칙'의 첫 번째 편에서는 자신도 모르게 상대에게 통제권을 넘겨주게 만드는 무의식적 미러링의 원리를 파헤칩니다. 상대의 의도적인 신체 동기화를 알아차리지 못하면 결코 심리적 주도권을 가져올 수 없습니다. 다음 2부에서는 이 위험한 조작을 단번에 무력화하는 심리 반격술을 공개합니다.\n\n#미러링효과 #다크심리학 #무의식지배 #침묵의심리학 #심리조종",
+      "tags": [
+        "미러링 심리학",
+        "무의식 조종",
+        "다크 심리학",
+        "바디랭귀지 분석"
+      ],
+      "duration_seconds": 40.68,
+      "youtube_video_id": "eM1BuyKyC-g",
+      "youtube_url": "https://www.youtube.com/shorts/eM1BuyKyC-g",
+      "facebook_video_id": "1805686460661212",
+      "facebook_url": "https://www.facebook.com/reel/1805686460661212",
+      "publish_at": "2026-12-14T13:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-14T10:46:45.939624+00:00"
+    },
     {
       "topic": "The Erasure Effect: How Anticipated Loss Triggers Subconscious Panic and Manufactured Obsession",
       "language": "ja",

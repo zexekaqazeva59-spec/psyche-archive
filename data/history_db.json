@@ -185,15 +185,42 @@
       }
     },
     "de": {
-      "topics": [],
-      "script_hashes": [],
-      "titles": [],
-      "description_sigs": [],
-      "hashtag_sets": [],
-      "series_counter": 1,
+      "topics": [
+        "The Mimicry Trap: How Subconscious Postural Echoing Forces Compliance Without Consent"
+      ],
+      "script_hashes": [
+        "f0369afe6aef50220613e61e1b71654eae481a3331877b1fcacba0c80dfeac51"
+      ],
+      "titles": [
+        "Gesetz #01 (Teil 1/5): Die unsichtbare Marionette"
+      ],
+      "description_sigs": [
+        "erfahre in teil 1 unserer dunklen psychologie reihe wie das unbewusste spiegeln von körperhaltungen deinen willen bricht ohne deine zustimmung übernimmt eine fremde hand die kontrolle über deine entscheidungen tauche ein in die tiefen des chameleon effekts und entdecke wie meister der dunklen manipulation soziale compliance erzwingen während du glaubst selbst zu handeln folge dem verborgenen pfad "
+      ],
+      "hashtag_sets": [
+        [
+          "#DunklePsychologie",
+          "#Körpersprache",
+          "#MimikryFalle",
+          "#MentaleManipulation",
+          "#Verhaltenstaktik"
+        ]
+      ],
+      "series_counter": 2,
       "series_theme": "Die 5 stillen Gesetze der dunklen Überzeugung",
       "daily_long_videos": {},
-      "slot_status": {}
+      "slot_status": {
+        "short_1": {
+          "date_bdt": "2026-12-14",
+          "mode": "short",
+          "title": "Gesetz #01 (Teil 1/5): Die unsichtbare Marionette",
+          "publish_utc": "2026-12-14T12:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/K2zB758QgKA",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/1011380058246750",
+          "facebook_status": "scheduled"
+        }
+      }
     },
     "fr": {
       "topics": [

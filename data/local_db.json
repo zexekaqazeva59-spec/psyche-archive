@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Mimicry Trap: How Subconscious Postural Echoing Forces Compliance Without Consent",
+      "normalized_topic": "the mimicry trap how subconscious postural echoing forces compliance without consent",
+      "mode": "short",
+      "created_at": "2026-12-14T09:06:21.659845+00:00"
+    },
+    {
       "topic": "The Amnesia Loop: How Intermittent Information Gaps Weaponize Curiosity and Hijack Subconscious Obsession",
       "normalized_topic": "the amnesia loop how intermittent information gaps weaponize curiosity and hijack subconscious obsession",
       "mode": "medium",
@@ -321,9 +327,33 @@
     "4996811",
     "4317099",
     "474124",
-    "1859616"
+    "1859616",
+    "6680399"
   ],
   "videos": [
+    {
+      "topic": "The Mimicry Trap: How Subconscious Postural Echoing Forces Compliance Without Consent",
+      "language": "de",
+      "mode": "short",
+      "title": "Gesetz #01 (Teil 1/5): Die unsichtbare Marionette",
+      "description": "Erfahre in Teil 1 unserer dunklen Psychologie-Reihe, wie das unbewusste Spiegeln von Körperhaltungen deinen Willen bricht. Ohne deine Zustimmung übernimmt eine fremde Hand die Kontrolle über deine Entscheidungen.\n\nTauche ein in die Tiefen des Chameleon-Effekts und entdecke, wie Meister der dunklen Manipulation soziale Compliance erzwingen, während du glaubst, selbst zu handeln. Folge dem verborgenen Pfad der mentalen Programmierung.\n\n#DunklePsychologie #Körpersprache #MimikryFalle #MentaleManipulation #Verhaltenstaktik",
+      "tags": [
+        "dunkle psychologie",
+        "körperhaltung spiegeln",
+        "chameleon effekt",
+        "soziale compliance",
+        "psychologische manipulation"
+      ],
+      "duration_seconds": 44.14,
+      "youtube_video_id": "K2zB758QgKA",
+      "youtube_url": "https://www.youtube.com/shorts/K2zB758QgKA",
+      "facebook_video_id": "1011380058246750",
+      "facebook_url": "https://www.facebook.com/reel/1011380058246750",
+      "publish_at": "2026-12-14T12:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-14T09:06:22.431647+00:00"
+    },
     {
       "topic": "The Amnesia Loop: How Intermittent Information Gaps Weaponize Curiosity and Hijack Subconscious Obsession",
       "language": "ja",

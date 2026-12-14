@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Mirage Anchor: How Implanting Flawed Memories Weaponizes Nostalgia Against Independent Free Will",
+      "normalized_topic": "the mirage anchor how implanting flawed memories weaponizes nostalgia against independent free will",
+      "mode": "short",
+      "created_at": "2026-12-14T18:10:04.348912+00:00"
+    },
+    {
       "topic": "The Obedience Echo: How Premicro-Expression Mimicry Hijacks Subconscious Compliance and Erases Free Will",
       "normalized_topic": "the obedience echo how premicroexpression mimicry hijacks subconscious compliance and erases free will",
       "mode": "short",
@@ -402,9 +408,36 @@
     "3401730",
     "6277270",
     "268151",
-    "4358506"
+    "4358506",
+    "298115",
+    "2725337",
+    "7974197",
+    "3814214"
   ],
   "videos": [
+    {
+      "topic": "The Mirage Anchor: How Implanting Flawed Memories Weaponizes Nostalgia Against Independent Free Will",
+      "language": "en",
+      "mode": "short",
+      "title": "Law #02 (Part 2/5): The Mirage Anchor of False Nostalgia",
+      "description": "Welcome to Part 2 of our 5-part exploration into the silent laws of dark persuasion. In this installment, Psyche Archive exposes 'The Mirage Anchor'—a psychological weapon that implants entirely fabricated memories into your past, weaponizing your own nostalgia against your independent free will.\n\nDiscover how master manipulators rewrite your personal history, hijacking your emotional triggers to make compliance feel like your own idea. Watch until the ultimate curiosity cliffhanger to see what dark psychological law awaits you in Part 3.\n\n#MirageAnchor #FalseNostalgia #MemoryImplantation #CognitiveHijack #DarkPersuasion",
+      "tags": [
+        "false memories",
+        "dark psychology",
+        "nostalgia manipulation",
+        "cognitive bias",
+        "subconscious control"
+      ],
+      "duration_seconds": 36.67,
+      "youtube_video_id": "lPZwesfDJJ8",
+      "youtube_url": "https://www.youtube.com/shorts/lPZwesfDJJ8",
+      "facebook_video_id": "1499113918997745",
+      "facebook_url": "https://www.facebook.com/reel/1499113918997745",
+      "publish_at": "2026-12-14T22:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-14T18:10:05.552904+00:00"
+    },
     {
       "topic": "The Obedience Echo: How Premicro-Expression Mimicry Hijacks Subconscious Compliance and Erases Free Will",
       "language": "pt",

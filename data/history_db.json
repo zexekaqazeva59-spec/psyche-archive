@@ -283,22 +283,33 @@
     },
     "pt": {
       "topics": [
+        "The Echo Trap: How Subconscious Acoustic Mirroring Hijacks Trust and Bypasses Critical Defense Mechanisms",
         "The Invisibility Anchor: How Subconscious Gaze Aversion Destroys Social Authority and Rewires Peripheral Dominance",
         "The Mimicry Parasite: How Chameleon Behaviors Rewire the Subconscious to Steal Identities"
       ],
       "script_hashes": [
+        "6ccfef1c0a8f239c45ad3254ee0cc019acfc9eb1b52437c095e26de94e72ebf7",
         "2fcc7f4f562c0730c5b8dddecd61326413f906d41b4640d33ec7ae5aa5cd1050",
         "e3a1d7bcbf676bcce552a28d02d271c9796072017ac1febc66342e61f41b2691"
       ],
       "titles": [
+        "A Armadilha do Eco: Lei #01 (Parte 1/5)",
         "O Parasita Que Rouba Sua Alma Social",
         "O Parasita Psicológico Que Rouba Sua Identidade Sem Você Perceber"
       ],
       "description_sigs": [
+        "descubra como a manipulação do tom de voz e o espelhamento acústico subconsciente bypassam as defesas críticas do cérebro humano esta primeira lei da persuasão sombria revela os mecanismos ocultos usados para sequestrar a confiança alheia instantaneamente explore os recantos mais profundos da psicologia comportamental e aprenda a identificar os gatilhos invisíveis que governam a influência social ",
         "existe um parasita psicológico invisível que opera nas sombras do seu subconsciente mimetizando seus trejeitos para esvaziar gradualmente a sua verdadeira identidade social e dominar suas decisões diárias sem o seu consentimento neste corte urgente revelamos como esse mecanismo de camuflagem neural destrói sua autonomia e subverte sua autoridade social para entender a anatomia completa desse ataqu",
         "você já conheceu alguém que espelha cada gesto opinião e paixão sua apenas para perceber que essa pessoa está sugando lentamente a sua essência neste estudo de caso psicológico profundo revelamos a sombria realidade do comportamento camaleão e o parasita de mimetismo que reprograma sua mente subconsciente descubra os sinais comportamentais ocultos os vieses cognitivos e os padrões de influência ve"
       ],
       "hashtag_sets": [
+        [
+          "#ArmadilhaDoEco",
+          "#MimetismoAcustico",
+          "#PersuasaoSombria",
+          "#NeuromarketingOculto",
+          "#DefesaSubconsciente"
+        ],
         [
           "#ParasitaMental",
           "#MimetismoSocial",
@@ -314,7 +325,7 @@
           "#PredadoresSociais"
         ]
       ],
-      "series_counter": 1,
+      "series_counter": 2,
       "series_theme": "As 5 Leis Silenciosas da Persuasão Sombria",
       "daily_long_videos": {
         "2026-12-14": {
@@ -347,6 +358,16 @@
           "youtube_url": "https://www.youtube.com/shorts/cQ6sdK1zdOA",
           "youtube_status": "scheduled",
           "facebook_url": "https://www.facebook.com/reel/3284657701735437",
+          "facebook_status": "scheduled"
+        },
+        "short_1": {
+          "date_bdt": "2026-12-14",
+          "mode": "short",
+          "title": "A Armadilha do Eco: Lei #01 (Parte 1/5)",
+          "publish_utc": "2026-12-14T15:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/evfr4kQCnM4",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/1542259804465363",
           "facebook_status": "scheduled"
         }
       }

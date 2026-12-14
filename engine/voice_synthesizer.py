@@ -268,6 +268,7 @@ class VoiceSynthesizer:
         for cal_pass in range(2):
             if duration_s <= 0:
                 break
+            prev_rate = rate_pct
             if duration_s > spec.max_duration:
                 delta = int(round(((duration_s / spec.max_duration) - 1.0) * 100.0)) + 3
                 rate_pct = min(30, rate_pct + max(4, delta))
@@ -275,6 +276,9 @@ class VoiceSynthesizer:
                 delta = int(round((1.0 - (duration_s / spec.min_duration)) * 100.0)) + 3
                 rate_pct = max(-24, rate_pct - max(4, delta))
             else:
+                break
+
+            if rate_pct == prev_rate:
                 break
 
             logger.info(

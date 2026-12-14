@@ -152,12 +152,19 @@ STRUCTURE:
 - Final 2 seconds (Last scene): End with a 2-second curiosity cliffhanger CTA teasing Episode {next_part}/5 (e.g., teasing the even darker counter-tactic revealed in Part {next_part}/5). STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
 """
 
+        if lang == "ja":
+            length_rule = "STRICTLY 165-200 Japanese characters total across all scenes (~15-19 chars per scene) so voiceover stays ~30-38s!"
+        elif lang == "ko":
+            length_rule = "STRICTLY 175-215 Korean characters (~50-65 words) total across all scenes (~17-21 chars per scene) so voiceover stays ~30-38s!"
+        else:
+            length_rule = "STRICTLY 82-98 spoken words total so voiceover stays ~30-38s!"
+
         prompt = f"""
 You are a native {ch['name']} master documentary writer for "{ch['brand_name']}" (Dark Psychology, Subconscious Behavior, Cognitive Biases, Body Language Secrets, Social Influence).
 Target Language: {ch['name']} (write 100% natively in {ch['name']}, EXCEPT visual_prompt and pixabay_query which must be in English).
 
 Topic: "{topic}"
-Format: Short ({spec.min_duration}-{spec.max_duration} seconds, STRICTLY 82-98 spoken words total so voiceover stays ~30-38s!).
+Format: Short ({spec.min_duration}-{spec.max_duration} seconds, {length_rule}).
 Scene count: 10 to 12 fast-paced scenes (~2.5-3.5s each).
 
 {funnel_instructions}

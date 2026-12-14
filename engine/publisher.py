@@ -162,69 +162,91 @@ class Publisher:
 
         sched_ts = int(scheduled_dt.timestamp())
 
-        # Strict aspect-ratio endpoint guard: 9:16 -> video_reels, 16:9 -> horizontal /videos only
-        if spec.is_short:
-            return self._upload_fb_reel(page_id, page_token, video_path, f"{title}\n\n{description}", sched_ts)
+        # Strict aspect-ratio endpoint guard: 9:16 -> video_reels (with resumable fallback), 16:9 -> horizontal /videos only
+        try:
+            if spec.is_short:
+                return self._upload_fb_reel(page_id, page_token, video_path, f"{title}\n\n{description}", sched_ts)
 
-        return self._upload_fb_resumable_video(
-            page_id, page_token, video_path, title, description, sched_ts
-        )
+            return self._upload_fb_resumable_video(
+                page_id, page_token, video_path, title, description, sched_ts
+            )
+        except Exception as exc:
+            logger.error("[%s] Facebook upload failed (%s); preserving YouTube result.", lang, exc)
+            return {"skipped": True, "reason": f"FB upload error: {str(exc)[:140]}"}
 
     def _upload_fb_reel(
         self, page_id: str, token: str, video_path: Path, caption: str, scheduled_ts: int
     ) -> Dict[str, Any]:
         file_size = video_path.stat().st_size
-        start_resp = requests.post(
-            f"{FB_GRAPH_BASE}/{page_id}/video_reels",
-            data={"upload_phase": "start", "access_token": token},
-            timeout=30,
-        )
-        start_resp.raise_for_status()
-        start_data = start_resp.json()
-        video_id = start_data["video_id"]
-        upload_url = start_data["upload_url"]
+        last_err: Optional[Exception] = None
 
-        with open(video_path, "rb") as fh:
-            up_resp = requests.post(
-                upload_url,
-                headers={
-                    "Authorization": f"OAuth {token}",
-                    "offset": "0",
-                    "file_size": str(file_size),
-                },
-                data=fh.read(),
-                timeout=300,
-            )
-        up_resp.raise_for_status()
+        for attempt in range(1, 4):
+            try:
+                start_resp = requests.post(
+                    f"{FB_GRAPH_BASE}/{page_id}/video_reels",
+                    data={"upload_phase": "start", "access_token": token},
+                    timeout=30,
+                )
+                if start_resp.status_code != 200:
+                    raise RuntimeError(f"FB Reel start HTTP {start_resp.status_code}: {start_resp.text[:200]}")
+                start_data = start_resp.json()
+                video_id = start_data["video_id"]
+                upload_url = start_data["upload_url"]
 
-        fin_resp = requests.post(
-            f"{FB_GRAPH_BASE}/{page_id}/video_reels",
-            data={
-                "upload_phase": "finish",
-                "video_id": video_id,
-                "video_state": "SCHEDULED",
-                "scheduled_publish_time": str(scheduled_ts),
-                "description": caption[:2000],
-                "access_token": token,
-            },
-            timeout=60,
-        )
-        if fin_resp.status_code != 200:
-            logger.warning("FB Reel SCHEDULED failed (%s), falling back to PUBLISHED", fin_resp.text[:120])
-            fin_resp = requests.post(
-                f"{FB_GRAPH_BASE}/{page_id}/video_reels",
-                data={
-                    "upload_phase": "finish",
-                    "video_id": video_id,
-                    "video_state": "PUBLISHED",
-                    "description": caption[:2000],
-                    "access_token": token,
-                },
-                timeout=60,
-            )
-        fin_resp.raise_for_status()
-        url = f"https://www.facebook.com/reel/{video_id}"
-        return {"video_id": video_id, "url": url}
+                with open(video_path, "rb") as fh:
+                    up_resp = requests.post(
+                        upload_url,
+                        headers={
+                            "Authorization": f"OAuth {token}",
+                            "offset": "0",
+                            "file_size": str(file_size),
+                            "Content-Type": "application/octet-stream",
+                        },
+                        data=fh.read(),
+                        timeout=300,
+                    )
+                if up_resp.status_code != 200:
+                    raise RuntimeError(f"FB Reel rupload HTTP {up_resp.status_code}: {up_resp.text[:250]}")
+
+                fin_resp = requests.post(
+                    f"{FB_GRAPH_BASE}/{page_id}/video_reels",
+                    data={
+                        "upload_phase": "finish",
+                        "video_id": video_id,
+                        "video_state": "SCHEDULED",
+                        "scheduled_publish_time": str(scheduled_ts),
+                        "description": caption[:2000],
+                        "access_token": token,
+                    },
+                    timeout=60,
+                )
+                if fin_resp.status_code != 200:
+                    logger.warning("FB Reel SCHEDULED failed (%s), falling back to PUBLISHED", fin_resp.text[:140])
+                    fin_resp = requests.post(
+                        f"{FB_GRAPH_BASE}/{page_id}/video_reels",
+                        data={
+                            "upload_phase": "finish",
+                            "video_id": video_id,
+                            "video_state": "PUBLISHED",
+                            "description": caption[:2000],
+                            "access_token": token,
+                        },
+                        timeout=60,
+                    )
+                if fin_resp.status_code != 200:
+                    raise RuntimeError(f"FB Reel finish HTTP {fin_resp.status_code}: {fin_resp.text[:200]}")
+
+                url = f"https://www.facebook.com/reel/{video_id}"
+                return {"video_id": video_id, "url": url}
+            except Exception as exc:
+                last_err = exc
+                logger.warning("FB Reel attempt %d/3 failed: %s", attempt, exc)
+                if attempt < 3:
+                    time.sleep(15 * attempt)
+
+        logger.warning("FB Reel rupload failed after 3 attempts (%s); falling back to resumable /videos!", last_err)
+        title_line = caption.splitlines()[0][:250] if caption else "Psyche Archive"
+        return self._upload_fb_resumable_video(page_id, token, video_path, title_line, caption, scheduled_ts)
 
     def _upload_fb_resumable_video(
         self,

@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Credulity Loop: How Weaponized Micro-Confessions Bypass Subconscious Defenses and Hijack Trust",
+      "normalized_topic": "the credulity loop how weaponized microconfessions bypass subconscious defenses and hijack trust",
+      "mode": "short",
+      "created_at": "2026-12-14T15:33:40.162905+00:00"
+    },
+    {
       "topic": "The Anchored Shadow: How Spatial Encroachment Hijacks Personal Boundaries to Force Unconscious Compliance",
       "normalized_topic": "the anchored shadow how spatial encroachment hijacks personal boundaries to force unconscious compliance",
       "mode": "short",
@@ -386,9 +392,36 @@
     "2594947",
     "564460",
     "2179122",
-    "2408508"
+    "2408508",
+    "3401730",
+    "6277270",
+    "268151",
+    "4358506"
   ],
   "videos": [
+    {
+      "topic": "The Credulity Loop: How Weaponized Micro-Confessions Bypass Subconscious Defenses and Hijack Trust",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #02 (Parte 2/5): El Bucle de Credulidad y las Microconfesiones",
+      "description": "Descubre cómo los manipuladores expertos utilizan las microconfesiones calculadas para desactivar tus escudos subconscientes y secuestrar tu confianza de manera invisible. En esta segunda entrega de la serie sobre persuasión oscura, revelamos el mecanismo exacto que convierte la falsa vulnerabilidad en un arma de control mental absoluto.\n\nAnalizamos la anatomía del Bucle de Credulidad y cómo tu propia empatía es utilizada en tu contra mediante atajos cognitivos. Prepárate para descifrar los patrones ocultos de la influencia social y mantente atento para descubrir el peligroso mecanismo que revelaremos en la tercera parte.\n\n#BucleDeCredulidad #MicroConfesiones #PersuasionOscura #SesgosCognitivos #PsicologiaSubconsciente",
+      "tags": [
+        "bucle de credulidad",
+        "microconfesiones",
+        "persuasion oscura",
+        "psicologia subconsciente",
+        "sesgos cognitivos"
+      ],
+      "duration_seconds": 41.06,
+      "youtube_video_id": "TBLDKJi3p-k",
+      "youtube_url": "https://www.youtube.com/shorts/TBLDKJi3p-k",
+      "facebook_video_id": "1230627592621919",
+      "facebook_url": "https://www.facebook.com/reel/1230627592621919",
+      "publish_at": "2026-12-14T19:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-14T15:33:41.071497+00:00"
+    },
     {
       "topic": "The Anchored Shadow: How Spatial Encroachment Hijacks Personal Boundaries to Force Unconscious Compliance",
       "language": "fr",

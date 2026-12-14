@@ -95,26 +95,37 @@
     },
     "es": {
       "topics": [
+        "The Credulity Loop: How Weaponized Micro-Confessions Bypass Subconscious Defenses and Hijack Trust",
         "The Erasure Effect: How Gradual Pronoun Shifts in Daily Speech Signal Complete Psychological Disconnect",
         "The Quiet Exit: Decoding the Behavioral Markers of Anticipatory Grief and Emotional Detachment Before a Relationship Ends",
         "The Mirror Trap: How Mimicking Micro-Postures Induces Forced Compliance Without Consent"
       ],
       "script_hashes": [
+        "f4b2c87ca1f6c69aab05c1dce3232e1e33d77acc989d8f54bb726f59bc610da2",
         "3db1cb59ccdf3f056fb2179de4faeaeb511ea8f099b351f3030223fce3afe763",
         "d7c4b553c26dcee13601f0988169fbd68bee832282501180c1def90ae535dc4f",
         "66eecfa434933fa5828387c97f4b48988a2dfcbcdf3cdb57548f55ed7cb1c2f0"
       ],
       "titles": [
+        "Ley #02 (Parte 2/5): El Bucle de Credulidad y las Microconfesiones",
         "El Efecto Borrado: La Señal Verbal de que Ya Te Dejó",
         "Se fue meses antes: la psicología oculta de la retirada silenciosa",
         "Ley #01 (Parte 1/5): La Trampa del Espejo"
       ],
       "description_sigs": [
+        "descubre cómo los manipuladores expertos utilizan las microconfesiones calculadas para desactivar tus escudos subconscientes y secuestrar tu confianza de manera invisible en esta segunda entrega de la serie sobre persuasión oscura revelamos el mecanismo exacto que convierte la falsa vulnerabilidad en un arma de control mental absoluto analizamos la anatomía del bucle de credulidad y cómo tu propia",
         "el cambio gradual en la forma de hablar de una persona revela el distanciamiento psicológico mucho antes de que ocurra la ruptura física cuando el pronombre nosotros desaparece sutilmente del vocabulario cotidiano el cerebro ya está ejecutando una desconexión previa y preparando el terreno para el abandono definitivo en el episodio completo de hoy exploramos la psicología detrás de la retirada sil",
         "alguna vez te has preguntado por qué alguien parece completamente indiferente cuando una relación termina en este análisis profundo decodificamos los mecanismos subconscientes del desapego emocional y el duelo anticipado descubre los marcadores conductuales ocultos que demuestran que una persona se rindió meses antes de hacer las maletas explora las cuatro fases psicológicas de la ruptura silencio",
         "descubre el mecanismo oculto detrás de la sincronización inconsciente de micro posturas una táctica de influencia oscura que hackea el cerebro humano para forzar la sumisión sin que la víctima lo note en este primer episodio de nuestra serie exclusiva analizamos cómo el reflejo corporal anula el pensamiento crítico preparando el terreno para el siguiente nivel de control mental que revelaremos en "
       ],
       "hashtag_sets": [
+        [
+          "#BucleDeCredulidad",
+          "#MicroConfesiones",
+          "#PersuasionOscura",
+          "#SesgosCognitivos",
+          "#PsicologiaSubconsciente"
+        ],
         [
           "#EfectoBorrado",
           "#RetiradaSilenciosa",
@@ -137,7 +148,7 @@
           "#ControlSocial"
         ]
       ],
-      "series_counter": 2,
+      "series_counter": 3,
       "series_theme": "Las 5 Leyes Silenciosas de la Persuasión Oscura",
       "daily_long_videos": {
         "2026-12-14": {
@@ -153,13 +164,13 @@
       },
       "slot_status": {
         "short_2": {
-          "date_bdt": "2026-12-14",
+          "date_bdt": "2026-12-15",
           "mode": "short",
-          "title": "Ley #01 (Parte 1/5): La Trampa del Espejo",
-          "publish_utc": "2026-12-13T19:20:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/u-D7265bXRU",
+          "title": "Ley #02 (Parte 2/5): El Bucle de Credulidad y las Microconfesiones",
+          "publish_utc": "2026-12-14T19:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/TBLDKJi3p-k",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1225258226682842",
+          "facebook_url": "https://www.facebook.com/reel/1230627592621919",
           "facebook_status": "scheduled"
         },
         "long": {

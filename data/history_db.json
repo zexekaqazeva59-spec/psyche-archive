@@ -305,18 +305,29 @@
     },
     "ja": {
       "topics": [
+        "The Amnesia Loop: How Intermittent Information Gaps Weaponize Curiosity and Hijack Subconscious Obsession",
         "The Mimicry Mirror: How Synchronized Micro-Postures Hijack Trust and Weaponize Subconscious Compliance"
       ],
       "script_hashes": [
+        "67dabf70ca5e4dba6b9b47e75b2c5ffbe2b0606ceb026fcf52c2feea01d24aad",
         "f818a0b425b072d0da8738bbd0ef58657efa4f097e3a4d0d7a007c4bff03bcc9"
       ],
       "titles": [
+        "脳が勝手にハマる…抜け出せない「秘密の心理ループ」の正体",
         "無意識の罠：相手の仕草を鏡写しにする同調の心理法則#01 (第1/5話)"
       ],
       "description_sigs": [
+        "なぜ私たちは 未解決の謎や中途半端な情報にこれほどまで心を奪われてしまうのでしょうか 本動画では 人の強い好奇心を武器に変え 無意識の執着を乗っ取る強力な心理メカニズム アムネシア ループ の深層に迫ります 刺激が消えた後もなぜか頭から離れない その隠された認知的バイアスの裏側を徹底解剖します ツァイガルニク効果の初期トリガーから ドーパミン駆動型の強化トラップに至るまで 心理的罠が発動する4つのフェーズを紐解きます この巧妙な影響力のパターンを理解することで 自分の心がどのようにハッキングされているかを見抜き 思考の主導権を取り戻す方法を手に入れましょう アムネシア ループ ツァイガルニク効果 認知的バイアス ドーパミントラップ 心理的罠",
         "他人の無意識な動きや微細な姿勢を鏡写しのように同期させることで 警戒心を解き 強制的に信頼をハッキングするダークな心理技術 ミラーリング効果 この静かな同調行動が どのように人間の深層心理を操り 思考を誘導するのかそのメカニズムを解き明かします psyche archive 日本語 の静かな心理支配の5つの法則シリーズ第1弾 無意識の防壁を突破され 支配下に置かれる恐怖のメカニズムを直視せよ 次回のさらなる深層へ続く ミラーリング効果 心理支配 ダーク心理学 無意識の罠 ボディーランゲージ"
       ],
       "hashtag_sets": [
+        [
+          "#アムネシア・ループ",
+          "#ツァイガルニク効果",
+          "#認知的バイアス",
+          "#ドーパミントラップ",
+          "#心理的罠"
+        ],
         [
           "#ミラーリング効果",
           "#心理支配",
@@ -327,7 +338,18 @@
       ],
       "series_counter": 2,
       "series_theme": "静かな心理支配の5つの法則",
-      "daily_long_videos": {},
+      "daily_long_videos": {
+        "2026-12-14": {
+          "mode": "medium",
+          "title": "脳が勝手にハマる…抜け出せない「秘密の心理ループ」の正体",
+          "topic": "The Amnesia Loop: How Intermittent Information Gaps Weaponize Curiosity and Hijack Subconscious Obsession",
+          "youtube_video_id": "WYpaFUmoieQ",
+          "youtube_url": "https://youtu.be/WYpaFUmoieQ",
+          "facebook_video_id": "2118123508829557",
+          "facebook_url": "https://www.facebook.com/1512422405285526/videos/2118123508829557",
+          "publish_utc": "2026-12-14T11:20:00+00:00"
+        }
+      },
       "slot_status": {
         "short_1": {
           "date_bdt": "2026-12-14",
@@ -337,6 +359,16 @@
           "youtube_url": "https://www.youtube.com/shorts/iy7hak1dCSY",
           "youtube_status": "scheduled",
           "facebook_url": "https://www.facebook.com/reel/1707901014403255",
+          "facebook_status": "scheduled"
+        },
+        "long": {
+          "date_bdt": "2026-12-14",
+          "mode": "medium",
+          "title": "脳が勝手にハマる…抜け出せない「秘密の心理ループ」の正体",
+          "publish_utc": "2026-12-14T11:20:00+00:00",
+          "youtube_url": "https://youtu.be/WYpaFUmoieQ",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/1512422405285526/videos/2118123508829557",
           "facebook_status": "scheduled"
         }
       }

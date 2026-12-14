@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Amnesia Loop: How Intermittent Information Gaps Weaponize Curiosity and Hijack Subconscious Obsession",
+      "normalized_topic": "the amnesia loop how intermittent information gaps weaponize curiosity and hijack subconscious obsession",
+      "mode": "medium",
+      "created_at": "2026-12-14T07:46:00.205154+00:00"
+    },
+    {
       "topic": "The Mimicry Mirror: How Synchronized Micro-Postures Hijack Trust and Weaponize Subconscious Compliance",
       "normalized_topic": "the mimicry mirror how synchronized micropostures hijack trust and weaponize subconscious compliance",
       "mode": "short",
@@ -305,9 +311,44 @@
     "1868353",
     "2594781",
     "565914",
-    "7718335"
+    "7718335",
+    "477598",
+    "4854108",
+    "1158027",
+    "9839453",
+    "6787990",
+    "1283106",
+    "4996811",
+    "4317099",
+    "474124",
+    "1859616"
   ],
   "videos": [
+    {
+      "topic": "The Amnesia Loop: How Intermittent Information Gaps Weaponize Curiosity and Hijack Subconscious Obsession",
+      "language": "ja",
+      "mode": "medium",
+      "title": "脳が勝手にハマる…抜け出せない「秘密の心理ループ」の正体",
+      "description": "なぜ私たちは、未解決の謎や中途半端な情報にこれほどまで心を奪われてしまうのでしょうか？本動画では、人の強い好奇心を武器に変え、無意識の執着を乗っ取る強力な心理メカニズム「アムネシア・ループ」の深層に迫ります。刺激が消えた後もなぜか頭から離れない、その隠された認知的バイアスの裏側を徹底解剖します。\n\nツァイガルニク効果の初期トリガーから、ドーパミン駆動型の強化トラップに至るまで、心理的罠が発動する4つのフェーズを紐解きます。この巧妙な影響力のパターンを理解することで、自分の心がどのようにハッキングされているかを見抜き、思考の主導権を取り戻す方法を手に入れましょう。\n\n#アムネシア・ループ #ツァイガルニク効果 #認知的バイアス #ドーパミントラップ #心理的罠",
+      "tags": [
+        "ダーク心理学",
+        "人間心理",
+        "無意識の罠",
+        "認知的バイアス",
+        "心理操作",
+        "脳の仕組み",
+        "行動経済学"
+      ],
+      "duration_seconds": 700.27,
+      "youtube_video_id": "WYpaFUmoieQ",
+      "youtube_url": "https://youtu.be/WYpaFUmoieQ",
+      "facebook_video_id": "2118123508829557",
+      "facebook_url": "https://www.facebook.com/1512422405285526/videos/2118123508829557",
+      "publish_at": "2026-12-14T11:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-14T07:46:00.965342+00:00"
+    },
     {
       "topic": "The Mimicry Mirror: How Synchronized Micro-Postures Hijack Trust and Weaponize Subconscious Compliance",
       "language": "ja",

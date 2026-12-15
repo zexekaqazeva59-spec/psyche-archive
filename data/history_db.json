@@ -4,6 +4,7 @@
   "languages": {
     "en": {
       "topics": [
+        "The Panoptic Loop: How Architectural Symmetry and Acoustic Resonance Subconsciously Erase Independent Free Will",
         "The Stasis Anchor: How Weaponized Eye Contact and Extended Silence Fracture a Rival's Cognitive Autonomy",
         "The Micro-Shrug: How a Single Shoulder Twitch Betrays Absolute Deception in the First Two Seconds",
         "The Mirage Anchor: How Implanting Flawed Memories Weaponizes Nostalgia Against Independent Free Will",
@@ -12,6 +13,7 @@
         "The Compliance Siphon: How Intermittent Validation Traps the Subconscious Mind"
       ],
       "script_hashes": [
+        "24ea8a5e25f048d98b7acea3b601a7c70f5aeff2ff564f9c3fab855668d4c5e0",
         "0d1fd56ff6ea79125d937687fe13207248c0bc5fe627ddf6bb5c3b32abf91991",
         "64ec03801f548dc50751c4afca0b8f12acf391e1ea35896358e0b298e34c1710",
         "66caae120839e4ffa419c77715198fc8089691774da12db904f6a8d6103ed388",
@@ -20,6 +22,7 @@
         "90932abb37c4c360897336deab69563083d64c9065365273a4380adf94194296"
       ],
       "titles": [
+        "The Architecture of Obedience: Why You Can’t Think for Yourself",
         "Law #04 (Part 4/5): The Stasis Anchor Silence",
         "Law #03 (Part 3/5): The Micro-Shrug of Deceit",
         "Law #02 (Part 2/5): The Mirage Anchor of False Nostalgia",
@@ -28,6 +31,7 @@
         "The Compliance Siphon: Law #01 (Part 1/5)"
       ],
       "description_sigs": [
+        "have you ever walked into a building and suddenly felt your personality shift or your critical thinking vanish it isn t a coincidence it is a calculated psychological trap we pull back the curtain on the panoptic loop a hidden phenomenon where perfectly symmetrical designs and specific acoustic frequencies are used to bypass your logical defenses turning your subconscious into a compliant echo cha",
         "explore the chilling mechanics of law 04 in our 5 part exploration of dark persuasion and mental dominance discover how weaponized eye contact combined with calculated extended silence induces a state of cognitive freeze stripping a rival of their natural autonomy psyche archive decodes the hidden subtext of behavioral control and power dynamics master the invisible architecture of influence befor",
         "uncover law 03 of dark persuasion in this chilling 5 part mini series from psyche archive when someone speaks a polished lie their nervous system suffers a fractional collapse manifesting as a near invisible unilateral shoulder twitch within the first two seconds we decode this involuntary micro shrug and expose how to spot absolute deception before the conscious mind can catch up master the hidde",
         "welcome to part 2 of our 5 part exploration into the silent laws of dark persuasion in this installment psyche archive exposes the mirage anchor a psychological weapon that implants entirely fabricated memories into your past weaponizing your own nostalgia against your independent free will discover how master manipulators rewrite your personal history hijacking your emotional triggers to make com",
@@ -36,6 +40,13 @@
         "uncover the chilling mechanics of the compliance siphon a dark psychological trap where intermittent validation rewires your subconscious to crave approval from manipulators by starving your ego of predictable praise and feeding it at random intervals architects of social influence create an unbreakable loop of emotional dependency and absolute behavioral control in this first installment of our f"
       ],
       "hashtag_sets": [
+        [
+          "#AcousticControl",
+          "#SpatialPsychology",
+          "#ArchitecturalSubversion",
+          "#CognitiveArchitecture",
+          "#ThePanopticLoop"
+        ],
         [
           "#StasisAnchor",
           "#WeaponizedSilence",
@@ -82,6 +93,16 @@
       "series_counter": 5,
       "series_theme": "The 5 Silent Laws of Dark Persuasion",
       "daily_long_videos": {
+        "2026-12-16": {
+          "mode": "medium",
+          "title": "The Architecture of Obedience: Why You Can’t Think for Yourself",
+          "topic": "The Panoptic Loop: How Architectural Symmetry and Acoustic Resonance Subconsciously Erase Independent Free Will",
+          "youtube_video_id": "fL1PQhlMoFk",
+          "youtube_url": "https://youtu.be/fL1PQhlMoFk",
+          "facebook_video_id": "2355084358608600",
+          "facebook_url": "https://www.facebook.com/1527228733802665/videos/2355084358608600",
+          "publish_utc": "2026-12-16T00:50:00+00:00"
+        },
         "2026-12-14": {
           "mode": "medium",
           "title": "Why Your Brain Instantly Surrenders Its Morals To Strangers",
@@ -105,13 +126,13 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-14",
+          "date_bdt": "2026-12-16",
           "mode": "medium",
-          "title": "Why Your Brain Instantly Surrenders Its Morals To Strangers",
-          "publish_utc": "2026-12-14T00:50:00+00:00",
-          "youtube_url": "https://youtu.be/yjMN0hEnVFQ",
+          "title": "The Architecture of Obedience: Why You Can’t Think for Yourself",
+          "publish_utc": "2026-12-16T00:50:00+00:00",
+          "youtube_url": "https://youtu.be/fL1PQhlMoFk",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1527228733802665/videos/1212090181380624",
+          "facebook_url": "https://www.facebook.com/1527228733802665/videos/2355084358608600",
           "facebook_status": "scheduled"
         },
         "short_3": {

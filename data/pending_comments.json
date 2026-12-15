@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "f78d13d5bb",
-      "platform": "facebook",
-      "lang": "en",
-      "video_id": "1134372882969839",
-      "publish_at_utc": "2026-12-15T22:20:00+00:00",
-      "comment_text": "Have you ever used the Stasis Anchor to completely shift the power dynamic in a high-stakes conversation? Let us know your experience in the comments and make sure to follow for Part 5, where we reveal how to break the anchor if it’s ever used against you.",
-      "retry_count": 0
-    },
-    {
       "id": "d0f03b3930",
       "platform": "youtube",
       "lang": "pt",
@@ -71,6 +62,15 @@
       "video_id": "1150402467762552",
       "publish_at_utc": "2026-12-16T02:50:00+00:00",
       "comment_text": "Have you ever tried using the 'Compliance Reversal' on someone trying to manipulate you, and if so, how did they react? Hit that follow button so you don't miss the next breakdown on reclaiming your power.",
+      "retry_count": 0
+    },
+    {
+      "id": "3f27552123",
+      "platform": "facebook",
+      "lang": "ja",
+      "video_id": "2462668331235882",
+      "publish_at_utc": "2026-12-16T03:20:00+00:00",
+      "comment_text": "会話の中で相手の瞳孔が急に開いた瞬間を見たことはありますか？人間の本能が暴くこの禁断の心理法則の続きを見逃さないよう、ぜひフォローしてお待ちください。",
       "retry_count": 0
     }
   ]

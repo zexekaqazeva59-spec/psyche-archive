@@ -12,7 +12,16 @@ from google import genai
 from google.genai import types
 
 from engine.config import CHANNELS, FORMAT_SPECS, logger
-from engine.history import HistoryManager
+from engine.history import HistoryManager, hash_script
+
+SHORT_ANGLES = [
+    "micro-expression & body-language tell in the first 2 seconds",
+    "covert conversational framing & subtle word-choice trap",
+    "silent power-play using pauses, eye contact, or strategic silence",
+    "subconscious cognitive bias exploited in everyday social pressure",
+    "reverse-psychology counter-move that flips manipulation back on the manipulator",
+    "paradoxical real-world scenario exposing hidden social influence",
+]
 
 
 class ScriptGenerator:
@@ -64,20 +73,24 @@ class ScriptGenerator:
         history: Optional[HistoryManager] = None,
         lang: str = "en",
         series_context: str = "",
+        exclude_topic: str = "",
+        angle_hint: str = "",
     ) -> str:
         spec = FORMAT_SPECS[mode]
         forbidden_block = "\n".join(f"- {t}" for t in forbidden_topics[:180]) or "- (none yet)"
         series_hint = f"\nSeries Context: {series_context}" if series_context else ""
+        angle_line = f"\nMandatory Fresh Angle: Focus specifically on {angle_hint}." if angle_hint else ""
 
+        last_topic = ""
         for attempt in range(4):
             prompt = f"""
 You are the chief creative director for "Psyche Archive", a suspenseful documentary channel about:
 Dark Psychology, Subconscious Behavior, Cognitive Biases, Body Language Secrets, and Social Influence.
 
-Generate ONE completely original, high-retention video topic suitable for a {mode} ({spec.min_duration}-{spec.max_duration}s) documentary.{series_hint}
+Generate ONE completely original, high-retention video topic suitable for a {mode} ({spec.min_duration}-{spec.max_duration}s) documentary.{series_hint}{angle_line}
 Rules:
 1. Must be gripping, curiosity-inducing, and deeply psychological (not generic self-help fluff).
-2. Must be <65% similar to ANY topic in the Forbidden List below (use a completely fresh angle, mechanism, or psychological law).
+2. Must use fresh wording and a distinct angle from ANY topic in the Forbidden List below.
 3. Must work 100% faceless (abstract psychology, silhouettes, shadows, behavioral patterns).
 
 Forbidden List (DO NOT REPEAT OR CLOSELY PARAPHRASE):
@@ -86,17 +99,23 @@ Forbidden List (DO NOT REPEAT OR CLOSELY PARAPHRASE):
 Return ONLY valid JSON:
 {{"topic": "Your unique topic title in English"}}
 """
-            data = self._call_json(prompt, temperature=0.92)
+            data = self._call_json(prompt, temperature=0.95)
             topic = str(data.get("topic", "")).strip()
             if not topic:
                 continue
+            last_topic = topic
             if history is not None:
-                ok, reason = history.check_uniqueness(lang, topic, topic, "", [])
+                ok, reason = history.check_uniqueness(
+                    lang, topic, topic, "", [], exclude_topic=exclude_topic
+                )
                 if not ok:
                     logger.warning("[%s] Rejected candidate topic (%s); regenerating...", lang, reason)
                     forbidden_block += f"\n- {topic}"
                     continue
             return topic
+        if last_topic:
+            logger.warning("[%s] Using best fresh-angle topic candidate after 4 attempts: %s", lang, last_topic)
+            return last_topic
         raise ValueError("Failed to generate a unique topic after retries.")
 
     def _build_dynamic_hashtags_rule(self, used_sets: List[List[str]], lang_name: str) -> str:
@@ -113,6 +132,7 @@ Return ONLY valid JSON:
         slot_type: str,
         history: HistoryManager,
         long_video_info: Optional[Dict[str, Any]] = None,
+        angle_hint: str = "",
     ) -> Dict[str, Any]:
         ch = CHANNELS[lang]
         spec = FORMAT_SPECS["short"]
@@ -129,24 +149,26 @@ Return ONLY valid JSON:
             long_mode_label = "30-40 minute deep-dive documentary" if long_video_info.get("mode") == "deep_dive" else "8-12 minute psychological case study"
             series_badge = badge_fmt.format(part=part)
             funnel_instructions = f"""
-ROLE: This is Daily Short #3 — a HIGH-TENSION CLIFFHANGER TEASER Funnel tied directly to TODAY'S FULL VIDEO:
+ROLE: This is Daily Short #3 — a HIGH-TENSION CLIFFHANGER TEASER Funnel leading into TODAY'S FULL VIDEO:
 Full Video Title: "{long_title}" ({long_mode_label})
-Topic Core: "{long_video_info.get('topic', topic)}"
+Angle for THIS Short: {angle_hint or 'an unexpected hidden defense blind-spot and real-life micro-scenario'}
 
 STRUCTURE:
-- First 3 seconds: Shocking psychological pattern-interrupt or bold truth exposing the hidden danger inside "{long_title}".
+- CRITICAL UNIQUENESS: DO NOT reuse the full video's title, wording, or phrasing! Approach it from a completely fresh, specific micro-scenario or paradoxical moment.
+- First 3 seconds: Shocking psychological pattern-interrupt or bold truth from this specific fresh angle.
 - Middle (10-12 fast visual cuts, ~2.5-3.5s per scene): Reveal the disturbing surface clue, escalating suspense.
 - Final 2 seconds: End on a sharp, unresolved curiosity cliffhanger telling the viewer that the full psychological breakdown / defense protocol is waiting in today's full episode (NEVER say generic "like and subscribe"!).
-- Title MUST be a native {ch['name']} curiosity-gap hook (max 70 chars) connecting to the full breakdown.
+- Title MUST be a completely original native {ch['name']} curiosity-gap hook (max 70 chars) distinct from "{long_title}".
 """
         else:
             series_badge = badge_text
             funnel_instructions = f"""
 ROLE: This is Episode {part}/5 of a numbered 5-part mini-series ("{theme}") in native {ch['name']}.
 SERIES BADGE: "{badge_text}" | SERIES TAG FOR TITLE: "{series_title_tag}"
+ANGLE FOR THIS EPISODE: {angle_hint or 'a razor-sharp behavioral psychological tactic'}
 
 STRUCTURE:
-- Title MUST natively integrate "{series_title_tag}" (max 75 chars total).
+- Title MUST natively integrate "{series_title_tag}" (max 75 chars total) with completely original phrasing.
 - First 3 seconds (Scene 1): Open IMMEDIATELY with a psychological pattern-interrupt or unsettling behavioral truth (ZERO greetings, ZERO "welcome back").
 - Middle (10-12 fast visual scenes, 2.5-3.5s per scene): Unpack this specific psychological law/manipulation tactic with razor-sharp precision.
 - Final 2 seconds (Last scene): End with a 2-second curiosity cliffhanger CTA teasing Episode {next_part}/5 (e.g., teasing the even darker counter-tactic revealed in Part {next_part}/5). STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
@@ -423,28 +445,49 @@ Return ONLY valid JSON:
         forced_topic: str = "",
         long_video_info: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
-        """Generate a unique, localized script for one (lang, slot_type) with >65% similarity enforcement."""
+        """Generate a unique, localized script for one (lang, slot_type) with relaxed similarity & fresh angles."""
         forbidden = history.get_forbidden_topics(lang)
         part, theme = history.get_series_state(lang)
+        long_topic = (long_video_info or {}).get("topic", "")
         series_ctx = f"Episode {part}/5 of '{theme}'" if slot_type in ("short_1", "short_2") else ""
         if slot_type == "short_3" and long_video_info:
-            series_ctx = f"Cliffhanger teaser linked to today's full video: {long_video_info.get('topic', '')}"
+            series_ctx = (
+                f"Teaser funnel leading into today's full documentary '{long_video_info.get('title', '')}' "
+                "— pick a fresh, specific behavioral blind-spot or surprising everyday scenario rather than repeating its wording"
+            )
 
-        for attempt in range(3):
+        best_unique_script: Optional[Dict[str, Any]] = None
+        slot_offset = {"short_1": 0, "short_2": 2, "short_3": 4}.get(slot_type, 1)
+
+        for attempt in range(4):
+            angle_hint = SHORT_ANGLES[(slot_offset + attempt) % len(SHORT_ANGLES)] if mode == "short" else ""
             topic = forced_topic.strip() or self.pick_unique_topic(
                 "short" if mode == "short" else mode,
                 forbidden,
                 history=history,
                 lang=lang,
                 series_context=series_ctx,
+                exclude_topic=long_topic if slot_type == "short_3" else "",
+                angle_hint=angle_hint,
             )
             if mode == "short":
-                script = self._generate_short_script(topic, lang, slot_type, history, long_video_info=long_video_info)
+                script = self._generate_short_script(
+                    topic,
+                    lang,
+                    slot_type,
+                    history,
+                    long_video_info=long_video_info,
+                    angle_hint=angle_hint,
+                )
             else:
                 master = self.generate_long_master(topic, mode, history, lang=lang)
                 script = self.localize_long_script(master, lang, mode, history)
 
             narration = " ".join(s.get("narration", "") for s in script["scenes"]).strip()
+            existing_hashes = set(history._read()["languages"][lang].get("script_hashes", []))
+            if hash_script(narration) not in existing_hashes:
+                best_unique_script = script
+
             ok, reason = history.check_uniqueness(
                 lang=lang,
                 topic=topic,
@@ -452,10 +495,15 @@ Return ONLY valid JSON:
                 description=script.get("description", ""),
                 hashtags=script.get("hashtags", []),
                 narration=narration,
+                exclude_topic=long_topic if slot_type == "short_3" else "",
             )
             if ok or forced_topic.strip():
                 return script
-            logger.warning("[%s] Uniqueness check rejected script (%s); retrying attempt %d", lang, reason, attempt + 1)
+            logger.warning("[%s/%s] Uniqueness check rejected script (%s); retrying attempt %d/4", lang, slot_type, reason, attempt + 1)
             forbidden.append(topic)
 
-        raise RuntimeError(f"[{lang}] Could not generate a sufficiently unique script after 3 attempts.")
+        if best_unique_script is not None:
+            logger.warning("[%s/%s] Returning fresh-angle script with unique narration hash after 4 similarity checks.", lang, slot_type)
+            return best_unique_script
+
+        raise RuntimeError(f"[{lang}] Could not generate a sufficiently unique script after 4 attempts.")

@@ -41,7 +41,9 @@ def hash_script(narration_text: str) -> str:
 
 
 class HistoryManager:
-    SIMILARITY_THRESHOLD = 0.65
+    SIMILARITY_THRESHOLD = 0.78
+    DESCRIPTION_THRESHOLD = 0.80
+    HASHTAG_THRESHOLD = 0.80
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
@@ -115,8 +117,9 @@ class HistoryManager:
         description: str,
         hashtags: List[str],
         narration: str = "",
+        exclude_topic: str = "",
     ) -> Tuple[bool, str]:
-        """Reject any item exceeding 65% similarity with previously logged history."""
+        """Reject exact script hashes and items exceeding relaxed similarity thresholds."""
         data = self._read()
         b = data["languages"][lang]
 
@@ -125,21 +128,25 @@ class HistoryManager:
             if sh in b.get("script_hashes", []):
                 return False, "Exact script hash duplicate"
 
+        excl_norm = normalize_text(exclude_topic) if exclude_topic else ""
+
         for old_topic in b.get("topics", [])[:200]:
+            if excl_norm and normalize_text(old_topic) == excl_norm:
+                continue
             sim = compute_text_similarity(topic, old_topic)
             if sim > self.SIMILARITY_THRESHOLD:
-                return False, f"Topic similarity {sim:.2f} > 0.65 with '{old_topic[:50]}'"
+                return False, f"Topic similarity {sim:.2f} > {self.SIMILARITY_THRESHOLD} with '{old_topic[:50]}'"
 
         for old_title in b.get("titles", [])[:200]:
             sim = compute_text_similarity(title, old_title)
             if sim > self.SIMILARITY_THRESHOLD:
-                return False, f"Title similarity {sim:.2f} > 0.65 with '{old_title[:50]}'"
+                return False, f"Title similarity {sim:.2f} > {self.SIMILARITY_THRESHOLD} with '{old_title[:50]}'"
 
         desc_sig = normalize_text(description)[:400]
         for old_desc in b.get("description_sigs", [])[:150]:
             sim = compute_text_similarity(desc_sig, old_desc)
-            if sim > self.SIMILARITY_THRESHOLD:
-                return False, f"Description similarity {sim:.2f} > 0.65"
+            if sim > self.DESCRIPTION_THRESHOLD:
+                return False, f"Description similarity {sim:.2f} > {self.DESCRIPTION_THRESHOLD}"
 
         if hashtags:
             new_tags = {t.lower().strip() for t in hashtags if t.strip()}
@@ -147,8 +154,8 @@ class HistoryManager:
                 old_tags = {t.lower().strip() for t in old_set if t.strip()}
                 if new_tags and old_tags:
                     overlap = len(new_tags & old_tags) / max(1, len(new_tags | old_tags))
-                    if overlap > self.SIMILARITY_THRESHOLD:
-                        return False, f"Hashtag overlap {overlap:.2f} > 0.65"
+                    if overlap > self.HASHTAG_THRESHOLD:
+                        return False, f"Hashtag overlap {overlap:.2f} > {self.HASHTAG_THRESHOLD}"
 
         return True, "Unique"
 

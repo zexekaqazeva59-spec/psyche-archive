@@ -127,6 +127,7 @@
     },
     "es": {
       "topics": [
+        "The Void Resonance: How Calculated Inter-Sentence Silence Weaponizes Anticipatory Anxiety to Force Concession",
         "The Premature Ghost: How Subconscious Over-Correction Signals an Imminent Betrayal",
         "The Credulity Loop: How Weaponized Micro-Confessions Bypass Subconscious Defenses and Hijack Trust",
         "The Erasure Effect: How Gradual Pronoun Shifts in Daily Speech Signal Complete Psychological Disconnect",
@@ -134,6 +135,7 @@
         "The Mirror Trap: How Mimicking Micro-Postures Induces Forced Compliance Without Consent"
       ],
       "script_hashes": [
+        "439d3a6cc74e3571cab637b2afda847fda380842ebb892e9c8e6881e8db88505",
         "06325a9b993e5a1967b911ff2d258ff27816ba5937390ad7959e98cd00951921",
         "f4b2c87ca1f6c69aab05c1dce3232e1e33d77acc989d8f54bb726f59bc610da2",
         "3db1cb59ccdf3f056fb2179de4faeaeb511ea8f099b351f3030223fce3afe763",
@@ -141,6 +143,7 @@
         "66eecfa434933fa5828387c97f4b48988a2dfcbcdf3cdb57548f55ed7cb1c2f0"
       ],
       "titles": [
+        "Ley #03 (Parte 3/5): El Silencio que Obliga a Confesar",
         "El fantasma prematuro: cuando fingen cercanía antes de huir",
         "Ley #02 (Parte 2/5): El Bucle de Credulidad y las Microconfesiones",
         "El Efecto Borrado: La Señal Verbal de que Ya Te Dejó",
@@ -148,6 +151,7 @@
         "Ley #01 (Parte 1/5): La Trampa del Espejo"
       ],
       "description_sigs": [
+        "el silencio estratégico es el arma más letal en la comunicación no verbal al omitir respuestas deliberadamente activas la ansiedad anticipatoria en tu interlocutor obligándolo a llenar el vacío con confesiones o concesiones innecesarias que nunca habría revelado bajo presión directa esta técnica explota la necesidad humana innata de evitar el vacío social dominar esta ley requiere un control absol",
         "existe una señal oscura en la psicología humana cuando alguien planea traicionarte o abandonarte su subconsciente sobrecompensa con amabilidad fingida días antes analizamos cómo el cerebro humano intenta borrar su culpa simulando una conexión que ya está muerta en su interior este cortometraje revela el mecanismo oculto detrás de la retirada silenciosa descubre la anatomía completa de este sesgo d",
         "descubre cómo los manipuladores expertos utilizan las microconfesiones calculadas para desactivar tus escudos subconscientes y secuestrar tu confianza de manera invisible en esta segunda entrega de la serie sobre persuasión oscura revelamos el mecanismo exacto que convierte la falsa vulnerabilidad en un arma de control mental absoluto analizamos la anatomía del bucle de credulidad y cómo tu propia",
         "el cambio gradual en la forma de hablar de una persona revela el distanciamiento psicológico mucho antes de que ocurra la ruptura física cuando el pronombre nosotros desaparece sutilmente del vocabulario cotidiano el cerebro ya está ejecutando una desconexión previa y preparando el terreno para el abandono definitivo en el episodio completo de hoy exploramos la psicología detrás de la retirada sil",
@@ -155,6 +159,13 @@
         "descubre el mecanismo oculto detrás de la sincronización inconsciente de micro posturas una táctica de influencia oscura que hackea el cerebro humano para forzar la sumisión sin que la víctima lo note en este primer episodio de nuestra serie exclusiva analizamos cómo el reflejo corporal anula el pensamiento crítico preparando el terreno para el siguiente nivel de control mental que revelaremos en "
       ],
       "hashtag_sets": [
+        [
+          "#ResonanciaDelVacio",
+          "#SilencioEstrategico",
+          "#AnsiedadAnticipatoria",
+          "#PoderPsicologico",
+          "#ManipulacionSilenciosa"
+        ],
         [
           "#FantasmaPrematuro",
           "#SobrecompensacionOculta",
@@ -191,7 +202,7 @@
           "#ControlSocial"
         ]
       ],
-      "series_counter": 3,
+      "series_counter": 4,
       "series_theme": "Las 5 Leyes Silenciosas de la Persuasión Oscura",
       "daily_long_videos": {
         "2026-12-14": {
@@ -207,13 +218,13 @@
       },
       "slot_status": {
         "short_2": {
-          "date_bdt": "2026-12-15",
+          "date_bdt": "2026-12-16",
           "mode": "short",
-          "title": "Ley #02 (Parte 2/5): El Bucle de Credulidad y las Microconfesiones",
-          "publish_utc": "2026-12-14T19:20:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/TBLDKJi3p-k",
+          "title": "Ley #03 (Parte 3/5): El Silencio que Obliga a Confesar",
+          "publish_utc": "2026-12-15T19:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/2V5AN2jvjTY",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1230627592621919",
+          "facebook_url": "https://www.facebook.com/reel/1652494866675934",
           "facebook_status": "scheduled"
         },
         "long": {

@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Void Resonance: How Calculated Inter-Sentence Silence Weaponizes Anticipatory Anxiety to Force Concession",
+      "normalized_topic": "the void resonance how calculated intersentence silence weaponizes anticipatory anxiety to force concession",
+      "mode": "short",
+      "created_at": "2026-12-15T15:52:29.885917+00:00"
+    },
+    {
       "topic": "The Micro-Shrug: How a Single Shoulder Twitch Betrays Absolute Deception in the First Two Seconds",
       "normalized_topic": "the microshrug how a single shoulder twitch betrays absolute deception in the first two seconds",
       "mode": "short",
@@ -551,9 +557,43 @@
     "351614",
     "5022632",
     "5084284",
-    "2692556"
+    "2692556",
+    "7091738",
+    "117278",
+    "9505446",
+    "5129279",
+    "10596568",
+    "444170",
+    "1835410",
+    "2563857",
+    "1867859",
+    "4687909",
+    "1845852",
+    "4825401"
   ],
   "videos": [
+    {
+      "topic": "The Void Resonance: How Calculated Inter-Sentence Silence Weaponizes Anticipatory Anxiety to Force Concession",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #03 (Parte 3/5): El Silencio que Obliga a Confesar",
+      "description": "El silencio estratégico es el arma más letal en la comunicación no verbal. Al omitir respuestas deliberadamente, activas la ansiedad anticipatoria en tu interlocutor, obligándolo a llenar el vacío con confesiones o concesiones innecesarias que nunca habría revelado bajo presión directa. Esta técnica explota la necesidad humana innata de evitar el vacío social.\n\nDominar esta ley requiere un control absoluto sobre el ritmo y la expectativa. Al interrumpir el flujo natural del diálogo con pausas calculadas, desestabilizas la estructura lógica del otro, forzando una rendición psicológica silenciosa. Descubre cómo transformar el vacío en una herramienta de poder absoluto antes de pasar a la siguiente fase de manipulación.\n\n#ResonanciaDelVacio #SilencioEstrategico #AnsiedadAnticipatoria #PoderPsicologico #ManipulacionSilenciosa",
+      "tags": [
+        "psicologia oscura",
+        "persuasion",
+        "lenguaje no verbal",
+        "influencia social"
+      ],
+      "duration_seconds": 47.88,
+      "youtube_video_id": "2V5AN2jvjTY",
+      "youtube_url": "https://www.youtube.com/shorts/2V5AN2jvjTY",
+      "facebook_video_id": "1652494866675934",
+      "facebook_url": "https://www.facebook.com/reel/1652494866675934",
+      "publish_at": "2026-12-15T19:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-15T15:52:30.900017+00:00"
+    },
     {
       "topic": "The Micro-Shrug: How a Single Shoulder Twitch Betrays Absolute Deception in the First Two Seconds",
       "language": "en",

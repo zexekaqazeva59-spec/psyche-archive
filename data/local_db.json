@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Stare Vacuum: How Unblinking Eye Contact Weaponizes Subconscious Submission and Paralyzes Rational Thought",
+      "normalized_topic": "the stare vacuum how unblinking eye contact weaponizes subconscious submission and paralyzes rational thought",
+      "mode": "short",
+      "created_at": "2026-12-15T05:39:23.677681+00:00"
+    },
+    {
       "topic": "The Shadow Ledger: How Manufactured Moral Debts Weaponize Subconscious Guilt and Eternal Compliance",
       "normalized_topic": "the shadow ledger how manufactured moral debts weaponize subconscious guilt and eternal compliance",
       "mode": "short",
@@ -469,6 +475,29 @@
     "2569748"
   ],
   "videos": [
+    {
+      "topic": "The Stare Vacuum: How Unblinking Eye Contact Weaponizes Subconscious Submission and Paralyzes Rational Thought",
+      "language": "ko",
+      "mode": "short",
+      "title": "눈빛 하나로 뇌를 마비시키는 공포의 심리술: 침묵의 심리 지배 법칙 #01 (1/5부)",
+      "description": "상대방의 눈을 깜빡이지 않고 응시하는 순간, 인간의 뇌는 방어 기제를 상실하고 급격한 무의식적 복종 상태에 빠져들게 됩니다. 이른바 '스타어 바큐엄'이라 불리는 침묵의 시선 테러는 이성적인 판단력을 순식간에 마비시키고 상대의 심리를 완전히 장악하는 가장 잔인한 다크 심리 무기입니다.\n\n프사이치 아카이브 한국어 침묵의 심리 지배 5가지 법칙 1부에서는 눈빛 하나로 대화의 주도권을 뺏고 상대를 얼어붙게 만드는 은밀한 무기화 과정을 폭로합니다. 이어지는 2부에서는 이 치명적인 시선 압박을 완벽하게 무력화하는 소름 돋는 방어 전술이 공개됩니다.\n\n#스타어바큐엄 #시선압박 #무의식복종 #눈빛지배 #다크심리학",
+      "tags": [
+        "스타어바큐엄",
+        "시선압박",
+        "무의식복종",
+        "눈빛지배",
+        "다크심리학"
+      ],
+      "duration_seconds": 39.17,
+      "youtube_video_id": "gkWJf-PDU5Q",
+      "youtube_url": "https://www.youtube.com/shorts/gkWJf-PDU5Q",
+      "facebook_video_id": "1463958305891784",
+      "facebook_url": "https://www.facebook.com/reel/1463958305891784",
+      "publish_at": "2026-12-15T09:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-15T05:39:25.072537+00:00"
+    },
     {
       "topic": "The Shadow Ledger: How Manufactured Moral Debts Weaponize Subconscious Guilt and Eternal Compliance",
       "language": "ja",

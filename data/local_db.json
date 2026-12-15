@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The compliance void: how weaponized ambiguity and unpunished boundary violations dismantle adult autonomy",
+      "normalized_topic": "the compliance void how weaponized ambiguity and unpunished boundary violations dismantle adult autonomy",
+      "mode": "deep_dive",
+      "created_at": "2026-12-15T08:08:12.666918+00:00"
+    },
+    {
       "topic": "The Stare Vacuum: How Unblinking Eye Contact Weaponizes Subconscious Submission and Paralyzes Rational Thought",
       "normalized_topic": "the stare vacuum how unblinking eye contact weaponizes subconscious submission and paralyzes rational thought",
       "mode": "short",
@@ -472,9 +478,43 @@
     "2178384",
     "5100676",
     "614644",
-    "2569748"
+    "2569748",
+    "4825257",
+    "2592005",
+    "6693392",
+    "1080533",
+    "1914351",
+    "2596870",
+    "1205634",
+    "1834446",
+    "8587852"
   ],
   "videos": [
+    {
+      "topic": "The compliance void: how weaponized ambiguity and unpunished boundary violations dismantle adult autonomy",
+      "language": "ja",
+      "mode": "deep_dive",
+      "title": "なぜ逆らえない？巧妙な「沈黙の罠」があなたの意志を奪う恐怖のメカニズム",
+      "description": "直接的な衝突がないまま、気づけば自分の境界線が溶かされ、意思決定の自由を奪われていた…そんな奇妙な感覚に陥ったことはありませんか？本ドキュメンタリーでは、武器化された曖昧さと小さな侵害の積み重ねが、いかにして人間の自己信頼を破壊し、無意識の服従へと追い込むのかを徹底解剖します。\n\n大人の自律を内側から蝕む巧妙な心理的罠と、その背後にある認知の歪みを10の章で深く読み解きます。見えない支配から抜け出し、本当の自己防衛術を手に入れるための驚愕の真実を、ぜひ最後までお確かめください。\n\n#沈黙の罠 #境界線の崩壊 #曖昧さの暴力 #心理的支配 #自律性の回復",
+      "tags": [
+        "ダーク心理学",
+        "人間心理",
+        "認知バイアス",
+        "自己防衛",
+        "マインドコントロール",
+        "心理的境界線",
+        "無意識の罠"
+      ],
+      "duration_seconds": 2341.25,
+      "youtube_video_id": "Pj3o25pxBG4",
+      "youtube_url": "https://youtu.be/Pj3o25pxBG4",
+      "facebook_video_id": "1686665426202720",
+      "facebook_url": "https://www.facebook.com/1512422405285526/videos/1686665426202720",
+      "publish_at": "2026-12-15T11:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-15T08:08:14.084205+00:00"
+    },
     {
       "topic": "The Stare Vacuum: How Unblinking Eye Contact Weaponizes Subconscious Submission and Paralyzes Rational Thought",
       "language": "ko",

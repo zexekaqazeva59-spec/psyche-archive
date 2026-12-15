@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "fe14230756",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1160169886986250",
-      "publish_at_utc": "2026-12-15T21:35:00+00:00",
-      "comment_text": "Avez-vous déjà essayé d'appliquer cette stratégie de sur-conformité face à une personne excessivement contrôlant, et quel a été le résultat sur le moment ? Dites-le-nous en commentaire et abonnez-vous à Psyche Archive Français pour ne pas rater la suite de nos décodages psychologiques.",
-      "retry_count": 0
-    },
-    {
       "id": "f78d13d5bb",
       "platform": "facebook",
       "lang": "en",
@@ -71,6 +62,15 @@
       "video_id": "1150379771194591",
       "publish_at_utc": "2026-12-16T01:20:00+00:00",
       "comment_text": "Em qual momento do seu dia você sente que suas reações mais parecem um roteiro automático do que uma escolha real? Siga a Psyche Archive Português para não perder a continuação e descubra como reprogramar essa geometria mental.",
+      "retry_count": 0
+    },
+    {
+      "id": "cd2b592686",
+      "platform": "facebook",
+      "lang": "en",
+      "video_id": "1150402467762552",
+      "publish_at_utc": "2026-12-16T02:50:00+00:00",
+      "comment_text": "Have you ever tried using the 'Compliance Reversal' on someone trying to manipulate you, and if so, how did they react? Hit that follow button so you don't miss the next breakdown on reclaiming your power.",
       "retry_count": 0
     }
   ]

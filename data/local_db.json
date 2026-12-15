@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Compliance Reversal: How Accepting False Blame Forces a Manipulator into Panic",
+      "normalized_topic": "the compliance reversal how accepting false blame forces a manipulator into panic",
+      "mode": "short",
+      "created_at": "2026-12-15T22:09:26.616367+00:00"
+    },
+    {
       "topic": "The Inverted Feedback Loop: Using Deliberate Cognitive Glitches to Shatter Manipulative Predictability",
       "normalized_topic": "the inverted feedback loop using deliberate cognitive glitches to shatter manipulative predictability",
       "mode": "short",
@@ -650,9 +656,43 @@
     "6856527",
     "2503865",
     "2475912",
-    "8934573"
+    "8934573",
+    "1845921",
+    "6536782",
+    "499585",
+    "2933621",
+    "5453288",
+    "2435391",
+    "9275264",
+    "4989538",
+    "4900643",
+    "123554",
+    "6603394",
+    "5319060"
   ],
   "videos": [
+    {
+      "topic": "The Compliance Reversal: How Accepting False Blame Forces a Manipulator into Panic",
+      "language": "en",
+      "mode": "short",
+      "title": "The Blame Trap: How to Make a Manipulator Terrified of You",
+      "description": "Watch the full psychological breakdown here: https://youtu.be/fL1PQhlMoFk\n\nTrue power lies in the paradox of surrender. When a manipulator expects you to defend yourself, they are in control; when you instantly accept their false accusations, you strip away their leverage and force them into an unpredictable panic. This technique dismantles the internal logic of social predators by refusing to play the game they have spent years perfecting.\n\nLearn the precise psychological mechanism behind the 'Compliance Reversal' and why it is the ultimate defense against gaslighting. Discover the exact moment to deploy this counter-move to regain total sovereignty over your social interactions in today's deep-dive exploration.\n\n#ComplianceReversal #DefensivePsychology #ManipulatorPanic #PsychologicalSymmetry #CognitiveCounter",
+      "tags": [
+        "dark psychology",
+        "social manipulation",
+        "gaslighting defense",
+        "behavioral patterns"
+      ],
+      "duration_seconds": 34.54,
+      "youtube_video_id": "cMg9vqAVhOI",
+      "youtube_url": "https://www.youtube.com/shorts/cMg9vqAVhOI",
+      "facebook_video_id": "1150402467762552",
+      "facebook_url": "https://www.facebook.com/reel/1150402467762552",
+      "publish_at": "2026-12-16T02:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-15T22:09:28.050813+00:00"
+    },
     {
       "topic": "The Inverted Feedback Loop: Using Deliberate Cognitive Glitches to Shatter Manipulative Predictability",
       "language": "pt",

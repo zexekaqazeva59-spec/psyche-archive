@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional
 
 from google import genai
 from google.genai import types
+import requests
 
 from engine.config import CHANNELS, FORMAT_SPECS, logger
 from engine.history import HistoryManager, hash_script
@@ -39,14 +40,55 @@ class ScriptGenerator:
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY is missing in environment.")
         self.client = genai.Client(api_key=api_key)
-        self.model_candidates = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
+        self.model_candidates = [
+            "gemini-3.5-flash-lite",
+            "gemini-3.1-flash-lite",
+            "gemini-flash-lite-latest",
+            "gemini-3-flash-preview",
+            "gemini-3.5-flash",
+        ]
+        self.disabled_models: set[str] = set()
+        self.cf_account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
+        self.cf_api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
+
+    def _call_cloudflare_llm_fallback(self, prompt: str) -> Optional[Dict[str, Any]]:
+        if not (self.cf_account_id and self.cf_api_token):
+            return None
+        try:
+            r = requests.post(
+                f"https://api.cloudflare.com/client/v4/accounts/{self.cf_account_id}/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+                headers={"Authorization": f"Bearer {self.cf_api_token}"},
+                json={
+                    "messages": [
+                        {"role": "system", "content": "Respond ONLY with valid raw JSON matching the user's schema. No markdown."},
+                        {"role": "user", "content": prompt},
+                    ],
+                    "max_tokens": 4096,
+                },
+                timeout=60,
+            )
+            if r.status_code != 200:
+                return None
+            raw = ((r.json().get("result") or {}).get("response") or "").strip()
+            if raw.startswith("```"):
+                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL)
+            return json.loads(raw)
+        except Exception as exc:
+            logger.warning("Cloudflare LLM fallback failed: %s", str(exc)[:120])
+            return None
 
     def _call_json(self, prompt: str, temperature: float = 0.8) -> Dict[str, Any]:
         last_err: Optional[Exception] = None
-        for model_name in self.model_candidates:
-            for attempt in range(5):
+        wave_waits = [15, 30, 60, 90]
+
+        for wave_idx, wave_sleep in enumerate(wave_waits):
+            active_models = [m for m in self.model_candidates if m not in self.disabled_models]
+            if not active_models:
+                active_models = list(self.model_candidates)
+
+            for model_name in active_models:
                 try:
-                    time.sleep(1.2)
+                    time.sleep(1.0)
                     resp = self.client.models.generate_content(
                         model=model_name,
                         contents=prompt,
@@ -63,16 +105,26 @@ class ScriptGenerator:
                 except Exception as exc:
                     last_err = exc
                     msg = str(exc)
-                    is_rate_or_busy = any(k in msg for k in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE"))
-                    wait_s = 20 * (attempt + 1) if is_rate_or_busy else (2 ** attempt)
+                    if "404" in msg or "NOT_FOUND" in msg:
+                        logger.warning("Disabling unavailable Gemini model %s for this run.", model_name)
+                        self.disabled_models.add(model_name)
+                        continue
                     logger.warning(
-                        "Gemini %s attempt %d failed (%s); sleeping %ds",
+                        "Gemini %s failed on wave %d (%s); switching to next model...",
                         model_name,
-                        attempt + 1,
+                        wave_idx + 1,
                         msg[:120],
-                        wait_s,
                     )
-                    time.sleep(wait_s)
+                    time.sleep(2.0)
+
+            logger.warning("All Gemini models busy on wave %d/%d; waiting %ds...", wave_idx + 1, len(wave_waits), wave_sleep)
+            time.sleep(wave_sleep)
+
+        cf_data = self._call_cloudflare_llm_fallback(prompt)
+        if cf_data is not None:
+            logger.info("Recovered using Cloudflare Workers AI LLM emergency fallback!")
+            return cf_data
+
         raise RuntimeError(f"Gemini generation failed: {last_err}")
 
     def pick_unique_topic(

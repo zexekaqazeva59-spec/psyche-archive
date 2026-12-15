@@ -321,30 +321,41 @@
     },
     "fr": {
       "topics": [
+        "The Mirror Paradox: How Weaponizing Over-Compliance Instantly Disarms a Control Freak's Subconscious Trap",
         "The Pupil Fracture: How Sudden Asymmetrical Gaze Shifts Trigger Subconscious Panic and Compliance",
         "The Anchored Shadow: How Spatial Encroachment Hijacks Personal Boundaries to Force Unconscious Compliance",
         "The Extraction Loop: How Strategic Micro-Nods Weaponize Mirror Neurons to Induce Blind Capitulation",
         "The Phantom Agreement: How Interrupted Eye Contact Triggers Subconscious Compliance"
       ],
       "script_hashes": [
+        "cff73530140efffd2f304829158f66b717805cffd716da03c1671ae08befa971",
         "1408a1ab963f45086669d0a133cd9a8b757f5cd8fe2ae0a5bf0120a2cbc38c2d",
         "9b25d28a1c67aab5157ae9fcea9ba37b448cef584f8c5dd87633f7c81424bfe3",
         "542cd4b3a65c19d2cc77ffbc2ea32761032a93614fad2f5de2b9b8f05ef989c9",
         "ace4247eee40d470906bb2601bd7ea35bd1330d7d3273529fe0012a75bb31cb3"
       ],
       "titles": [
+        "Loi #05 (Partie 5/5) : L'art de briser un manipulateur par l'excès",
         "Fracture Pupillaire : Loi #04 (Partie 4/5)",
         "Loi #03 (Partie 3/5) : L'Ombre Ancrée",
         "Loi #02 (Partie 2/5) : Le piège des micro-signes",
         "Loi #01 (Partie 1/5) : Le regard coupé qui force l'accord secret"
       ],
       "description_sigs": [
+        "le paradoxe du miroir est l ultime contre mesure contre les personnalités dominantes en adoptant une sur conformité absurde vous ne vous soumettez pas vous saturez le système de contrôle de l autre jusqu à l effondrement cette stratégie transforme votre passivité apparente en un piège cognitif dont il ne peut s échapper car il perd tout levier sur votre comportement comprendre ce mécanisme permet ",
         "découvrez la quatrième loi de la persuasion sombre avec la fracture pupillaire lorsqu un regard bascule brusquement de manière asymétrique il court circuite le système limbique de votre interlocuteur en moins de deux secondes provoquant une panique inconsciente et une soumission immédiate ce mécanisme de manipulation comportementale exploite une faille cognitive profonde liée à l hyper vigilance r",
         "découvrez comment l empiétement spatial manipule vos limites personnelles pour forcer une soumission inconsciente totale dans cet épisode de notre série sur la psychologie sombre nous décortiquons l art subtil de l invasion territoriale et son impact dévastateur sur le subconscient apprenez à identifier ces intrusions invisibles avant qu elles ne compromettent votre libre arbitre préparez vous à e",
         "découvrez comment un simple mouvement inconscient de la tête suffit à pirater vos neurones miroirs et à briser votre résistance mentale cette deuxième loi explore les mécanismes obscurs de la soumission induite par la synchronisation comportementale dans cet épisode de notre mini série dédiée aux influences invisibles décryptez la boucle d extraction qui pousse l esprit à céder sans un mot prépare",
         "découvrez le mécanisme insidieux de l accord fantôme dans ce premier épisode de notre série sur les lois de la persuasion sombre lorsque quelqu un rompt le contact visuel juste après une question votre cerveau reptilien interprète ce vide comme une validation tacite et s empresse de plier psyche archive français analyse les failles du subconscient et les biais cognitifs utilisés en manipulation so"
       ],
       "hashtag_sets": [
+        [
+          "#ParadoxeDuMiroir",
+          "#SurConformité",
+          "#DésarmementPsychologique",
+          "#ContreManipulation",
+          "#LibertéSubconsciente"
+        ],
         [
           "#FracturePupillaire",
           "#RegardAsymétrique",
@@ -396,6 +407,16 @@
           "youtube_url": "https://www.youtube.com/shorts/ywiyOMYH9DY",
           "youtube_status": "scheduled",
           "facebook_url": "https://www.facebook.com/reel/1865808968093772",
+          "facebook_status": "scheduled"
+        },
+        "short_3": {
+          "date_bdt": "2026-12-16",
+          "mode": "short",
+          "title": "Loi #05 (Partie 5/5) : L'art de briser un manipulateur par l'excès",
+          "publish_utc": "2026-12-15T21:35:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/UyVXqdji0EE",
+          "youtube_status": "scheduled",
+          "facebook_url": "https://www.facebook.com/reel/1160169886986250",
           "facebook_status": "scheduled"
         }
       }

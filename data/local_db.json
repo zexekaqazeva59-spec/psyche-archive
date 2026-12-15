@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Mirror Paradox: How Weaponizing Over-Compliance Instantly Disarms a Control Freak's Subconscious Trap",
+      "normalized_topic": "the mirror paradox how weaponizing overcompliance instantly disarms a control freaks subconscious trap",
+      "mode": "short",
+      "created_at": "2026-12-15T17:15:04.672878+00:00"
+    },
+    {
       "topic": "The Void Resonance: How Calculated Inter-Sentence Silence Weaponizes Anticipatory Anxiety to Force Concession",
       "normalized_topic": "the void resonance how calculated intersentence silence weaponizes anticipatory anxiety to force concession",
       "mode": "short",
@@ -569,9 +575,41 @@
     "1867859",
     "4687909",
     "1845852",
-    "4825401"
+    "4825401",
+    "5971598",
+    "5019173",
+    "3616119",
+    "9639806",
+    "7992124",
+    "5051779",
+    "2208593",
+    "3030466",
+    "4352732",
+    "10606632"
   ],
   "videos": [
+    {
+      "topic": "The Mirror Paradox: How Weaponizing Over-Compliance Instantly Disarms a Control Freak's Subconscious Trap",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #05 (Partie 5/5) : L'art de briser un manipulateur par l'excès",
+      "description": "Le paradoxe du miroir est l'ultime contre-mesure contre les personnalités dominantes. En adoptant une sur-conformité absurde, vous ne vous soumettez pas, vous saturez le système de contrôle de l'autre jusqu'à l'effondrement. Cette stratégie transforme votre passivité apparente en un piège cognitif dont il ne peut s'échapper, car il perd tout levier sur votre comportement.\n\nComprendre ce mécanisme permet de reprendre une maîtrise totale dans les interactions toxiques. En devenant le reflet amplifié des attentes d'un contrôleur, vous forcez son subconscient à douter de sa propre domination. Découvrez comment ce basculement psychologique neutralise instantanément les pièges les plus complexes de l'influence sombre.\n\n#ParadoxeDuMiroir #SurConformité #DésarmementPsychologique #ContreManipulation #LibertéSubconsciente",
+      "tags": [
+        "psychologie sombre",
+        "manipulation mentale",
+        "biais cognitif",
+        "persuasion"
+      ],
+      "duration_seconds": 43.42,
+      "youtube_video_id": "UyVXqdji0EE",
+      "youtube_url": "https://www.youtube.com/shorts/UyVXqdji0EE",
+      "facebook_video_id": "1160169886986250",
+      "facebook_url": "https://www.facebook.com/reel/1160169886986250",
+      "publish_at": "2026-12-15T21:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-15T17:15:05.883581+00:00"
+    },
     {
       "topic": "The Void Resonance: How Calculated Inter-Sentence Silence Weaponizes Anticipatory Anxiety to Force Concession",
       "language": "es",

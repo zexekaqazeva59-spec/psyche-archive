@@ -219,18 +219,29 @@
     },
     "de": {
       "topics": [
+        "The Aversion Flicker: How Split-Second Gaze Displaced Micro-Tells Betray Forced Agreement Before Speech",
         "The Mimicry Trap: How Subconscious Postural Echoing Forces Compliance Without Consent"
       ],
       "script_hashes": [
+        "aca124b971b4a3e4b86a9eb96ae1cd4b63255012ae6078453467ef27334f899c",
         "f0369afe6aef50220613e61e1b71654eae481a3331877b1fcacba0c80dfeac51"
       ],
       "titles": [
+        "Gesetz #02 (Teil 2/5): Der Blick-Zuckler entlarvt falsche Zustimmung",
         "Gesetz #01 (Teil 1/5): Die unsichtbare Marionette"
       ],
       "description_sigs": [
+        "erfahren sie in teil 2 unserer miniserie über dunkle überzeugung wie das sogenannte aversion flicker phänomen funktioniert wenn menschen gezwungen sind einer meinung zu sein verrät sie ein unkontrollierbarer millimetergenauer seitenblick noch vor dem ersten gesprochenen wort tauchen sie ein in die tiefen mechanismen der unbewussten körpersprache und lernen sie wie sie erzwungene übereinstimmung so",
         "erfahre in teil 1 unserer dunklen psychologie reihe wie das unbewusste spiegeln von körperhaltungen deinen willen bricht ohne deine zustimmung übernimmt eine fremde hand die kontrolle über deine entscheidungen tauche ein in die tiefen des chameleon effekts und entdecke wie meister der dunklen manipulation soziale compliance erzwingen während du glaubst selbst zu handeln folge dem verborgenen pfad "
       ],
       "hashtag_sets": [
+        [
+          "#AversionFlicker",
+          "#Blickdynamik",
+          "#TäuschendeMimik",
+          "#UnbewussteSignale",
+          "#TarnungEntlarvt"
+        ],
         [
           "#DunklePsychologie",
           "#Körpersprache",
@@ -239,18 +250,18 @@
           "#Verhaltenstaktik"
         ]
       ],
-      "series_counter": 2,
+      "series_counter": 3,
       "series_theme": "Die 5 stillen Gesetze der dunklen Überzeugung",
       "daily_long_videos": {},
       "slot_status": {
         "short_1": {
-          "date_bdt": "2026-12-14",
+          "date_bdt": "2026-12-15",
           "mode": "short",
-          "title": "Gesetz #01 (Teil 1/5): Die unsichtbare Marionette",
-          "publish_utc": "2026-12-14T12:20:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/K2zB758QgKA",
+          "title": "Gesetz #02 (Teil 2/5): Der Blick-Zuckler entlarvt falsche Zustimmung",
+          "publish_utc": "2026-12-15T12:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/9LoR81EMiZQ",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1011380058246750",
+          "facebook_url": "https://www.facebook.com/reel/2484712315395905",
           "facebook_status": "scheduled"
         }
       }

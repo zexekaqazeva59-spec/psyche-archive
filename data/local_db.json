@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Aversion Flicker: How Split-Second Gaze Displaced Micro-Tells Betray Forced Agreement Before Speech",
+      "normalized_topic": "the aversion flicker how splitsecond gaze displaced microtells betray forced agreement before speech",
+      "mode": "short",
+      "created_at": "2026-12-15T08:36:29.926752+00:00"
+    },
+    {
       "topic": "The compliance void: how weaponized ambiguity and unpunished boundary violations dismantle adult autonomy",
       "normalized_topic": "the compliance void how weaponized ambiguity and unpunished boundary violations dismantle adult autonomy",
       "mode": "deep_dive",
@@ -487,9 +493,37 @@
     "2596870",
     "1205634",
     "1834446",
-    "8587852"
+    "8587852",
+    "3556090",
+    "4753302",
+    "9963662",
+    "10593890",
+    "2592859",
+    "545371"
   ],
   "videos": [
+    {
+      "topic": "The Aversion Flicker: How Split-Second Gaze Displaced Micro-Tells Betray Forced Agreement Before Speech",
+      "language": "de",
+      "mode": "short",
+      "title": "Gesetz #02 (Teil 2/5): Der Blick-Zuckler entlarvt falsche Zustimmung",
+      "description": "Erfahren Sie in Teil 2 unserer Miniserie über dunkle Überzeugung, wie das sogenannte Aversion Flicker Phänomen funktioniert. Wenn Menschen gezwungen sind, einer Meinung zu sein, verrät sie ein unkontrollierbarer, millimetergenauer Seitenblick noch vor dem ersten gesprochenen Wort.\n\nTauchen Sie ein in die tiefen Mechanismen der unbewussten Körpersprache und lernen Sie, wie Sie erzwungene Übereinstimmung sofort erkennen. Verpassen Sie nicht Teil 3, in dem wir das nächste verborgene Gesetz der mentalen Manipulation aufdecken.\n\n#AversionFlicker #Blickdynamik #TäuschendeMimik #UnbewussteSignale #TarnungEntlarvt",
+      "tags": [
+        "Aversion Flicker",
+        "Gesetz 02",
+        "Körpersprache lesen",
+        "Erzwungene Zustimmung"
+      ],
+      "duration_seconds": 39.19,
+      "youtube_video_id": "9LoR81EMiZQ",
+      "youtube_url": "https://www.youtube.com/shorts/9LoR81EMiZQ",
+      "facebook_video_id": "2484712315395905",
+      "facebook_url": "https://www.facebook.com/reel/2484712315395905",
+      "publish_at": "2026-12-15T12:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-15T08:36:31.220675+00:00"
+    },
     {
       "topic": "The compliance void: how weaponized ambiguity and unpunished boundary violations dismantle adult autonomy",
       "language": "ja",

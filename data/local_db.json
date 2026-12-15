@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Shadow Ledger: How Manufactured Moral Debts Weaponize Subconscious Guilt and Eternal Compliance",
+      "normalized_topic": "the shadow ledger how manufactured moral debts weaponize subconscious guilt and eternal compliance",
+      "mode": "short",
+      "created_at": "2026-12-15T05:16:57.583039+00:00"
+    },
+    {
       "topic": "The Echo Trap: How Strategic Vocal Pitch Mimicry Rewires Subconscious Trust and Weaponizes Compliance",
       "normalized_topic": "the echo trap how strategic vocal pitch mimicry rewires subconscious trust and weaponizes compliance",
       "mode": "short",
@@ -457,9 +463,35 @@
     "4683949",
     "301439",
     "5431169",
-    "2178384"
+    "2178384",
+    "5100676",
+    "614644",
+    "2569748"
   ],
   "videos": [
+    {
+      "topic": "The Shadow Ledger: How Manufactured Moral Debts Weaponize Subconscious Guilt and Eternal Compliance",
+      "language": "ja",
+      "mode": "short",
+      "title": "見えない負債の罠：恩義が脳を縛る法則#03 (第3/5話)",
+      "description": "人間関係に潜む「見えない借金」の正体を暴く。人はなぜ、頼まれてもいない過剰な親切によって、無意識のうちに相手への絶対服従を誓わされてしまうのか。脳に刻まれる「返報性の歪み」と、巧妙な罪悪感の植え付け手口を解剖します。\n\n恩着せがましい優しさや、断れない空気を演出する心理的トラップのメカニズムを完全解説。不条理な支配からあなたの意思と尊厳を守り抜くための、黒い感情のデトックス術に迫るサイコ・アーカイブス第3弾。\n\n#返報性の罠 #道徳的負債 #心理的支配 #罪悪感の構造 #ダーク心理学",
+      "tags": [
+        "心理支配",
+        "道徳的負債",
+        "返報性",
+        "ダーク心理学",
+        "無意識の誘導"
+      ],
+      "duration_seconds": 40.82,
+      "youtube_video_id": "wDPjbgBnv9A",
+      "youtube_url": "https://www.youtube.com/shorts/wDPjbgBnv9A",
+      "facebook_video_id": "1009127058602623",
+      "facebook_url": "https://www.facebook.com/reel/1009127058602623",
+      "publish_at": "2026-12-15T09:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-15T05:16:59.100380+00:00"
+    },
     {
       "topic": "The Echo Trap: How Strategic Vocal Pitch Mimicry Rewires Subconscious Trust and Weaponizes Compliance",
       "language": "ja",

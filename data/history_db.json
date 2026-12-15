@@ -4,6 +4,7 @@
   "languages": {
     "en": {
       "topics": [
+        "The Stasis Anchor: How Weaponized Eye Contact and Extended Silence Fracture a Rival's Cognitive Autonomy",
         "The Micro-Shrug: How a Single Shoulder Twitch Betrays Absolute Deception in the First Two Seconds",
         "The Mirage Anchor: How Implanting Flawed Memories Weaponizes Nostalgia Against Independent Free Will",
         "The Silence Threshold: How Strategic Conversational Pauses Hijack Decision-Making Subconsciously",
@@ -11,6 +12,7 @@
         "The Compliance Siphon: How Intermittent Validation Traps the Subconscious Mind"
       ],
       "script_hashes": [
+        "0d1fd56ff6ea79125d937687fe13207248c0bc5fe627ddf6bb5c3b32abf91991",
         "64ec03801f548dc50751c4afca0b8f12acf391e1ea35896358e0b298e34c1710",
         "66caae120839e4ffa419c77715198fc8089691774da12db904f6a8d6103ed388",
         "0c065a1defc53a3e71cf3e164fefd698acf78c3caf7d96e198a1b2db9898e24a",
@@ -18,6 +20,7 @@
         "90932abb37c4c360897336deab69563083d64c9065365273a4380adf94194296"
       ],
       "titles": [
+        "Law #04 (Part 4/5): The Stasis Anchor Silence",
         "Law #03 (Part 3/5): The Micro-Shrug of Deceit",
         "Law #02 (Part 2/5): The Mirage Anchor of False Nostalgia",
         "Why Strangers Steal Your Moral Compass Instantly",
@@ -25,6 +28,7 @@
         "The Compliance Siphon: Law #01 (Part 1/5)"
       ],
       "description_sigs": [
+        "explore the chilling mechanics of law 04 in our 5 part exploration of dark persuasion and mental dominance discover how weaponized eye contact combined with calculated extended silence induces a state of cognitive freeze stripping a rival of their natural autonomy psyche archive decodes the hidden subtext of behavioral control and power dynamics master the invisible architecture of influence befor",
         "uncover law 03 of dark persuasion in this chilling 5 part mini series from psyche archive when someone speaks a polished lie their nervous system suffers a fractional collapse manifesting as a near invisible unilateral shoulder twitch within the first two seconds we decode this involuntary micro shrug and expose how to spot absolute deception before the conscious mind can catch up master the hidde",
         "welcome to part 2 of our 5 part exploration into the silent laws of dark persuasion in this installment psyche archive exposes the mirage anchor a psychological weapon that implants entirely fabricated memories into your past weaponizing your own nostalgia against your independent free will discover how master manipulators rewrite your personal history hijacking your emotional triggers to make com",
         "have you ever wondered why your deepest ethical boundaries dissolve the moment you enter a crowded room of strangers in today s deep dive we expose the exact subconscious mechanics behind the phantom consensus and how manufactured social proof rewires your moral autonomy in real time discover the dark psychology of social influence and learn why your brain instantly surrenders its core values unde",
@@ -32,6 +36,13 @@
         "uncover the chilling mechanics of the compliance siphon a dark psychological trap where intermittent validation rewires your subconscious to crave approval from manipulators by starving your ego of predictable praise and feeding it at random intervals architects of social influence create an unbreakable loop of emotional dependency and absolute behavioral control in this first installment of our f"
       ],
       "hashtag_sets": [
+        [
+          "#StasisAnchor",
+          "#WeaponizedSilence",
+          "#CognitiveAutonomy",
+          "#DarkPersuasion",
+          "#PowerDynamics"
+        ],
         [
           "#MicroShrug",
           "#DeceptionTells",
@@ -68,7 +79,7 @@
           "#ComplianceSiphon"
         ]
       ],
-      "series_counter": 4,
+      "series_counter": 5,
       "series_theme": "The 5 Silent Laws of Dark Persuasion",
       "daily_long_videos": {
         "2026-12-14": {
@@ -84,13 +95,13 @@
       },
       "slot_status": {
         "short_2": {
-          "date_bdt": "2026-12-15",
+          "date_bdt": "2026-12-16",
           "mode": "short",
-          "title": "Law #02 (Part 2/5): The Mirage Anchor of False Nostalgia",
-          "publish_utc": "2026-12-14T22:20:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/lPZwesfDJJ8",
+          "title": "Law #04 (Part 4/5): The Stasis Anchor Silence",
+          "publish_utc": "2026-12-15T22:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/tTTLqSrddGM",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1499113918997745",
+          "facebook_url": "https://www.facebook.com/reel/1134372882969839",
           "facebook_status": "scheduled"
         },
         "long": {

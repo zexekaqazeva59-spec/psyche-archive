@@ -148,16 +148,16 @@ jobs:
         run: |
           rm -rf temp/* output/*
 
-      - name: Commit updated history_db.json and local_db.json
+      - name: Commit updated history, playlists & pending comments
         if: success()
         run: |
           git config user.name "psyche-archive-bot"
           git config user.email "bot@psyche-archive.local"
-          git add data/history_db.json data/local_db.json
+          git add data/history_db.json data/local_db.json data/playlists_cache.json data/pending_comments.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore(db): update history & local db after shorts run [skip ci]"
-            for i in 1 2 3 4; do
-              git pull --rebase origin main && git push && break
+            git commit -m "chore(db): update history & queue after shorts run [skip ci]"
+            for i in 1 2 3; do
+              git fetch origin main && git pull --rebase origin main && git push && break
               sleep $((i * 5))
             done
           fi

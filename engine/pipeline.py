@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Tuple
 import requests
 
 from engine.audio_mixer import AudioMixer
+from engine.comments_queue import enqueue_comment, process_pending_comments
 from engine.config import (
     BDT_TZ,
     CHANNELS,
@@ -29,6 +30,7 @@ from engine.config import (
 from engine.db import DatabaseManager
 from engine.history import HistoryManager
 from engine.media_fetcher import MediaFetcher
+from engine.playlists import add_long_video_to_master_playlist, get_cached_playlist_url
 from engine.publisher import Publisher
 from engine.script_generator import ScriptGenerator
 from engine.thumbnail_generator import ThumbnailGenerator
@@ -141,17 +143,21 @@ def process_language_slot(
         hashtags_str = " ".join(hashtags_list)
         base_desc = f"{localized.get('description', '')}\n\n{hashtags_str}".strip()
 
-        # Short #3 Funnel: prepend today's Long Video CTA link at top of YT description & FB caption
+        # YouTube description: prepend today's Long Video URL ONLY for Short #3 (no chapters/timestamps)
         yt_desc = base_desc
-        fb_desc = base_desc
-        if slot_type == "short_3" and long_info:
+        if slot_type == "short_3" and long_info and long_info.get("youtube_url"):
             prefix = CHANNELS[lang].get("funnel_cta_prefix", "Watch the full breakdown:")
-            if long_info.get("youtube_url"):
-                yt_desc = f"{prefix} {long_info['youtube_url']}\n\n{base_desc}"
-            if long_info.get("facebook_url"):
-                fb_desc = f"{prefix} {long_info['facebook_url']}\n\n{base_desc}"
-            elif long_info.get("youtube_url"):
-                fb_desc = f"{prefix} {long_info['youtube_url']}\n\n{base_desc}"
+            yt_desc = f"{prefix} {long_info['youtube_url']}\n\n{base_desc}"
+
+        # Facebook Reels caption: strictly ZERO URLs/links, only clean 2-line native hook
+        if mode == "short":
+            fb_hook = str(localized.get("fb_reel_caption") or "").strip()
+            if not fb_hook:
+                desc_lines = [ln.strip() for ln in localized.get("description", "").splitlines() if ln.strip()]
+                fb_hook = "\n".join(desc_lines[:2]) if desc_lines else localized["title"]
+            fb_desc = fb_hook
+        else:
+            fb_desc = base_desc
 
         yt_res = publisher.publish_youtube(
             lang=lang,
@@ -165,6 +171,29 @@ def process_language_slot(
             stagger_index=stagger_idx,
         )
 
+        # Auto Master Playlist + Smart First Comment for YouTube Long Videos (never Shorts)
+        if yt_res.get("video_id") and mode in ("medium", "deep_dive"):
+            playlist_url = ""
+            try:
+                playlist_url = add_long_video_to_master_playlist(lang, mode, yt_res["video_id"]) or ""
+            except Exception as pl_exc:
+                logger.warning("[%s] Playlist hook error (non-blocking): %s", lang, pl_exc)
+                playlist_url = get_cached_playlist_url(lang)
+
+            try:
+                yt_sched_str = yt_res.get("scheduled_utc") or publish_at_utc.isoformat()
+                yt_sched_dt = datetime.fromisoformat(yt_sched_str.replace("Z", "+00:00"))
+                yt_comment = script_gen.generate_first_comment(
+                    lang=lang,
+                    topic=topic,
+                    title=localized["title"],
+                    platform="youtube",
+                    playlist_url=playlist_url,
+                )
+                enqueue_comment("youtube", lang, yt_res["video_id"], yt_sched_dt, yt_comment)
+            except Exception as cm_exc:
+                logger.warning("[%s] YouTube comment enqueue error (non-blocking): %s", lang, cm_exc)
+
         fb_res = publisher.publish_facebook(
             lang=lang,
             mode=mode,
@@ -174,6 +203,21 @@ def process_language_slot(
             publish_at_utc=publish_at_utc,
             stagger_index=stagger_idx,
         )
+
+        # Smart First Comment for Facebook Reels AND Long Videos (no external links)
+        if fb_res.get("video_id"):
+            try:
+                fb_sched_str = fb_res.get("scheduled_utc") or publish_at_utc.isoformat()
+                fb_sched_dt = datetime.fromisoformat(fb_sched_str.replace("Z", "+00:00"))
+                fb_comment = script_gen.generate_first_comment(
+                    lang=lang,
+                    topic=topic,
+                    title=localized["title"],
+                    platform="facebook",
+                )
+                enqueue_comment("facebook", lang, fb_res["video_id"], fb_sched_dt, fb_comment)
+            except Exception as fb_cm_exc:
+                logger.warning("[%s] Facebook comment enqueue error (non-blocking): %s", lang, fb_cm_exc)
 
         history.record_entry(
             lang=lang,
@@ -292,6 +336,10 @@ def run_pipeline(
 
     db = DatabaseManager()
     history = HistoryManager()
+    try:
+        process_pending_comments()
+    except Exception as exc:
+        logger.warning("Pre-run comment queue check failed (non-blocking): %s", exc)
     script_gen = ScriptGenerator()
     media_fetcher = MediaFetcher(db)
     voice_synth = VoiceSynthesizer()
@@ -383,6 +431,10 @@ def run_pipeline(
 
     send_telegram_summary("\n".join(lines).strip())
     db.log_activity("pipeline", f"Completed {len(results)} tasks in run {run_id}")
+    try:
+        process_pending_comments()
+    except Exception as exc:
+        logger.warning("Post-run comment queue check failed (non-blocking): %s", exc)
 
 
 def main() -> None:

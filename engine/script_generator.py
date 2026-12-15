@@ -24,6 +24,15 @@ SHORT_ANGLES = [
 ]
 
 
+def clean_no_url_title(title: str, max_len: int = 70) -> str:
+    """Strip any URLs from titles and enforce <= max_len characters cleanly."""
+    no_url = re.sub(r"https?://\S+|www\.\S+", "", title or "", flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s+", " ", no_url).strip(" -|:")
+    if len(cleaned) <= max_len:
+        return cleaned
+    return cleaned[: max_len - 1].rstrip(" ,;:-") + "…"
+
+
 class ScriptGenerator:
     def __init__(self) -> None:
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -91,7 +100,7 @@ Generate ONE completely original, high-retention video topic suitable for a {mod
 Rules:
 1. Must be gripping, curiosity-inducing, and deeply psychological (not generic self-help fluff).
 2. Must use fresh wording and a distinct angle from ANY topic in the Forbidden List below.
-3. Must work 100% faceless (abstract psychology, silhouettes, shadows, behavioral patterns).
+3. Must work 100% with INANIMATE visuals only (ancient architecture, museum artifacts, antique clockwork gears, cosmic nebulae, labyrinths, mirrors—NO humans, NO faces, NO portraits).
 
 Forbidden List (DO NOT REPEAT OR CLOSELY PARAPHRASE):
 {forbidden_block}
@@ -192,9 +201,12 @@ Scene count: 10 to 12 fast-paced scenes (~2.5-3.5s each).
 {funnel_instructions}
 
 STRICT RULES:
-- 100% FACELESS visual prompts: silhouettes, obsidian/gold shadows, geometric metaphors, mirrors, chessboards, foggy corridors—NO real human faces.
+- STRICTLY NO HUMANS / NO PORTRAITS: visual_prompt and pixabay_query MUST ONLY describe inanimate environments, ancient architecture, museum artifacts, antique clockwork gears, deep space nebulae, obsidian mirrors, or geometric labyrinths. NEVER mention humans, people, men, women, silhouettes of people, faces, eyes, or hands.
 - {hashtag_rule}
-- Write a unique 2-paragraph SEO description in {ch['name']} specific to this exact story (never boilerplate).
+- Title MUST be <= 70 characters in {ch['name']}, Curiosity Gap style, and NEVER contain any URL/link.
+- "thumbnail_hook" MUST be strictly 2 to 4 bold uppercase words in {ch['name']}.
+- "fb_reel_caption": Write a clean 2-line curiosity hook in {ch['name']} with ZERO URLs or links.
+- Write a unique 2-paragraph SEO description in {ch['name']} specific to this exact story (NO timestamps/chapters).
 - Each scene's "sfx_mood" must be one of: "space", "rain", "wind", "ocean", "whoosh".
 
 Return ONLY valid JSON:
@@ -202,17 +214,18 @@ Return ONLY valid JSON:
   "topic": "{topic}",
   "series_badge": "{series_badge}",
   "series_part": {part},
-  "title": "Native localized title...",
-  "thumbnail_hook": "2-4 bold uppercase words in {ch['name']}",
+  "title": "Native localized Curiosity Gap title (<=70 chars, no URLs)",
+  "thumbnail_hook": "2-4 BOLD WORDS",
+  "fb_reel_caption": "Line 1 shocking hook\nLine 2 unresolved curiosity question",
   "description": "Unique 2-paragraph native description...",
   "hashtags": ["#SpecificTag1", "#SpecificTag2", "#SpecificTag3", "#SpecificTag4", "#SpecificTag5"],
   "tags": ["native keyword 1", "native keyword 2", "native keyword 3", "native keyword 4"],
   "scenes": [
     {{
       "scene_number": 1,
-      "narration": "Punchy native {ch['name']} narration...",
-      "visual_prompt": "Dark minimalist cinematic silhouette in obsidian corridor, warm gold rim light, no face visible",
-      "pixabay_query": "dark silhouette shadow mist",
+      "narration": "Cold-open hook narration in {ch['name']}...",
+      "visual_prompt": "Dark obsidian corridor with an antique golden astrolabe and shattered mirror, dramatic rim lighting, inanimate architecture",
+      "pixabay_query": "antique clockwork gears dark shadow",
       "sfx_mood": "whoosh"
     }}
   ]
@@ -221,6 +234,7 @@ Return ONLY valid JSON:
         data = self._call_json(prompt, temperature=0.78)
         if not data.get("scenes"):
             raise ValueError(f"Short script for {lang}/{slot_type} returned zero scenes.")
+        data["title"] = clean_no_url_title(data.get("title", topic), max_len=70)
         data.setdefault("series_badge", series_badge)
         data.setdefault("series_part", part)
         return data
@@ -238,17 +252,19 @@ Return ONLY valid JSON:
         mode: str,
     ) -> List[Dict[str, Any]]:
         target_ch_words = scenes_per_chapter * words_per_scene
-        intro_rule = (
-            "Open with an unforgettable, chilling 20-second psychological pattern-interrupt hook that pulls the listener straight into the hidden truth."
-            if chapter_num == 1
-            else (
-                f"Start Chapter {chapter_num} with a psychological RE-HOOK (an unsettling question or paradox that resets viewer attention at this 4-5 minute milestone) and continue seamlessly without greetings."
-                if mode == "deep_dive"
-                else f"Seamlessly continue into Chapter {chapter_num} with a fresh tension hook."
-            )
-        )
+        mid_chapter = 2 if total_chapters <= 5 else 4
+        if chapter_num == 1:
+            intro_rule = "COLD-OPEN HOOK (First 15 seconds): ZERO welcome or intro! Start immediately with the most mysterious fact, chilling paradox, or shocking behavioral event."
+        elif mode == "deep_dive":
+            intro_rule = f"Start Chapter {chapter_num} with a psychological RE-HOOK (an unsettling question or paradox resetting attention at this 4-5 minute milestone) and continue seamlessly without greetings."
+        else:
+            intro_rule = f"Seamlessly continue into Chapter {chapter_num} with a fresh tension hook."
+
+        if chapter_num == mid_chapter:
+            intro_rule += " NATURAL MID-ROLL CTA (~35-40% mark): Naturally weave 1 organic sentence into the middle of this chapter inviting the listener to subscribe/follow the archive to uncover future hidden laws."
+
         outro_rule = (
-            "End with a haunting, thought-provoking closing psychological insight."
+            "End with a haunting closing insight AND a 1-line teaser hinting at the next documentary coming up in the archive."
             if chapter_num == total_chapters
             else "End with an open curiosity cliffhanger pulling the viewer into the next chapter."
         )
@@ -264,7 +280,7 @@ CRITICAL LENGTH & RETENTION REQUIREMENTS:
 - Each scene's "narration" MUST be {words_per_scene - 10} to {words_per_scene + 15} spoken words (about {target_ch_words} words total for this chapter). Write deeply immersive storytelling psychological analysis, case-study dynamics, and behavioral breakdowns.
 - {intro_rule}
 - {outro_rule}
-- 100% FACELESS visual prompts: silhouettes, shadows, obsidian/gold minimalist geometry, mirrors, chessboards, labyrinths—NO real human faces.
+- STRICTLY NO HUMANS / NO PORTRAITS in visual_prompt & pixabay_query: ONLY inanimate environments, ancient stone architecture, museum artifacts, antique clockwork gears, obsidian labyrinths, mirrors, chessboards, deep space nebulae—NEVER humans, people, faces, women, men, children, hands, or silhouettes of people.
 - Each "sfx_mood" must be one of: "space", "rain", "wind", "ocean", "whoosh".
 
 Return ONLY valid JSON:
@@ -273,8 +289,8 @@ Return ONLY valid JSON:
     {{
       "scene_number": {start_scene_num},
       "narration": "Detailed documentary narration ({words_per_scene} words)...",
-      "visual_prompt": "Dark obsidian corridor with a solitary faceless silhouette and golden rim light...",
-      "pixabay_query": "dark shadow silhouette mist",
+      "visual_prompt": "Dark obsidian vaulted hall with golden pendulum and ancient stone archway, inanimate architecture...",
+      "pixabay_query": "antique clockwork gears dark stone",
       "sfx_mood": "space"
     }}
   ]
@@ -306,8 +322,9 @@ You are planning {style_hint} for "Psyche Archive" on:
 
 Create high-CTR curiosity-gap YouTube/Facebook metadata AND a {num_chapters}-chapter documentary outline.
 Each chapter must explore a distinct psychological mechanism, hidden behavioral tell, cognitive bias, or covert influence pattern.
-- "title": High-CTR curiosity-gap title (max 75 chars)
-- "thumbnail_hook": 2-4 high-contrast uppercase words creating an irresistible curiosity gap
+- "title": High-CTR curiosity-gap title (STRICTLY <= 70 chars, NEVER include any URLs)
+- "thumbnail_hook": strictly 2-4 high-contrast uppercase words creating an irresistible curiosity gap
+- "description": 2 engaging SEO paragraphs (STRICTLY NO Video Chapters, NO timestamps like 00:00)
 - {hashtag_rule}
 
 Return ONLY valid JSON:
@@ -365,7 +382,7 @@ Return ONLY valid JSON:
 
         return {
             "topic": topic,
-            "title": meta.get("title", topic[:75]),
+            "title": clean_no_url_title(meta.get("title", topic), max_len=70),
             "thumbnail_hook": meta.get("thumbnail_hook", "THE HIDDEN TRUTH"),
             "description": meta.get("description", topic),
             "hashtags": meta.get("hashtags", ["#DarkPsychology", "#SubconsciousMind", "#BehavioralAnalysis"]),
@@ -389,9 +406,9 @@ Return ONLY valid JSON:
 
         meta_prompt = f"""
 Localize the following YouTube/Facebook documentary metadata into natural, high-CTR, native {ch['name']} for "{ch['brand_name']}":
-- title (max 75 chars, curiosity-gap hook)
-- thumbnail_hook (2-4 punchy uppercase words in {ch['name']})
-- description (2 unique engaging paragraphs in {ch['name']})
+- title (STRICTLY <= 70 chars, curiosity-gap hook, NEVER include URLs)
+- thumbnail_hook (strictly 2-4 punchy uppercase words in {ch['name']})
+- description (2 unique engaging paragraphs in {ch['name']}; STRICTLY NO timestamps or video chapters)
 - hashtags ({hashtag_rule})
 - tags (array of 5-8 SEO tags in {ch['name']})
 
@@ -428,13 +445,64 @@ Return ONLY valid JSON:
 
         return {
             "topic": master.get("topic", ""),
-            "title": loc_meta.get("title", master["title"]),
+            "title": clean_no_url_title(loc_meta.get("title", master["title"]), max_len=70),
             "thumbnail_hook": loc_meta.get("thumbnail_hook", master["thumbnail_hook"]),
             "description": loc_meta.get("description", master["description"]),
             "hashtags": loc_meta.get("hashtags", master["hashtags"]),
             "tags": loc_meta.get("tags", master["tags"]),
             "scenes": localized_scenes,
         }
+
+    def generate_first_comment(
+        self,
+        lang: str,
+        topic: str,
+        title: str,
+        platform: str,
+        playlist_url: str = "",
+    ) -> str:
+        """Generate a natural, curiosity-sparking native first comment without external cross-platform links."""
+        ch = CHANNELS[lang]
+        if platform == "youtube":
+            rule = (
+                "Write a 2-sentence natural, thought-provoking first comment in native "
+                f"{ch['name']} inviting viewers to share which psychological sign surprised them most. "
+                "Do NOT include any external links."
+            )
+        else:
+            rule = (
+                "Write a 2-sentence natural first comment in native "
+                f"{ch['name']} asking viewers a specific question about '{title}' and gently inviting them to follow the page for the next part. "
+                "NEVER include YouTube or any external URLs."
+            )
+        try:
+            data = self._call_json(
+                f"""Write a high-engagement pinned/first comment for "{ch['brand_name']}" in {ch['name']}.
+Topic: "{topic}"
+Title: "{title}"
+{rule}
+Return ONLY JSON: {{"comment": "Your native comment text"}}""",
+                temperature=0.8,
+            )
+            text = re.sub(r"https?://\S+", "", str(data.get("comment", ""))).strip()
+        except Exception:
+            text = ""
+
+        if not text:
+            fallbacks = {
+                "en": "Which hidden psychological pattern caught you off guard the most? Share your experience below and follow along for the next chapter.",
+                "es": "¿Qué patrón psicológico oculto te sorprendió más en este análisis? Cuéntanos abajo y sigue la página para no perderte la próxima entrega.",
+                "de": "Welches verborgene psychologische Muster hat dich am meisten überrascht? Schreib deine Beobachtung unten und folge uns für Teil 2.",
+                "fr": "Quel mécanisme psychologique caché vous a le plus surpris ? Partagez votre avis ci-dessous et abonnez-vous pour la suite.",
+                "pt": "Qual padrão psicológico oculto mais chamou sua atenção? Conte sua experiência nos comentários e siga para o próximo capítulo.",
+                "ja": "この解説の中で最も意外だった心理パターンはどれでしたか？ぜひコメントで教えてください。",
+                "ko": "이 분석에서 가장 의외였던 심리 패턴은 무엇이었나요? 댓글로 생각을 나누고 다음 편도 기대해 주세요.",
+            }
+            text = fallbacks.get(lang, fallbacks["en"])
+
+        if platform == "youtube" and playlist_url:
+            text = f"{text}\n\n{playlist_url}"
+        return text.strip()
 
     def generate_for_language_slot(
         self,

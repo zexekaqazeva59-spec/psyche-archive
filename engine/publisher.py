@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import random
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -77,7 +78,12 @@ class Publisher:
 
             yt_lang = CHANNELS[lang]["yt_language"]
             spec = FORMAT_SPECS[mode]
-            clean_title = title[:95] if not spec.is_short else f"{title[:85]} #Shorts"
+            base_title = re.sub(r"https?://\S+|www\.\S+", "", title or "", flags=re.IGNORECASE)
+            base_title = re.sub(r"\s+", " ", base_title).strip(" -|:")
+            if spec.is_short and len(base_title) <= 62 and "#shorts" not in base_title.lower():
+                clean_title = f"{base_title} #Shorts"
+            else:
+                clean_title = base_title[:70]
             staggered_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
 
             body = {
@@ -115,7 +121,7 @@ class Publisher:
 
             url = f"https://www.youtube.com/shorts/{vid_id}" if spec.is_short else f"https://youtu.be/{vid_id}"
             logger.info("[%s] YouTube scheduled (%s): %s", lang, body["status"]["publishAt"], url)
-            return {"video_id": vid_id, "url": url}
+            return {"video_id": vid_id, "url": url, "scheduled_utc": staggered_dt.astimezone(timezone.utc).isoformat()}
 
         except HttpError as exc:
             err_str = str(exc)
@@ -165,11 +171,16 @@ class Publisher:
         # Strict aspect-ratio endpoint guard: 9:16 -> video_reels (with resumable fallback), 16:9 -> horizontal /videos only
         try:
             if spec.is_short:
-                return self._upload_fb_reel(page_id, page_token, video_path, f"{title}\n\n{description}", sched_ts)
-
-            return self._upload_fb_resumable_video(
-                page_id, page_token, video_path, title, description, sched_ts
-            )
+                # Never include any URL or link in Facebook Reels captions
+                clean_reel_caption = re.sub(r"https?://\S+|www\.\S+", "", description or title, flags=re.IGNORECASE)
+                clean_reel_caption = "\n".join(line.strip() for line in clean_reel_caption.splitlines() if line.strip())[:500]
+                res = self._upload_fb_reel(page_id, page_token, video_path, clean_reel_caption, sched_ts)
+            else:
+                res = self._upload_fb_resumable_video(
+                    page_id, page_token, video_path, title, description, sched_ts
+                )
+            res.setdefault("scheduled_utc", scheduled_dt.astimezone(timezone.utc).isoformat())
+            return res
         except Exception as exc:
             logger.error("[%s] Facebook upload failed (%s); preserving YouTube result.", lang, exc)
             return {"skipped": True, "reason": f"FB upload error: {str(exc)[:140]}"}

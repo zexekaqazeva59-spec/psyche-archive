@@ -35,7 +35,13 @@ class ThumbnailGenerator:
         max_height_px: int,
     ) -> Tuple[List[str], ImageFont.FreeTypeFont | ImageFont.ImageFont, int]:
         is_cjk = lang in ("ja", "ko")
-        clean = (hook_text or "THE HIDDEN TRUTH").strip().upper()
+        raw = (hook_text or "THE HIDDEN TRUTH").strip().upper()
+        if not is_cjk:
+            # Cap thumbnail overlay strictly to 2-4 high-CTR words
+            words_only = raw.split()
+            if len(words_only) > 4:
+                raw = " ".join(words_only[:4])
+        clean = raw
         wrap_w = 10 if is_cjk else 13
         lines = textwrap.wrap(clean, width=wrap_w)[:3] or [clean]
 

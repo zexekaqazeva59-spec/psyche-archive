@@ -28,6 +28,8 @@
       "series_badge_fmt": "PART {part}/5",
       "series_title_fmt": "Law #{part:02d} (Part {part}/5)",
       "funnel_cta_prefix": "Watch the full psychological breakdown here:",
+      "master_playlist_title": "Full Documentaries — Psyche Archive",
+      "master_playlist_desc": "Complete deep-dive documentaries and psychological case studies on dark psychology, cognitive biases, and human behavior.",
       "bio": "Psyche Archive decodes dark psychology, covert social influence, cognitive biases, and hidden human behavior in numbered 5-part mini-series and deep-dive documentaries. Subscribe and follow the series from Part 1/5."
     },
     "es": {
@@ -46,6 +48,8 @@
       "series_badge_fmt": "PARTE {part}/5",
       "series_title_fmt": "Ley #{part:02d} (Parte {part}/5)",
       "funnel_cta_prefix": "Mira el análisis psicológico completo aquí:",
+      "master_playlist_title": "Documentales Completos — Psyche Archive Español",
+      "master_playlist_desc": "Documentales profundos y casos de estudio sobre psicología oscura, sesgos cognitivos e influencia social.",
       "bio": "Psyche Archive Español revela la psicología oscura, los sesgos cognitivos, el lenguaje corporal y la influencia social en miniseries numeradas de 5 partes y documentales profundos. Suscríbete y sigue cada episodio."
     },
     "de": {
@@ -64,6 +68,8 @@
       "series_badge_fmt": "TEIL {part}/5",
       "series_title_fmt": "Gesetz #{part:02d} (Teil {part}/5)",
       "funnel_cta_prefix": "Die vollständige psychologische Analyse hier ansehen:",
+      "master_playlist_title": "Vollständige Dokumentationen — Psyche Archive Deutsch",
+      "master_playlist_desc": "Tiefgehende Dokumentationen und Fallstudien über dunkle Psychologie, kognitive Verzerrungen und verdeckte Beeinflussung.",
       "bio": "Psyche Archive Deutsch entschlüsselt dunkle Psychologie, kognitive Verzerrungen, Körpersprache und verdeckte Beeinflussung in nummerierten 5-teiligen Miniserien und tiefgehenden Dokumentationen."
     },
     "fr": {
@@ -82,6 +88,8 @@
       "series_badge_fmt": "PARTIE {part}/5",
       "series_title_fmt": "Loi #{part:02d} (Partie {part}/5)",
       "funnel_cta_prefix": "Regardez l'analyse psychologique complète ici :",
+      "master_playlist_title": "Documentaires Complets — Psyche Archive Français",
+      "master_playlist_desc": "Documentaires complets et études de cas sur la psychologie sombre, les biais cognitifs et l'influence sociale.",
       "bio": "Psyche Archive Français décrypte la psychologie sombre, les biais cognitifs, le langage corporel et l'influence sociale à travers des mini-séries en 5 parties et des documentaires immersifs."
     },
     "pt": {
@@ -100,6 +108,8 @@
       "series_badge_fmt": "PARTE {part}/5",
       "series_title_fmt": "Lei #{part:02d} (Parte {part}/5)",
       "funnel_cta_prefix": "Assista à análise psicológica completa aqui:",
+      "master_playlist_title": "Documentários Completos — Psyche Archive Português",
+      "master_playlist_desc": "Documentários completos e estudos de caso sobre psicologia sombria, vieses cognitivos e influência social.",
       "bio": "Psyche Archive Português revela psicologia sombria, vieses cognitivos, linguagem corporal e influência social em minisséries numeradas de 5 partes e documentários profundos."
     },
     "ja": {
@@ -118,6 +128,8 @@
       "series_badge_fmt": "第{part}/5話",
       "series_title_fmt": "法則#{part:02d} (第{part}/5話)",
       "funnel_cta_prefix": "本編の完全解説はこちら：",
+      "master_playlist_title": "完全版ドキュメンタリー — Psyche Archive 日本語",
+      "master_playlist_desc": "ダーク心理学・認知バイアス・潜在意識・社会心理に関する深掘りドキュメンタリー本編アーカイブ。",
       "bio": "Psyche Archive 日本語は、ダーク心理学・認知バイアス・潜在意識・行動心理の秘密を全5話の連続シリーズと深掘りドキュメンタリーで解説します。"
     },
     "ko": {
@@ -136,6 +148,8 @@
       "series_badge_fmt": "{part}/5부",
       "series_title_fmt": "법칙 #{part:02d} ({part}/5부)",
       "funnel_cta_prefix": "전체 심층 심리 분석 영상 보기:",
+      "master_playlist_title": "전체 심층 다큐멘터리 — Psyche Archive 한국어",
+      "master_playlist_desc": "다크 심리학, 잠재의식, 인지 편향, 사회적 영향력을 해부하는 심층 다큐멘터리 전체 아카이브.",
       "bio": "Psyche Archive 한국어는 다크 심리학, 잠재의식, 인지 편향, 바디랭귀지의 비밀을 5부작 미니 시리즈와 심층 다큐멘터리로 해부합니다."
     }
   }

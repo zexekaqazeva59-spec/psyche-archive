@@ -1,4 +1,10 @@
 {
   "brand": "Psyche Archive",
-  "playlists": {}
+  "playlists": {
+    "pt": {
+      "playlist_id": "PLFx31QKxluuI",
+      "title": "Documentários Completos — Psyche Archive Português",
+      "url": "https://www.youtube.com/playlist?list=PLFx31QKxluuI"
+    }
+  }
 }

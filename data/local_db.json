@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Compliance Rebound: How Subverting Manufactured Urgency Weaponizes Predictable Pressure Against the Manipulator",
+      "normalized_topic": "the compliance rebound how subverting manufactured urgency weaponizes predictable pressure against the manipulator",
+      "mode": "short",
+      "created_at": "2026-12-15T09:39:56.766251+00:00"
+    },
+    {
       "topic": "The Pupil Fracture: How Sudden Asymmetrical Gaze Shifts Trigger Subconscious Panic and Compliance",
       "normalized_topic": "the pupil fracture how sudden asymmetrical gaze shifts trigger subconscious panic and compliance",
       "mode": "short",
@@ -510,6 +516,28 @@
     "2599129"
   ],
   "videos": [
+    {
+      "topic": "The Compliance Rebound: How Subverting Manufactured Urgency Weaponizes Predictable Pressure Against the Manipulator",
+      "language": "ja",
+      "mode": "short",
+      "title": "急かす相手ほど脆い。偽りの焦燥感を逆手に取る「空白の反撃術」",
+      "description": "本編の完全解説はこちら： https://youtu.be/Pj3o25pxBG4\n\n相手が仕掛ける意図的な「時間切れのプレッシャー」や「巧妙な焦燥感の誘導」。それは服従を強いるための罠ですが、実は操る側が最も恐れる「予測不能なカウンター」が存在します。\n\nほんの数秒の「沈黙の不意打ち」が、形勢を180度ひっくり返すメカニズムの全貌と、今日から使える逆転の防衛プロトコルを今すぐ本編で暴きます。\n\n#焦燥感の逆転 #コンプライアンスリバウンド #心理的虚飾 #同調圧力の破壊 #ダーク心理学",
+      "tags": [
+        "心理的プレッシャー",
+        "逆心理",
+        "ダーク心理学",
+        "行動経済学"
+      ],
+      "duration_seconds": 35.23,
+      "youtube_video_id": "a28uhhrUgGs",
+      "youtube_url": "https://www.youtube.com/shorts/a28uhhrUgGs",
+      "facebook_video_id": "1779749816907277",
+      "facebook_url": "https://www.facebook.com/reel/1779749816907277",
+      "publish_at": "2026-12-15T13:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-15T09:39:58.102888+00:00"
+    },
     {
       "topic": "The Pupil Fracture: How Sudden Asymmetrical Gaze Shifts Trigger Subconscious Panic and Compliance",
       "language": "fr",

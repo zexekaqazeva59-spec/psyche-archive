@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Compliance Reversal: How Reflecting a Manipulator's Exact Demands as a Hypothetical Scenario Hijacks Their Ego and Disarms Control",
+      "normalized_topic": "the compliance reversal how reflecting a manipulators exact demands as a hypothetical scenario hijacks their ego and disarms control",
+      "mode": "short",
+      "created_at": "2026-12-15T19:57:05.617835+00:00"
+    },
+    {
       "topic": "The Threshold Paradox: How Spatial Compression and Temporal Delays Hijack Subconscious Decision-Making in Architectural Labyrinths",
       "normalized_topic": "the threshold paradox how spatial compression and temporal delays hijack subconscious decisionmaking in architectural labyrinths",
       "mode": "medium",
@@ -597,9 +603,32 @@
     "2208593",
     "3030466",
     "4352732",
-    "10606632"
+    "10606632",
+    "704688"
   ],
   "videos": [
+    {
+      "topic": "The Compliance Reversal: How Reflecting a Manipulator's Exact Demands as a Hypothetical Scenario Hijacks Their Ego and Disarms Control",
+      "language": "es",
+      "mode": "short",
+      "title": "El arma secreta: cómo devolver la manipulación a su origen",
+      "description": "Mira el análisis psicológico completo aquí: https://youtu.be/B59fX-uGWKY\n\nEl compliance reversal es la técnica definitiva para desarmar a quienes intentan ejercer control sobre tu voluntad. Al transformar sus exigencias directas en escenarios hipotéticos y fríos, obligas al manipulador a confrontar la lógica de sus propios abusos desde una distancia segura, bloqueando su capacidad de reacción inmediata.\n\nEsta estrategia no busca la confrontación abierta, sino la desarticulación del ego del controlador a través de un espejo táctico. Descubre cómo este cambio de perspectiva rompe el ciclo de sumisión y permite recuperar el dominio del espacio psicológico que intentaron arrebatarte sin que lo notaran.\n\n#EspejoTactico #InversionDeControl #PsicologiaInversa #DesarmePsicologico #EstrategiaCognitiva",
+      "tags": [
+        "psicología oscura",
+        "manipulación",
+        "control mental",
+        "inteligencia emocional"
+      ],
+      "duration_seconds": 41.81,
+      "youtube_video_id": "DvZUXcQH5pk",
+      "youtube_url": "https://www.youtube.com/shorts/DvZUXcQH5pk",
+      "facebook_video_id": "2147293440006298",
+      "facebook_url": "https://www.facebook.com/reel/2147293440006298",
+      "publish_at": "2026-12-16T00:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-15T19:57:07.274729+00:00"
+    },
     {
       "topic": "The Threshold Paradox: How Spatial Compression and Temporal Delays Hijack Subconscious Decision-Making in Architectural Labyrinths",
       "language": "pt",

@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "c544bbdeff",
-      "platform": "facebook",
-      "lang": "ja",
-      "video_id": "1797913127948661",
-      "publish_at_utc": "2026-12-16T09:20:00+00:00",
-      "comment_text": "会話の中で突然の「沈黙」を作られた時、相手がどんな心理状態になるか気になりませんか？次回の新しい心理法則も見逃さないよう、ぜひフォローしてお待ちください！",
-      "retry_count": 0
-    },
-    {
-      "id": "c88131a2ac",
-      "platform": "facebook",
-      "lang": "ko",
-      "video_id": "1200810902557666",
-      "publish_at_utc": "2026-12-16T09:50:00+00:00",
-      "comment_text": "상대방의 의도적인 미세 침묵에 당황해 무너진 적이 있으신가요? 대화의 주도권을 완전히 장악하는 0.5초의 비밀이 궁금하시다면, 다음 편을 놓치지 않도록 팔로우해 주세요.",
-      "retry_count": 0
-    },
-    {
       "id": "0fd46e2d3b",
       "platform": "youtube",
       "lang": "ja",

@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Chronos Fracture: How Deliberate Temporal Voids in Speech Desynchronize a Rival’s Neural Processing and Induce Cognitive Capitulation",
+      "normalized_topic": "the chronos fracture how deliberate temporal voids in speech desynchronize a rivals neural processing and induce cognitive capitulation",
+      "mode": "short",
+      "created_at": "2026-12-16T04:16:02.912908+00:00"
+    },
+    {
       "topic": "The Pupil Aperture: How Millisecond Dilation Betrays Absolute Subconscious Surrender Before a Word Is Spoken",
       "normalized_topic": "the pupil aperture how millisecond dilation betrays absolute subconscious surrender before a word is spoken",
       "mode": "short",
@@ -686,9 +692,41 @@
     "1835936",
     "4363254",
     "2597641",
-    "4506574"
+    "4506574",
+    "2825833",
+    "3607878",
+    "8433579",
+    "5634817",
+    "10285907",
+    "7840782",
+    "9680870",
+    "4500761",
+    "7118381",
+    "8407451"
   ],
   "videos": [
+    {
+      "topic": "The Chronos Fracture: How Deliberate Temporal Voids in Speech Desynchronize a Rival’s Neural Processing and Induce Cognitive Capitulation",
+      "language": "ja",
+      "mode": "short",
+      "title": "法則#05 (第5/5話): 意図的な沈黙が相手の脳内を完全破壊する理由",
+      "description": "会話の途中に挟まれる不自然な空白。それは偶然ではなく、相手の神経処理を狂わせるために仕組まれた精巧な心理的罠です。時間軸の断絶が脳に与える致命的な影響と、その防衛策を解き明かします。\n\n静寂を武器に変える冷徹なメカニズムと、人間関係のパワーバランスを一瞬で逆転させる高度な防衛術を深く掘り下げます。すべての法則を繋ぐ最後のピースが、今ここに明かされます。\n\n#時間軸の断絶 #沈黙の支配 #認知の崩壊 #会話の主導権 #ダーク心理学",
+      "tags": [
+        "沈黙の心理",
+        "タイムラグ効果",
+        "認知の歪み",
+        "ダーク心理学"
+      ],
+      "duration_seconds": 30.19,
+      "youtube_video_id": "pgPZgfur8g8",
+      "youtube_url": "https://www.youtube.com/shorts/pgPZgfur8g8",
+      "facebook_video_id": "1797913127948661",
+      "facebook_url": "https://www.facebook.com/reel/1797913127948661",
+      "publish_at": "2026-12-16T09:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T04:16:03.759456+00:00"
+    },
     {
       "topic": "The Pupil Aperture: How Millisecond Dilation Betrays Absolute Subconscious Surrender Before a Word Is Spoken",
       "language": "ja",

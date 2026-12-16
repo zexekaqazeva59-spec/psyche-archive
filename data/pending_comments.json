@@ -1,5 +1,15 @@
 {
   "brand": "Psyche Archive",
-  "pending": [],
+  "pending": [
+    {
+      "id": "c544bbdeff",
+      "platform": "facebook",
+      "lang": "ja",
+      "video_id": "1797913127948661",
+      "publish_at_utc": "2026-12-16T09:20:00+00:00",
+      "comment_text": "会話の中で突然の「沈黙」を作られた時、相手がどんな心理状態になるか気になりませんか？次回の新しい心理法則も見逃さないよう、ぜひフォローしてお待ちください！",
+      "retry_count": 0
+    }
+  ],
   "perm_alerted_at": {}
 }

@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Sublingual Flinch: How a Micro-Shift in the Jaw Pre-Empts a Hidden Betrayal Before the First Word",
+      "normalized_topic": "the sublingual flinch how a microshift in the jaw preempts a hidden betrayal before the first word",
+      "mode": "short",
+      "created_at": "2026-12-16T08:01:34.724570+00:00"
+    },
+    {
       "topic": "The Pupil Dilation Shift: How Subconscious Arousal Betrays Secret Alignment in Milliseconds",
       "normalized_topic": "the pupil dilation shift how subconscious arousal betrays secret alignment in milliseconds",
       "mode": "short",
@@ -797,9 +803,43 @@
     "57373",
     "7876683",
     "1213475",
-    "10321791"
+    "10321791",
+    "2554695",
+    "7832746",
+    "4549188",
+    "2899517",
+    "517550",
+    "10415416",
+    "1331203",
+    "3489394",
+    "4556170",
+    "4609435",
+    "3278095",
+    "841434"
   ],
   "videos": [
+    {
+      "topic": "The Sublingual Flinch: How a Micro-Shift in the Jaw Pre-Empts a Hidden Betrayal Before the First Word",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #04 (Parte 4/5): El tic sublingual que expone la traición",
+      "description": "La psicología oscura revela que las mentiras más complejas dejan un rastro físico milisegundos antes de ser articuladas. El parpadeo sublingual o contracción mandibular actúa como una falla involuntaria en el sistema nervioso, traicionando al mentiroso incluso cuando guarda absoluto silencio.\n\nEn esta cuarta entrega de la serie sobre leyes de persuasión, analizamos el biomarcador definitivo delatora de intenciones ocultas. Descubre cómo identificar este patrón corporal inconsciente antes de escuchar la primera palabra y prepárate para conocer la defensa definitiva en nuestra próxima entrega.\n\n#MicroExpresiones #FugaDeMentiras #MandibulaOculta #SeñalesCorporales #EngañoSilencioso",
+      "tags": [
+        "micro expresiones",
+        "lenguaje corporal",
+        "psicologia oscura",
+        "traicion oculta"
+      ],
+      "duration_seconds": 41.11,
+      "youtube_video_id": "2PQv7vOrJsQ",
+      "youtube_url": "https://www.youtube.com/shorts/2PQv7vOrJsQ",
+      "facebook_video_id": "1774217744328185",
+      "facebook_url": "https://www.facebook.com/reel/1774217744328185",
+      "publish_at": "2026-12-16T12:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T08:01:36.202758+00:00"
+    },
     {
       "topic": "The Pupil Dilation Shift: How Subconscious Arousal Betrays Secret Alignment in Milliseconds",
       "language": "de",

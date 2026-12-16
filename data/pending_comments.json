@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "4692be3040",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1480487290236936",
-      "publish_at_utc": "2026-12-16T19:20:00+00:00",
-      "comment_text": "¿Alguna vez has sentido que alguien te paraliza por completo solo con la intensidad de su mirada? Cuéntanos tu experiencia en los comentarios y síguenos para no perderte el inicio de la próxima serie exclusiva.",
-      "retry_count": 0
-    },
-    {
       "id": "d01f33a211",
       "platform": "facebook",
       "lang": "fr",

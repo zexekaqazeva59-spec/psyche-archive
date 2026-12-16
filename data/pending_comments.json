@@ -27,6 +27,15 @@
       "publish_at_utc": "2026-12-16T19:20:00+00:00",
       "comment_text": "¿Alguna vez has sentido que alguien te paraliza por completo solo con la intensidad de su mirada? Cuéntanos tu experiencia en los comentarios y síguenos para no perderte el inicio de la próxima serie exclusiva.",
       "retry_count": 0
+    },
+    {
+      "id": "d01f33a211",
+      "platform": "facebook",
+      "lang": "fr",
+      "video_id": "1502960105140741",
+      "publish_at_utc": "2026-12-16T21:35:00+00:00",
+      "comment_text": "Avez-vous déjà testé cette technique du 'Null Echo' lors d'une interaction tendue, et quelle a été la réaction immédiate de votre interlocuteur ? Pensez à vous abonner à Psyche Archive Français pour ne pas manquer nos prochaines analyses sur la dynamique du pouvoir.",
+      "retry_count": 0
     }
   ],
   "perm_alerted_at": {}

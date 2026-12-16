@@ -193,6 +193,26 @@ def process_pending_comments() -> Dict[str, int]:
 
         now = datetime.now(timezone.utc)
         kept: List[Dict[str, Any]] = []
+        alerted_map: Dict[str, str] = data.setdefault("perm_alerted_at", {})
+
+        def _maybe_perm_alert(platform: str, lang: str, vid: str, err_detail: str) -> None:
+            key = f"{platform}:{lang}"
+            last_iso = alerted_map.get(key)
+            if last_iso:
+                try:
+                    last_dt = datetime.fromisoformat(last_iso.replace("Z", "+00:00"))
+                    if now < last_dt + timedelta(hours=24):
+                        return
+                except Exception:
+                    pass
+            alerted_map[key] = now.isoformat()
+            _send_telegram_alert(
+                f"⚠️ <b>First Comment Permission Needed (24h cooldown)</b>\n"
+                f"Platform: <code>{platform.upper()}</code> | Lang: <code>{lang.upper()}</code>\n"
+                f"Video ID: <code>{vid}</code>\n"
+                f"Error: {err_detail}"
+            )
+            stats["alerted"] += 1
 
         for item in pending:
             platform = item.get("platform", "")
@@ -227,6 +247,7 @@ def process_pending_comments() -> Dict[str, int]:
 
                 if outcome == "ok":
                     logger.info("[%s] Posted first comment on %s %s", lang, platform, vid)
+                    alerted_map.pop(f"{platform}:{lang}", None)
                     stats["posted"] += 1
                     continue
                 if outcome == "deleted":
@@ -238,13 +259,7 @@ def process_pending_comments() -> Dict[str, int]:
                     continue
                 if outcome.startswith("perm:"):
                     err_detail = outcome[5:]
-                    _send_telegram_alert(
-                        f"⚠️ <b>First Comment Permission Error</b>\n"
-                        f"Platform: <code>{platform.upper()}</code> | Lang: <code>{lang.upper()}</code>\n"
-                        f"Video ID: <code>{vid}</code>\n"
-                        f"Error: {err_detail}"
-                    )
-                    stats["alerted"] += 1
+                    _maybe_perm_alert(platform, lang, vid, err_detail)
                     stats["removed"] += 1
                     continue
 
@@ -252,13 +267,7 @@ def process_pending_comments() -> Dict[str, int]:
                 err_str = str(exc)
                 err_low = err_str.lower()
                 if any(m in err_low for m in PERMISSION_ERROR_MARKERS):
-                    _send_telegram_alert(
-                        f"⚠️ <b>First Comment Permission Error</b>\n"
-                        f"Platform: <code>{platform.upper()}</code> | Lang: <code>{lang.upper()}</code>\n"
-                        f"Video ID: <code>{vid}</code>\n"
-                        f"Error: {err_str[:180]}"
-                    )
-                    stats["alerted"] += 1
+                    _maybe_perm_alert(platform, lang, vid, err_str[:180])
                     stats["removed"] += 1
                     continue
 

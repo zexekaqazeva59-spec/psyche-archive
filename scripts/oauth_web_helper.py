@@ -16,7 +16,7 @@ load_dotenv(BASE_DIR / ".env")
 
 PORT = 8765
 REDIRECT_URI = f"http://127.0.0.1:{PORT}/callback"
-SCOPES = "https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
+SCOPES = "https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
 ENV_PATH = BASE_DIR / ".env"
 
 CHANNEL_SEO = {

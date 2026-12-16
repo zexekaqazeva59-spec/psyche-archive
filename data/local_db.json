@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Entropy Script: How Decaying Pattern Recognition Forces the Subconscious to Fabricate Meaning in Random Data",
+      "normalized_topic": "the entropy script how decaying pattern recognition forces the subconscious to fabricate meaning in random data",
+      "mode": "medium",
+      "created_at": "2026-12-16T07:01:03.297491+00:00"
+    },
+    {
       "topic": "The Null Resonance: How Architectural Echoes and Sub-Audible Frequencies Hijack Group Consensus Without Word or Warning",
       "normalized_topic": "the null resonance how architectural echoes and subaudible frequencies hijack group consensus without word or warning",
       "mode": "medium",
@@ -749,9 +755,58 @@
     "2179937",
     "6753626",
     "3738933",
-    "11099"
+    "11099",
+    "3428490",
+    "980862",
+    "8160907",
+    "5454613",
+    "2630491",
+    "1738039",
+    "1842674",
+    "3130879",
+    "1388070",
+    "6561029",
+    "6302137",
+    "1274699",
+    "1440598",
+    "6572354",
+    "3207078",
+    "1127518",
+    "1210117",
+    "67504",
+    "7703146",
+    "298985",
+    "6664622",
+    "1867592",
+    "3356125",
+    "6999663"
   ],
   "videos": [
+    {
+      "topic": "The Entropy Script: How Decaying Pattern Recognition Forces the Subconscious to Fabricate Meaning in Random Data",
+      "language": "ko",
+      "mode": "medium",
+      "title": "뇌가 만든 거대한 착각, 당신이 무작위성을 견디지 못하는 진짜 이유",
+      "description": "우리의 뇌는 왜 아무것도 없는 혼돈 속에서 굳이 의미를 찾아내려 발버둥 치는 걸까요? 우연을 공포로 바꾸고 존재하지 않는 패턴을 억지로 만들어내는 잠재의식 속 숨겨진 각본의 실체를 파헤칩니다. 이 생존 본능은 당신의 의사결정을 미묘하게 납치하며 현실을 완전히 왜곡하고 있습니다.\n\n이번 영상에서는 극심한 스트레스 속에서 무너지는 패턴 인식 시스템과 가짜 서사를 찍어내는 뇌의 메커니즘을 심층적으로 추적합니다. 무의식이 짜놓은 각본으로부터 벗어나 객관적인 판단력을 온전히 되찾는 놀라운 통찰을 만나보세요.\n\n#패턴조작 #엔트로피각본 #아포페니아심리 #인지적착각 #무의식적지어내기",
+      "tags": [
+        "다크심리학",
+        "인간행동",
+        "잠재의식",
+        "인지편향",
+        "심리다큐",
+        "뇌과학비밀",
+        "무의식지배"
+      ],
+      "duration_seconds": 698.95,
+      "youtube_video_id": "-_pletkBDmQ",
+      "youtube_url": "https://youtu.be/-_pletkBDmQ",
+      "facebook_video_id": "1198787269285882",
+      "facebook_url": "https://www.facebook.com/1406745069199190/videos/1198787269285882",
+      "publish_at": "2026-12-16T11:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T07:01:04.799208+00:00"
+    },
     {
       "topic": "The Null Resonance: How Architectural Echoes and Sub-Audible Frequencies Hijack Group Consensus Without Word or Warning",
       "language": "ja",

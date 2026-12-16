@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "cd2b592686",
-      "platform": "facebook",
-      "lang": "en",
-      "video_id": "1150402467762552",
-      "publish_at_utc": "2026-12-16T02:50:00+00:00",
-      "comment_text": "Have you ever tried using the 'Compliance Reversal' on someone trying to manipulate you, and if so, how did they react? Hit that follow button so you don't miss the next breakdown on reclaiming your power.",
-      "retry_count": 0
-    },
-    {
       "id": "3f27552123",
       "platform": "facebook",
       "lang": "ja",
@@ -19,5 +10,6 @@
       "comment_text": "会話の中で相手の瞳孔が急に開いた瞬間を見たことはありますか？人間の本能が暴くこの禁断の心理法則の続きを見逃さないよう、ぜひフォローしてお待ちください。",
       "retry_count": 0
     }
-  ]
+  ],
+  "perm_alerted_at": {}
 }

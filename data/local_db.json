@@ -2,6 +2,18 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Pupil Dilation Trap: How Subconscious Ocular Expansion Betrays Desperation in High-Stakes Negotiations",
+      "normalized_topic": "the pupil dilation trap how subconscious ocular expansion betrays desperation in highstakes negotiations",
+      "mode": "short",
+      "created_at": "2026-12-16T12:29:57.261117+00:00"
+    },
+    {
+      "topic": "The Vacuum Protocol: How Calculated Vocal Absence and Delayed Blink Cycles Hijack Subconscious Compliance",
+      "normalized_topic": "the vacuum protocol how calculated vocal absence and delayed blink cycles hijack subconscious compliance",
+      "mode": "short",
+      "created_at": "2026-12-16T12:13:34.617204+00:00"
+    },
+    {
       "topic": "The Premise Trap: How Syntactic Framing Hijacks Subconscious Agreement Before Critical Defense Can Form",
       "normalized_topic": "the premise trap how syntactic framing hijacks subconscious agreement before critical defense can form",
       "mode": "short",
@@ -855,9 +867,76 @@
     "3407307",
     "7155181",
     "2270281",
-    "5223782"
+    "5223782",
+    "7508640",
+    "8105722",
+    "3516428",
+    "7539264",
+    "7394332",
+    "6562697",
+    "8320734",
+    "5003455",
+    "3407303",
+    "10445550",
+    "5401885",
+    "5985710",
+    "4566227",
+    "2745257",
+    "1404593",
+    "1868064",
+    "759502",
+    "947121",
+    "1836420",
+    "2055077",
+    "5676506",
+    "8407787"
   ],
   "videos": [
+    {
+      "topic": "The Pupil Dilation Trap: How Subconscious Ocular Expansion Betrays Desperation in High-Stakes Negotiations",
+      "language": "en",
+      "mode": "short",
+      "title": "Law #05 (Part 5/5): The Hidden Tell That Shatters Every Bluff",
+      "description": "Unlock the final threshold of dark persuasion in Law #05 (Part 5/5) as we expose the involuntary mechanics of subconscious ocular expansion during high-stakes corporate standoffs. This deep-dive investigation reveals how subtle physiological spikes betray hidden desperation, dismantling even the most carefully constructed negotiating bluff in seconds.\n\nDiscover the hidden triggers of autonomic arousal and learn how hyper-observant strategists exploit these micro-responses for absolute leverage. Step behind the veil of cognitive psychology to master the invisible battlefield where survival depends entirely on what your biology reveals when the stakes reach their absolute peak.\n\n#OcularExpansion #DesperationTell #NegotiationLeverage #AutonomicArousal #DarkPersuasion",
+      "tags": [
+        "pupil dilation psychology",
+        "high stakes negotiation secrets",
+        "subconscious body language tell",
+        "dark persuasion law 5"
+      ],
+      "duration_seconds": 35.26,
+      "youtube_video_id": "XqwYiZ4nDEc",
+      "youtube_url": "https://www.youtube.com/shorts/XqwYiZ4nDEc",
+      "facebook_video_id": "1479283146991221",
+      "facebook_url": "https://www.facebook.com/reel/1479283146991221",
+      "publish_at": "2026-12-16T17:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T12:29:58.486459+00:00"
+    },
+    {
+      "topic": "The Vacuum Protocol: How Calculated Vocal Absence and Delayed Blink Cycles Hijack Subconscious Compliance",
+      "language": "de",
+      "mode": "short",
+      "title": "Gesetz #05 (Teil 5/5): Die Macht der lautlosen Stille",
+      "description": "Erfahre im finalen Teil unserer Reihe, wie strategische Sprachlosigkeit und verlangsamte Reize das menschliche Unterbewusstsein manipulieren. Das Vakuum-Protokoll erzwingt Compliance, ohne ein einziges lautes Wort zu sprechen.\n\nTauche ein in die tiefsten Mechanismen der dunklen Psychologie und entdecke, wie du diese unsichtbaren psychologischen Hebel in deinem Alltag erkennst und dich vor unbewusster Unterwerfung schützt.\n\n#VakuumProtokoll #StilleDominanz #KalkulierteLeere #PsychologischeKontrolle #UnterbewussteFalle",
+      "tags": [
+        "dunkle psychologie",
+        "vakuum protokoll",
+        "strategische stille",
+        "subgisve compliance",
+        "mentale dominanz"
+      ],
+      "duration_seconds": 39.41,
+      "youtube_video_id": "CTDTxngRzpg",
+      "youtube_url": "https://www.youtube.com/shorts/CTDTxngRzpg",
+      "facebook_video_id": "2084302712266726",
+      "facebook_url": "https://www.facebook.com/reel/2084302712266726",
+      "publish_at": "2026-12-16T17:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T12:13:36.173091+00:00"
+    },
     {
       "topic": "The Premise Trap: How Syntactic Framing Hijacks Subconscious Agreement Before Critical Defense Can Form",
       "language": "pt",

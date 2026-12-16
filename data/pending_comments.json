@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "9fe90862de",
-      "platform": "facebook",
-      "lang": "de",
-      "video_id": "29901868782775456",
-      "publish_at_utc": "2026-12-16T12:20:00+00:00",
-      "comment_text": "Hast du schon einmal bei jemandem beobachtet, wie sich die Pupillen bei echtem Interesse plötzlich geweitet haben? Folge jetzt dem Psyche Archive, damit du den finalen Teil dieser Serie nicht verpasst.",
-      "retry_count": 0
-    },
-    {
       "id": "cc95819909",
       "platform": "facebook",
       "lang": "es",
@@ -44,6 +35,24 @@
       "video_id": "2263277557735486",
       "publish_at_utc": "2026-12-16T15:20:00+00:00",
       "comment_text": "Você já percebeu como certas frases parecem nos convencer de algo antes mesmo de termos tempo de duvidar? Deixe sua experiência nos comentários e siga a nossa página para não perder a última parte desta série!",
+      "retry_count": 0
+    },
+    {
+      "id": "b26a9d0019",
+      "platform": "facebook",
+      "lang": "de",
+      "video_id": "2084302712266726",
+      "publish_at_utc": "2026-12-16T17:20:00+00:00",
+      "comment_text": "Hast du in einem intensiven Gespräch schon mal bemerkt, wie extrem einschüchternd absichtliches Schweigen wirken kann? Folge Psyche Archive Deutsch, um kein weiteres Gesetz der psychologischen Präsenz zu verpassen.",
+      "retry_count": 0
+    },
+    {
+      "id": "7df4ecf5e5",
+      "platform": "facebook",
+      "lang": "en",
+      "video_id": "1479283146991221",
+      "publish_at_utc": "2026-12-16T17:25:00+00:00",
+      "comment_text": "Have you ever caught someone's pupils widening right before they folded in a high-stakes moment, and what was the situation? Drop your thoughts below and make sure to follow Psyche Archive so you don't miss our next deep dive into human psychology.",
       "retry_count": 0
     }
   ],

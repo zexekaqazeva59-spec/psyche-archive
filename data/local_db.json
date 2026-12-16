@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Inversion Mirror: How Over-Conceding to Manufactured Hostility Forces a Manipulator into Immediate Panic",
+      "normalized_topic": "the inversion mirror how overconceding to manufactured hostility forces a manipulator into immediate panic",
+      "mode": "short",
+      "created_at": "2026-12-16T08:34:48.617937+00:00"
+    },
+    {
       "topic": "The Sublingual Flinch: How a Micro-Shift in the Jaw Pre-Empts a Hidden Betrayal Before the First Word",
       "normalized_topic": "the sublingual flinch how a microshift in the jaw preempts a hidden betrayal before the first word",
       "mode": "short",
@@ -815,9 +821,43 @@
     "4556170",
     "4609435",
     "3278095",
-    "841434"
+    "841434",
+    "402837",
+    "7439231",
+    "2369664",
+    "9265386",
+    "183702",
+    "7173648",
+    "8173913",
+    "439519",
+    "2586531",
+    "2661371",
+    "4025114",
+    "4937812"
   ],
   "videos": [
+    {
+      "topic": "The Inversion Mirror: How Over-Conceding to Manufactured Hostility Forces a Manipulator into Immediate Panic",
+      "language": "ja",
+      "mode": "short",
+      "title": "敵意を全肯定せよ。操る側の人間が、瞬時に正気を失う「逆転の心理」",
+      "description": "本編の完全解説はこちら： https://youtu.be/QyTHnVtxXu8\n\n支配を目論む者は、相手の反発を糧にしてゲームを進行させる。しかし、その期待を裏切り、全ての敵意を肯定的に受け入れてしまったらどうなるか。これは操る側が抱える脆いエゴを粉砕し、相手を即座に混乱の淵へ叩き落とす高度な心理戦術である。\n\n論理の通じない相手を沈黙させるために必要なのは、説得ではなく『鏡』を突きつけること。反射された自己の敵意に耐えきれず、操り手は自らの足元を崩すことになる。この無意識下で発生する心理的崩壊のメカニズムを完全解剖する。\n\n#逆転の心理学 #敵意の無効化 #マニピュレーターの自滅 #無意識の防衛本能 #心理的カウンター",
+      "tags": [
+        "心理戦",
+        "ダーク心理学",
+        "自己防衛",
+        "マニピュレーション"
+      ],
+      "duration_seconds": 40.92,
+      "youtube_video_id": "q_GEjSo-dKQ",
+      "youtube_url": "https://www.youtube.com/shorts/q_GEjSo-dKQ",
+      "facebook_video_id": "1723590839371343",
+      "facebook_url": "https://www.facebook.com/reel/1723590839371343",
+      "publish_at": "2026-12-16T13:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T08:34:50.114907+00:00"
+    },
     {
       "topic": "The Sublingual Flinch: How a Micro-Shift in the Jaw Pre-Empts a Hidden Betrayal Before the First Word",
       "language": "es",

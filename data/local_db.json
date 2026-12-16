@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Null Resonance: How Architectural Echoes and Sub-Audible Frequencies Hijack Group Consensus Without Word or Warning",
+      "normalized_topic": "the null resonance how architectural echoes and subaudible frequencies hijack group consensus without word or warning",
+      "mode": "medium",
+      "created_at": "2026-12-16T06:20:54.171176+00:00"
+    },
+    {
       "topic": "The Void Cadence: How Weaponized Micro-Pauses Fractures a Target's Subconscious Timing",
       "normalized_topic": "the void cadence how weaponized micropauses fractures a targets subconscious timing",
       "mode": "short",
@@ -719,9 +725,57 @@
     "9874140",
     "2708736",
     "10533552",
-    "7917515"
+    "7917515",
+    "4969110",
+    "1839107",
+    "101801",
+    "921039",
+    "1843419",
+    "14724",
+    "3345130",
+    "1869272",
+    "2326574",
+    "3969741",
+    "2708409",
+    "6963673",
+    "4022722",
+    "460231",
+    "4431599",
+    "3263843",
+    "1839760",
+    "2653754",
+    "1587265",
+    "167089",
+    "2179937",
+    "6753626",
+    "3738933",
+    "11099"
   ],
   "videos": [
+    {
+      "topic": "The Null Resonance: How Architectural Echoes and Sub-Audible Frequencies Hijack Group Consensus Without Word or Warning",
+      "language": "ja",
+      "mode": "medium",
+      "title": "なぜ特定の空間に入ると、誰もが思考停止してしまうのか？",
+      "description": "私たちが何気なく過ごす空間には、個人の独立した思考を奪い、無言の同調を生み出す巧妙に計算された環境設計が隠されています。目に見えない音響の罠や無意識に働きかける構造が、人間の脳内神経化学をどのようにハックしているのかを暴きます。\n\n本調査ドキュメンタリーでは、集団の合意形成を裏で操る環境的トリガーの正体に迫ります。孤立した状態で下しているはずの決断が、実は巧妙に誘導されたものであることを示す認知の盲点を解き明かします。\n\n#空間洗脳 #低周波の罠 #集団心理の闇 #無意識の同調 #環境心理学",
+      "tags": [
+        "ダーク心理学",
+        "人間心理",
+        "無意識",
+        "認知的バイアス",
+        "社会的影響",
+        "洗脳の技術"
+      ],
+      "duration_seconds": 701.26,
+      "youtube_video_id": "QyTHnVtxXu8",
+      "youtube_url": "https://youtu.be/QyTHnVtxXu8",
+      "facebook_video_id": "1478645547163825",
+      "facebook_url": "https://www.facebook.com/1512422405285526/videos/1478645547163825",
+      "publish_at": "2026-12-16T11:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T06:20:55.587516+00:00"
+    },
     {
       "topic": "The Void Cadence: How Weaponized Micro-Pauses Fractures a Target's Subconscious Timing",
       "language": "ko",

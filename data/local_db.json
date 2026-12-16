@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Echo-Back Gambit: Using Selective Omission to Force a Manipulator into Self-Incriminating Confession",
+      "normalized_topic": "the echoback gambit using selective omission to force a manipulator into selfincriminating confession",
+      "mode": "short",
+      "created_at": "2026-12-16T08:57:08.284987+00:00"
+    },
+    {
       "topic": "The Inversion Mirror: How Over-Conceding to Manufactured Hostility Forces a Manipulator into Immediate Panic",
       "normalized_topic": "the inversion mirror how overconceding to manufactured hostility forces a manipulator into immediate panic",
       "mode": "short",
@@ -833,9 +839,41 @@
     "2586531",
     "2661371",
     "4025114",
-    "4937812"
+    "4937812",
+    "1845497",
+    "2991478",
+    "9033164",
+    "1260165",
+    "4586910",
+    "2619216",
+    "3407307",
+    "7155181",
+    "2270281",
+    "5223782"
   ],
   "videos": [
+    {
+      "topic": "The Echo-Back Gambit: Using Selective Omission to Force a Manipulator into Self-Incriminating Confession",
+      "language": "ko",
+      "mode": "short",
+      "title": "가해자가 스스로 무덤을 파게 만드는 침묵의 역습",
+      "description": "전체 심층 심리 분석 영상 보기: https://youtu.be/-_pletkBDmQ\n\n상대의 의도적인 가스라이팅과 심리적 압박 속에서, 오히려 그들의 논리를 그대로 반사해 자백을 유도하는 위험한 역설적 대화 기술을 해부합니다. 작은 침묵과 선택적 생략이 어떻게 상대의 방어벽을 무너뜨리고 스스로 무덤을 파게 만드는지 그 은밀한 메커니즘을 파헤칩니다.\n\n이 기술은 단순한 방어를 넘어 대화의 주도권을 완전히 역전시키는 강력한 다크 심리 전략입니다. 전체 영상에서는 조종을 일삼는 이들의 무의식을 자극해 스스로 진실을 털어놓게 만드는 정교한 방어 프로토콜과 구체적인 대화 시나리오를 심층 분석합니다.\n\n#메타인지함정 #역설적자백 #대화방어술 #침묵의심리학 #심리전략",
+      "tags": [
+        "침묵의역습",
+        "심리적주도권",
+        "다크심리학",
+        "역심리학"
+      ],
+      "duration_seconds": 31.08,
+      "youtube_video_id": "yGfTdIUDhk8",
+      "youtube_url": "https://www.youtube.com/shorts/yGfTdIUDhk8",
+      "facebook_video_id": "1062266510229479",
+      "facebook_url": "https://www.facebook.com/reel/1062266510229479",
+      "publish_at": "2026-12-16T13:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T08:57:09.832700+00:00"
+    },
     {
       "topic": "The Inversion Mirror: How Over-Conceding to Manufactured Hostility Forces a Manipulator into Immediate Panic",
       "language": "ja",

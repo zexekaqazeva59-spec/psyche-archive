@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "d01f33a211",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1502960105140741",
-      "publish_at_utc": "2026-12-16T21:35:00+00:00",
-      "comment_text": "Avez-vous déjà testé cette technique du 'Null Echo' lors d'une interaction tendue, et quelle a été la réaction immédiate de votre interlocuteur ? Pensez à vous abonner à Psyche Archive Français pour ne pas manquer nos prochaines analyses sur la dynamique du pouvoir.",
-      "retry_count": 0
-    },
-    {
       "id": "45a4a22114",
       "platform": "facebook",
       "lang": "en",
@@ -53,6 +44,15 @@
       "video_id": "1713604176835304",
       "publish_at_utc": "2026-12-17T01:20:00+00:00",
       "comment_text": "Você já percebeu como concordar estrategicamente com alguém pode acabar desarmando o controle dessa pessoa sobre você? Deixe sua experiência nos comentários e siga a nossa página para não perder a continuação desta análise.",
+      "retry_count": 0
+    },
+    {
+      "id": "ab244b2993",
+      "platform": "facebook",
+      "lang": "en",
+      "video_id": "1840284117265075",
+      "publish_at_utc": "2026-12-17T02:50:00+00:00",
+      "comment_text": "Have you ever tried mirroring someone's future absence to regain your power, and what happened when you did? Follow Psyche Archive for part two on how to permanently delete yourself from a predator's map.",
       "retry_count": 0
     }
   ],

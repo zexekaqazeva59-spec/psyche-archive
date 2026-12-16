@@ -16,6 +16,7 @@ from engine.config import PENDING_COMMENTS_PATH, get_env_for_channel, logger
 FB_GRAPH_BASE = "https://graph.facebook.com/v21.0"
 YT_API_BASE = "https://www.googleapis.com/youtube/v3"
 _LOCK = threading.Lock()
+_YT_CHANNEL_IDS: Dict[str, str] = {}
 
 PERMISSION_ERROR_MARKERS = (
     "insufficientpermissions",
@@ -140,6 +141,40 @@ def _post_youtube_comment(lang: str, video_id: str, comment_text: str) -> str:
     if items[0].get("status", {}).get("privacyStatus") != "public":
         return "not_public_yet"
 
+    # Pre-post duplicate check: skip if our own channel already commented on this video
+    my_cid = _YT_CHANNEL_IDS.get(lang, "")
+    if not my_cid:
+        ch_res = requests.get(
+            f"{YT_API_BASE}/channels",
+            headers=headers,
+            params={"part": "id", "mine": "true"},
+            timeout=15,
+        )
+        if ch_res.status_code == 200:
+            ch_items = ch_res.json().get("items") or []
+            if ch_items:
+                my_cid = ch_items[0].get("id", "")
+                _YT_CHANNEL_IDS[lang] = my_cid
+
+    if my_cid:
+        existing_res = requests.get(
+            f"{YT_API_BASE}/commentThreads",
+            headers=headers,
+            params={"part": "snippet", "videoId": video_id, "maxResults": 100},
+            timeout=15,
+        )
+        if existing_res.status_code == 200:
+            for th in existing_res.json().get("items") or []:
+                author_id = (
+                    th.get("snippet", {})
+                    .get("topLevelComment", {})
+                    .get("snippet", {})
+                    .get("authorChannelId", {})
+                    .get("value", "")
+                )
+                if author_id == my_cid:
+                    return "already_posted"
+
     cm_res = requests.post(
         f"{YT_API_BASE}/commentThreads",
         headers=headers,
@@ -161,11 +196,24 @@ def _post_youtube_comment(lang: str, video_id: str, comment_text: str) -> str:
 
 
 def _post_facebook_comment(lang: str, video_id: str, comment_text: str) -> str:
-    """Returns 'ok', 'deleted', 'perm:<err>', or raises transient error."""
+    """Returns 'ok', 'already_posted', 'deleted', 'perm:<err>', or raises transient error."""
     env = get_env_for_channel(lang)
     ptok = env.get("fb_page_token", "").strip()
+    page_id = env.get("fb_page_id", "").strip()
     if not ptok:
         return "perm:Missing Facebook Page token"
+
+    # Pre-post duplicate check: skip if our own page already commented on this post/video
+    if page_id:
+        chk = requests.get(
+            f"{FB_GRAPH_BASE}/{video_id}/comments",
+            params={"fields": "id,from", "limit": 100, "access_token": ptok},
+            timeout=15,
+        )
+        if chk.status_code == 200:
+            for cm in chk.json().get("data") or []:
+                if str((cm.get("from") or {}).get("id", "")) == str(page_id):
+                    return "already_posted"
 
     r = requests.post(
         f"{FB_GRAPH_BASE}/{video_id}/comments",
@@ -245,8 +293,11 @@ def process_pending_comments() -> Dict[str, int]:
                     stats["removed"] += 1
                     continue
 
-                if outcome == "ok":
-                    logger.info("[%s] Posted first comment on %s %s", lang, platform, vid)
+                if outcome in ("ok", "already_posted"):
+                    if outcome == "ok":
+                        logger.info("[%s] Posted first comment on %s %s", lang, platform, vid)
+                    else:
+                        logger.info("[%s] Comment already exists on %s %s; marking posted", lang, platform, vid)
                     alerted_map.pop(f"{platform}:{lang}", None)
                     stats["posted"] += 1
                     continue

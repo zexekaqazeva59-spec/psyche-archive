@@ -68,6 +68,18 @@ def ensure_master_playlist(lang: str, access_token: str = "") -> Optional[Dict[s
     if cached and cached.get("playlist_id"):
         return cached
 
+    env_key = "YOUTUBE_MASTER_PLAYLIST_ID" if lang == "en" else f"YOUTUBE_MASTER_PLAYLIST_ID_{lang.upper()}"
+    env_pid = os.getenv(env_key, "").strip()
+    if env_pid:
+        info = {
+            "playlist_id": env_pid,
+            "title": target_title,
+            "url": f"https://www.youtube.com/playlist?list={env_pid}",
+        }
+        cache.setdefault("playlists", {})[lang] = info
+        _write_cache(cache)
+        return info
+
     atok = access_token or _get_youtube_access_token(lang)
     if not atok:
         return None
@@ -132,9 +144,20 @@ def add_long_video_to_master_playlist(lang: str, mode: str, video_id: str) -> Op
         info = ensure_master_playlist(lang, access_token=atok)
         if not info or not info.get("playlist_id"):
             return None
+        headers = {"Authorization": f"Bearer {atok}", "Content-Type": "application/json"}
+        chk = requests.get(
+            f"{YT_API_BASE}/playlistItems",
+            headers=headers,
+            params={"part": "id", "playlistId": info["playlist_id"], "videoId": video_id, "maxResults": 1},
+            timeout=15,
+        )
+        if chk.status_code == 200 and (chk.json().get("items") or []):
+            logger.info("[%s] Long video %s already in Master Playlist %s", lang, video_id, info["playlist_id"])
+            return info["url"]
+
         resp = requests.post(
             f"{YT_API_BASE}/playlistItems",
-            headers={"Authorization": f"Bearer {atok}", "Content-Type": "application/json"},
+            headers=headers,
             params={"part": "snippet"},
             json={
                 "snippet": {

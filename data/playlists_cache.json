@@ -1,15 +1,30 @@
 {
   "brand": "Psyche Archive",
   "playlists": {
-    "pt": {
-      "playlist_id": "PLFx31QKxluuI",
-      "title": "Documentários Completos — Psyche Archive Português",
-      "url": "https://www.youtube.com/playlist?list=PLFx31QKxluuI"
-    },
     "en": {
       "playlist_id": "PLbsdUqJXyrpE",
       "title": "Full Documentaries — Psyche Archive",
       "url": "https://www.youtube.com/playlist?list=PLbsdUqJXyrpE"
+    },
+    "es": {
+      "playlist_id": "PLaT14PzBNEp8",
+      "title": "Documentales Completos — Psyche Archive Español",
+      "url": "https://www.youtube.com/playlist?list=PLaT14PzBNEp8"
+    },
+    "de": {
+      "playlist_id": "PLPrYKFxpunVU",
+      "title": "Vollständige Dokumentationen — Psyche Archive Deutsch",
+      "url": "https://www.youtube.com/playlist?list=PLPrYKFxpunVU"
+    },
+    "fr": {
+      "playlist_id": "PLSHlkLJkbCVo",
+      "title": "Documentaires Complets — Psyche Archive Français",
+      "url": "https://www.youtube.com/playlist?list=PLSHlkLJkbCVo"
+    },
+    "pt": {
+      "playlist_id": "PLFx31QKxluuI",
+      "title": "Documentários Completos — Psyche Archive Português",
+      "url": "https://www.youtube.com/playlist?list=PLFx31QKxluuI"
     },
     "ja": {
       "playlist_id": "PLBNfh__O2pvM",

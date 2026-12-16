@@ -5,6 +5,10 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
 
+concurrency:
+  group: psyche-post-comments
+  cancel-in-progress: false
+
 permissions:
   contents: write
 

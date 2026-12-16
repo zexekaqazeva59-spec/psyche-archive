@@ -528,11 +528,17 @@ Return ONLY valid JSON:
                 "NEVER include YouTube or any external URLs."
             )
         try:
+            lang_guard = (
+                f"\nCRITICAL: Write 100% in natural {ch['name']}. Do NOT leave any English topic name or English words untranslated; "
+                f"translate and adapt the topic concept naturally into {ch['name']}."
+                if lang != "en"
+                else ""
+            )
             data = self._call_json(
                 f"""Write a high-engagement pinned/first comment for "{ch['brand_name']}" in {ch['name']}.
-Topic: "{topic}"
-Title: "{title}"
-{rule}
+Topic concept (adapt into {ch['name']}): "{topic}"
+Localized Title: "{title}"
+{rule}{lang_guard}
 Return ONLY JSON: {{"comment": "Your native comment text"}}""",
                 temperature=0.8,
             )

@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Void Cadence: How Weaponized Micro-Pauses Fractures a Target's Subconscious Timing",
+      "normalized_topic": "the void cadence how weaponized micropauses fractures a targets subconscious timing",
+      "mode": "short",
+      "created_at": "2026-12-16T04:49:21.127686+00:00"
+    },
+    {
       "topic": "The Chronos Fracture: How Deliberate Temporal Voids in Speech Desynchronize a Rival’s Neural Processing and Induce Cognitive Capitulation",
       "normalized_topic": "the chronos fracture how deliberate temporal voids in speech desynchronize a rivals neural processing and induce cognitive capitulation",
       "mode": "short",
@@ -702,9 +708,42 @@
     "9680870",
     "4500761",
     "7118381",
-    "8407451"
+    "8407451",
+    "19470",
+    "4046841",
+    "8198875",
+    "7428926",
+    "1867381",
+    "7072378",
+    "4873761",
+    "9874140",
+    "2708736",
+    "10533552",
+    "7917515"
   ],
   "videos": [
+    {
+      "topic": "The Void Cadence: How Weaponized Micro-Pauses Fractures a Target's Subconscious Timing",
+      "language": "ko",
+      "mode": "short",
+      "title": "법칙 #02 (2/5부): 대화의 흐름을 파괴하는 0.5초의 공포, 침묵의 무기화",
+      "description": "상대방의 심리적 타이밍을 완전히 장악하는 가장 정교한 다크 심리학의 기술을 공개합니다. 대화 중 의도적으로 삽입되는 미세한 침묵은 상대의 불안을 극대화하고, 주도권을 강탈하는 가장 강력한 비언어적 도구로 작용합니다.\n\n이 영상에서는 침묵이 어떻게 타인의 사고 체계를 분열시키고 복종을 유도하는지 분석합니다. 다음 편에서는 이 침묵의 압박을 정면으로 돌파하여 상대의 심리를 역으로 붕괴시키는 치명적인 방어 전략을 다룰 예정입니다.\n\n#침묵의지배 #마이크로퍼즈 #심리적주도권 #대화의무기화 #무의식해킹",
+      "tags": [
+        "다크심리학",
+        "심리전술",
+        "침묵의기술",
+        "인지통제"
+      ],
+      "duration_seconds": 40.99,
+      "youtube_video_id": "3ZgSWSW2bQ4",
+      "youtube_url": "https://www.youtube.com/shorts/3ZgSWSW2bQ4",
+      "facebook_video_id": "1200810902557666",
+      "facebook_url": "https://www.facebook.com/reel/1200810902557666",
+      "publish_at": "2026-12-16T09:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T04:49:22.773454+00:00"
+    },
     {
       "topic": "The Chronos Fracture: How Deliberate Temporal Voids in Speech Desynchronize a Rival’s Neural Processing and Induce Cognitive Capitulation",
       "language": "ja",

@@ -2,6 +2,12 @@
   "brand": "Psyche Archive",
   "used_topics": [
     {
+      "topic": "The Zero-Point Stare: How Weaponized Ocular Immobility and Absolute Stillness Hijack Executive Function",
+      "normalized_topic": "the zeropoint stare how weaponized ocular immobility and absolute stillness hijack executive function",
+      "mode": "short",
+      "created_at": "2026-12-16T14:29:56.784563+00:00"
+    },
+    {
       "topic": "The Pupil Dilation Trap: How Subconscious Ocular Expansion Betrays Desperation in High-Stakes Negotiations",
       "normalized_topic": "the pupil dilation trap how subconscious ocular expansion betrays desperation in highstakes negotiations",
       "mode": "short",
@@ -889,9 +895,41 @@
     "1836420",
     "2055077",
     "5676506",
-    "8407787"
+    "8407787",
+    "1024347",
+    "5850396",
+    "2601927",
+    "2380942",
+    "7622147",
+    "4788246",
+    "5211686",
+    "5573670",
+    "8474135",
+    "3095560"
   ],
   "videos": [
+    {
+      "topic": "The Zero-Point Stare: How Weaponized Ocular Immobility and Absolute Stillness Hijack Executive Function",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #05 (Parte 5/5): La mirada cero paraliza mentes",
+      "description": "Explora el quinto y último principio de nuestra serie exclusiva sobre persuasión oscura y control cognitivo. Descubre cómo la inmovilidad ocular absoluta, conocida como el código cero, desestabiliza el procesamiento ejecutivo del interlocutor mediante la tensión del vacío.\n\nEste análisis de psicología profunda desvela la mecánica oculta tras la parálisis conductual y el poder del silencio visual estratégico. Suscríbete al archivo para descifrar los mecanismos invisibles que rigen la conducta humana en entornos de alta presión.\n\n#MiradaCero #InmovilidadOcular #ControlCognitivo #CortezaPrefrontal #VacioEstrategico",
+      "tags": [
+        "psicologia oscura",
+        "inmovilidad ocular",
+        "control ejecutivo",
+        "persuasion oscura"
+      ],
+      "duration_seconds": 48.98,
+      "youtube_video_id": "BSke_6z4ivc",
+      "youtube_url": "https://www.youtube.com/shorts/BSke_6z4ivc",
+      "facebook_video_id": "1480487290236936",
+      "facebook_url": "https://www.facebook.com/reel/1480487290236936",
+      "publish_at": "2026-12-16T19:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-16T14:29:57.871245+00:00"
+    },
     {
       "topic": "The Pupil Dilation Trap: How Subconscious Ocular Expansion Betrays Desperation in High-Stakes Negotiations",
       "language": "en",

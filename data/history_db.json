@@ -564,6 +564,7 @@
     },
     "pt": {
       "topics": [
+        "The Chronos Fracture: How Weaponized Temporal Drift and Pendulum Metronomes Subconsciously Hijack Free Will",
         "The Premise Trap: How Syntactic Framing Hijacks Subconscious Agreement Before Critical Defense Can Form",
         "The Inverted Feedback Loop: Using Deliberate Cognitive Glitches to Shatter Manipulative Predictability",
         "The Threshold Paradox: How Spatial Compression and Temporal Delays Hijack Subconscious Decision-Making in Architectural Labyrinths",
@@ -576,6 +577,7 @@
         "The Mimicry Parasite: How Chameleon Behaviors Rewire the Subconscious to Steal Identities"
       ],
       "script_hashes": [
+        "6b857df51c9e7624efcf7c8c17f3c8fd8dc99ec1e8dd85ad70eee1a5f57a81a7",
         "bb4948aa41329a85905f784564f37f039183892a3091ebbae0d99810e308323e",
         "8dcf4dc18581cb43e2e7dbe10c87c7d5b516535ca9ef27ccf6bf6cf29c57cd01",
         "e0b4270ac0fd34ce2d3dffd1dd9c93d596215965b48c6f032e3ca47c7ce2f8e7",
@@ -588,6 +590,7 @@
         "e3a1d7bcbf676bcce552a28d02d271c9796072017ac1febc66342e61f41b2691"
       ],
       "titles": [
+        "Estão roubando seu tempo e você nem percebe",
         "Lei #04 (Parte 4/5): O Sequestro Sintático da Mente",
         "A Geometria que Quebra a sua Vontade: O Loop Inverso",
         "Como a Arquitetura Moderna Reconfigura o Seu Cérebro Secretamente",
@@ -600,6 +603,7 @@
         "O Parasita Psicológico Que Rouba Sua Identidade Sem Você Perceber"
       ],
       "description_sigs": [
+        "você já teve a sensação de que suas decisões diárias são silenciosamente controladas por um metrônomo invisível nesta investigação psicológica profunda revelamos a realidade alarmante da manipulação temporal e como o ritmo acelerado foi projetado para burlar sua consciência descubra os gatilhos comportamentais ocultos que alteram sua percepção da realidade antes mesmo que você perceba mergulhe na ",
         "explore como a estrutura oculta de uma frase manipula o subconsciente humano antes mesmo que o pensamento crítico consiga se formar esta quarta lei da persuasão sombria revela o poder invisível da arquitetura sintática na tomada de decisões inconscientes mergulhe nos segredos da psicologia cognitiva e entenda como pequenas escolhas de vocabulário bypassam a lógica racional prepare se para o desfec",
         "você já sentiu que seus pensamentos não são inteiramente seus a estrutura física dos espaços que frequentamos é meticulosamente projetada para induzir padrões de pensamento previsíveis ao aplicar a técnica do loop invertido você introduz falhas cognitivas propositais que confundem esses algoritmos ambientais devolvendo a soberania sobre suas escolhas esta análise explora como a arquitetura moderna",
         "entre nos labirintos arquitetônicos invisíveis projetados para contornar seu livre arbítrio esta análise profunda da psicologia ambiental revela como a compressão espacial calculada e micro atrasos exploram seus pontos cegos cognitivos para ditar cada movimento que você faz sem que perceba descubra a ciência sombria da arquitetura comportamental usada em espaços públicos para manipular o pânico a ",
@@ -612,6 +616,13 @@
         "você já conheceu alguém que espelha cada gesto opinião e paixão sua apenas para perceber que essa pessoa está sugando lentamente a sua essência neste estudo de caso psicológico profundo revelamos a sombria realidade do comportamento camaleão e o parasita de mimetismo que reprograma sua mente subconsciente descubra os sinais comportamentais ocultos os vieses cognitivos e os padrões de influência ve"
       ],
       "hashtag_sets": [
+        [
+          "#FraturaTemporal",
+          "#DerivaCronica",
+          "#MetronomoMental",
+          "#SequestroSubconsciente",
+          "#IlusaoDeVontade"
+        ],
         [
           "#ArmadilhaSintatica",
           "#EngenhariaSemantica",
@@ -686,6 +697,16 @@
       "series_counter": 5,
       "series_theme": "As 5 Leis Silenciosas da Persuasão Sombria",
       "daily_long_videos": {
+        "2026-12-17": {
+          "mode": "deep_dive",
+          "title": "Estão roubando seu tempo e você nem percebe",
+          "topic": "The Chronos Fracture: How Weaponized Temporal Drift and Pendulum Metronomes Subconsciously Hijack Free Will",
+          "youtube_video_id": "f-0K9ivN7P8",
+          "youtube_url": "https://youtu.be/f-0K9ivN7P8",
+          "facebook_video_id": "1392299156195905",
+          "facebook_url": "https://www.facebook.com/1481139475084928/videos/1392299156195905",
+          "publish_utc": "2026-12-16T23:20:00+00:00"
+        },
         "2026-12-16": {
           "mode": "medium",
           "title": "Como a Arquitetura Moderna Reconfigura o Seu Cérebro Secretamente",
@@ -719,13 +740,13 @@
       },
       "slot_status": {
         "long": {
-          "date_bdt": "2026-12-16",
-          "mode": "medium",
-          "title": "Como a Arquitetura Moderna Reconfigura o Seu Cérebro Secretamente",
-          "publish_utc": "2026-12-15T23:20:00+00:00",
-          "youtube_url": "https://youtu.be/ijO8_YL1sqI",
+          "date_bdt": "2026-12-17",
+          "mode": "deep_dive",
+          "title": "Estão roubando seu tempo e você nem percebe",
+          "publish_utc": "2026-12-16T23:20:00+00:00",
+          "youtube_url": "https://youtu.be/f-0K9ivN7P8",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1481139475084928/videos/1091820573943976",
+          "facebook_url": "https://www.facebook.com/1481139475084928/videos/1392299156195905",
           "facebook_status": "scheduled"
         },
         "short_3": {

@@ -534,6 +534,12 @@
       "normalized_topic": "the fissure threshold how calculated semantic ambiguity hijacks subconscious autonomy and induces blind compliance",
       "mode": "medium",
       "created_at": "2026-12-17T15:04:52.973673+00:00"
+    },
+    {
+      "topic": "The Entropy Pivot: How Artificially Inducing Cognitive Incongruence Instantly Shatters a Manipulator’s Predicted Dominance",
+      "normalized_topic": "the entropy pivot how artificially inducing cognitive incongruence instantly shatters a manipulators predicted dominance",
+      "mode": "short",
+      "created_at": "2026-12-17T16:27:31.048784+00:00"
     }
   ],
   "used_media_ids": [
@@ -1413,7 +1419,15 @@
     "195741",
     "1624284",
     "55935",
-    "6365467"
+    "6365467",
+    "4089817",
+    "2525249",
+    "2475718",
+    "443812",
+    "8161888",
+    "356369",
+    "7784756",
+    "5235525"
   ],
   "videos": [
     {
@@ -4186,6 +4200,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T15:04:54.459097+00:00"
+    },
+    {
+      "topic": "The Entropy Pivot: How Artificially Inducing Cognitive Incongruence Instantly Shatters a Manipulator’s Predicted Dominance",
+      "language": "fr",
+      "mode": "short",
+      "title": "Le piège mental qui détruit l'emprise invisible",
+      "description": "Regardez l'analyse psychologique complète ici : https://youtu.be/Gmt91TqO3MM\n\nPlongez dans les mécanismes obscurs de la psychologie comportementale pour comprendre comment un simple pivot d'entropie cognitive paralyse instantanément les prédateurs sociaux. En brisant leurs schémas de dominance préétablis, vous reprenez le contrôle total de la conversation sans prononcer un seul mot de confrontation.\n\nCette analyse exclusive explore les failles invisibles de l'influence psychologique moderne. Le protocole complet d'inversion est désormais disponible dans l'épisode intégral pour décoder toutes les subtilités de cette contre-offensive mentale.\n\n#PivotEntropique #IncongruenceCognitive #PressionMentale #AntiManipulation #BouclierPsychologique",
+      "tags": [
+        "entropie cognitive",
+        "contre manipulation",
+        "psychologie sombre",
+        "dominance sociale"
+      ],
+      "duration_seconds": 40.82,
+      "youtube_video_id": "nFomkw-9Efk",
+      "youtube_url": "https://www.youtube.com/shorts/nFomkw-9Efk",
+      "facebook_video_id": "1895951634765980",
+      "facebook_url": "https://www.facebook.com/reel/1895951634765980",
+      "publish_at": "2026-12-17T21:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T16:27:32.713813+00:00"
     }
   ],
   "activity_logs": [],

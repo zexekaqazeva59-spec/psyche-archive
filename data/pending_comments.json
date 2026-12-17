@@ -99,6 +99,24 @@
       "publish_at_utc": "2026-12-17T21:20:00+00:00",
       "comment_text": "¿Alguna vez has sentido que las calles y edificios por los que caminas a diario manipulan tus decisiones sin que te des cuenta? Déjanos tu opinión en los comentarios y síguenos para no perderte la segunda parte de esta investigación.",
       "retry_count": 0
+    },
+    {
+      "id": "e93d17aadc",
+      "platform": "facebook",
+      "lang": "de",
+      "video_id": "1804015610674280",
+      "publish_at_utc": "2026-12-17T21:20:00+00:00",
+      "comment_text": "Hast du schon mal erlebt, wie ein Manipulator komplett die Kontrolle verliert, wenn du ihm einfach in allem unbegrenzt recht gibst? Schreib es uns in die Kommentare und folge Psyche Archive Deutsch, um Teil 2 nicht zu verpassen!",
+      "retry_count": 0
+    },
+    {
+      "id": "5eb52d8ef8",
+      "platform": "facebook",
+      "lang": "pt",
+      "video_id": "2382101972584576",
+      "publish_at_utc": "2026-12-17T21:25:00+00:00",
+      "comment_text": "Você já se sentiu completamente paralisado diante de alguém que usa o silêncio e a postura imóvel como armas de manipulação? Conta aqui nos comentários qual foi a situação mais difícil em que você enfrentou essa tática e aproveita para seguir a página para não perder a Parte 2.",
+      "retry_count": 0
     }
   ],
   "perm_alerted_at": {}

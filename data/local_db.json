@@ -546,6 +546,18 @@
       "normalized_topic": "the panoptic threshold how subconscious spatial compression and geometric perimeters hijack free will in modern labyrinths",
       "mode": "medium",
       "created_at": "2026-12-17T16:29:06.930298+00:00"
+    },
+    {
+      "topic": "The Aethelgard Resonance: How Weaponized Spatial Stillness and Strategic Voids Subconsciously Paralyze a Rival's Decision Matrix",
+      "normalized_topic": "the aethelgard resonance how weaponized spatial stillness and strategic voids subconsciously paralyze a rivals decision matrix",
+      "mode": "short",
+      "created_at": "2026-12-17T16:34:41.100081+00:00"
+    },
+    {
+      "topic": "The Premature Capitulation: How Weaponized Over-Agreement Forces a Gaslighter into Immediate Cognitive Panic",
+      "normalized_topic": "the premature capitulation how weaponized overagreement forces a gaslighter into immediate cognitive panic",
+      "mode": "short",
+      "created_at": "2026-12-17T16:12:15.312416+00:00"
     }
   ],
   "used_media_ids": [
@@ -1456,7 +1468,28 @@
     "4950624",
     "1014567",
     "1949981",
-    "1703330"
+    "1703330",
+    "4791949",
+    "68031",
+    "6538786",
+    "9787080",
+    "5426581",
+    "3112972",
+    "2937281",
+    "4804322",
+    "5452722",
+    "7833771",
+    "210914",
+    "6223932",
+    "9968062",
+    "7997690",
+    "5707026",
+    "1437482",
+    "6792168",
+    "8019730",
+    "4082129",
+    "8236115",
+    "192202"
   ],
   "videos": [
     {
@@ -4276,6 +4309,50 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T16:29:07.974156+00:00"
+    },
+    {
+      "topic": "The Aethelgard Resonance: How Weaponized Spatial Stillness and Strategic Voids Subconsciously Paralyze a Rival's Decision Matrix",
+      "language": "pt",
+      "mode": "short",
+      "title": "Lei #01 (Parte 1/5): O Vazio que Paralisa Decisões",
+      "description": "A Ressonância de Aethelgard revela como a imobilidade espacial e o uso cirúrgico do vazio podem desmantelar a matriz de decisão de qualquer rival. Ao forçar o ambiente ao silêncio absoluto, você induz uma sobrecarga cognitiva que paralisa a capacidade analítica alheia, tornando-os vulneráveis à sugestão sem uma única palavra proferida.\n\nEsta primeira lei da persuasão sombria explora a física do comportamento humano através da arquitetura do silêncio. Descubra como transformar o espaço em torno de um conflito em uma armadilha geométrica, forçando o oponente a preencher o vazio com as próprias inseguranças e erros de julgamento estratégico.\n\n#RessonanciaAethelgard #VazioEstrategico #ManipulacaoEspacial #SilencioArmado #ArquiteturaDoPoder",
+      "tags": [
+        "psicologia sombria",
+        "persuasão",
+        "influência",
+        "comportamento estratégico"
+      ],
+      "duration_seconds": 42.02,
+      "youtube_video_id": "KPiaNwp5ukg",
+      "youtube_url": "https://www.youtube.com/shorts/KPiaNwp5ukg",
+      "facebook_video_id": "2382101972584576",
+      "facebook_url": "https://www.facebook.com/reel/2382101972584576",
+      "publish_at": "2026-12-17T21:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T16:34:42.633715+00:00"
+    },
+    {
+      "topic": "The Premature Capitulation: How Weaponized Over-Agreement Forces a Gaslighter into Immediate Cognitive Panic",
+      "language": "de",
+      "mode": "short",
+      "title": "Wenn du dem Manipulator plötzlich einfach unbegrenzt recht gibst",
+      "description": "Die vollständige psychologische Analyse hier ansehen: https://youtu.be/paVCs_oV6ds\n\nErfahre, wie eine radikale und völlig unerwartete Über-Zustimmung das kalkulierte Spiel eines Manipulators in Sekundenschnelle zum Einsturz bringt. Wenn du jeglichen Widerstand aufgibst und die Taktik des Angreifers übertreibst, entsteht ein kognitives Vakuum, das pure Panik auslöst.\n\nDieses psychologische Phänomen durchbricht sofort toxische Dynamiken und zwingt den Manipulator in die defensive Orientierungslosigkeit. Das vollständige Video analysiert diesen genialen Mechanismus bis ins kleinste Detail.\n\n#TaktischeKapitulation #KognitivePanik #GegenManipulation #PsychologischeAbwehr #SpiegelTaktik",
+      "tags": [
+        "dunkle psychologie",
+        "manipulation stoppen",
+        "gaslighting abwehr",
+        "psychologische kriegsführung"
+      ],
+      "duration_seconds": 29.02,
+      "youtube_video_id": "zUkvAvqJSjc",
+      "youtube_url": "https://www.youtube.com/shorts/zUkvAvqJSjc",
+      "facebook_video_id": "1804015610674280",
+      "facebook_url": "https://www.facebook.com/reel/1804015610674280",
+      "publish_at": "2026-12-17T21:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T16:12:16.833877+00:00"
     }
   ],
   "activity_logs": [],

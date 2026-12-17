@@ -492,6 +492,12 @@
       "normalized_topic": "the inversion pivot how strategic overcompliance weaponizes a controllers own momentum to induce panic",
       "mode": "short",
       "created_at": "2026-12-17T08:58:07.279407+00:00"
+    },
+    {
+      "topic": "The Palpebral Flash: How Weaponized Eyelid Asymmetry Betrays Manufactured Sincerity in the First Two Seconds",
+      "normalized_topic": "the palpebral flash how weaponized eyelid asymmetry betrays manufactured sincerity in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-17T10:17:46.359692+00:00"
     }
   ],
   "used_media_ids": [
@@ -1275,7 +1281,18 @@
     "6942931",
     "2441346",
     "7721323",
-    "8881470"
+    "8881470",
+    "9653850",
+    "987792",
+    "2407289",
+    "7130386",
+    "8236717",
+    "11152",
+    "6290417",
+    "6546233",
+    "4806494",
+    "2497838",
+    "4952834"
   ],
   "videos": [
     {
@@ -3889,6 +3906,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T08:58:08.603552+00:00"
+    },
+    {
+      "topic": "The Palpebral Flash: How Weaponized Eyelid Asymmetry Betrays Manufactured Sincerity in the First Two Seconds",
+      "language": "pt",
+      "mode": "short",
+      "title": "Lei #05 (Parte 5/5): O Flash Palpebral que Entrega a Mentira",
+      "description": "O comportamento humano é um sistema de engrenagens complexo, onde micro-expressões involuntárias funcionam como traidores silenciosos da intenção. Na Lei #05, exploramos como a assimetria palpebral atua como um biomarcador de desonestidade, expondo tentativas de manipulação emocional que tentam passar despercebidas em interações sociais de alta pressão.\n\nCompreender o 'flash palpebral' é dominar a capacidade de detectar o desconforto cognitivo escondido atrás de uma máscara de cordialidade. Quando a simetria se quebra, a fachada desmorona, revelando a natureza transacional das relações que você acreditava serem genuínas. Aprenda a observar o invisível.\n\n#AssimetriaPalpebral #LeituraDeMicroExpressoes #PsicologiaDaMentira #ArquiteturaDoComportamento #DefesaContraManipulacao",
+      "tags": [
+        "psicologia sombria",
+        "linguagem corporal",
+        "micro-expressões",
+        "comportamento subconsciente"
+      ],
+      "duration_seconds": 57.36,
+      "youtube_video_id": "nJSLunbAcbk",
+      "youtube_url": "https://www.youtube.com/shorts/nJSLunbAcbk",
+      "facebook_video_id": "1632615868887262",
+      "facebook_url": "https://www.facebook.com/reel/1632615868887262",
+      "publish_at": "2026-12-17T15:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T10:17:47.974447+00:00"
     }
   ],
   "activity_logs": [],

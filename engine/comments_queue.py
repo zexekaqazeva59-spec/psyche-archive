@@ -196,12 +196,26 @@ def _post_youtube_comment(lang: str, video_id: str, comment_text: str) -> str:
 
 
 def _post_facebook_comment(lang: str, video_id: str, comment_text: str) -> str:
-    """Returns 'ok', 'already_posted', 'deleted', 'perm:<err>', or raises transient error."""
+    """Returns 'ok', 'already_posted', 'not_public_yet', 'deleted', 'perm:<err>', or raises transient error."""
     env = get_env_for_channel(lang)
     ptok = env.get("fb_page_token", "").strip()
     page_id = env.get("fb_page_id", "").strip()
     if not ptok:
         return "perm:Missing Facebook Page token"
+
+    # Check if Facebook video/reel is still scheduled/unpublished or processing
+    st_res = requests.get(
+        f"{FB_GRAPH_BASE}/{video_id}",
+        params={"fields": "id,published,status", "access_token": ptok},
+        timeout=15,
+    )
+    if st_res.status_code == 200:
+        st_data = st_res.json()
+        if st_data.get("published") is False:
+            return "not_public_yet"
+        v_status = str((st_data.get("status") or {}).get("video_status", "")).lower()
+        if v_status in ("processing", "uploading", "encoded"):
+            return "not_public_yet"
 
     # Pre-post duplicate check: skip if our own page already commented on this post/video
     if page_id:
@@ -275,12 +289,12 @@ def process_pending_comments() -> Dict[str, int]:
                 stats["removed"] += 1
                 continue
 
-            if now >= pub_dt + timedelta(hours=24):
-                logger.info("[%s] Dropping expired comment job (>24h) for %s %s", lang, platform, vid)
+            if now >= pub_dt + timedelta(hours=72):
+                logger.info("[%s] Dropping expired comment job (>72h) for %s %s", lang, platform, vid)
                 stats["removed"] += 1
                 continue
 
-            if now < pub_dt + timedelta(minutes=2):
+            if now < pub_dt + timedelta(minutes=1):
                 kept.append(item)
                 continue
 

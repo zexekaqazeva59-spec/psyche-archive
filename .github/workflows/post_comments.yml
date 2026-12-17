@@ -67,11 +67,4 @@ jobs:
         run: |
           git config user.name "psyche-archive-bot"
           git config user.email "bot@psyche-archive.local"
-          git add data/pending_comments.json
-          if ! git diff --staged --quiet; then
-            git commit -m "chore(comments): update pending_comments queue [skip ci]"
-            for i in 1 2 3; do
-              git fetch origin main && git pull --rebase origin main && git push && break
-              sleep $((i * 5))
-            done
-          fi
+          python scripts/git_sync_state.py --mode process --message "chore(comments): update pending_comments queue [skip ci]"

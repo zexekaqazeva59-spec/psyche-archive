@@ -600,6 +600,12 @@
       "normalized_topic": "the jugular slant how an involuntary neck tilt betrays immediate subconscious submission in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-17T22:07:47.048430+00:00"
+    },
+    {
+      "topic": "The Asymmetry Slip: How a Micro-Lateral Lip Pull Betrays Absolute Deception in the First Two Seconds",
+      "normalized_topic": "the asymmetry slip how a microlateral lip pull betrays absolute deception in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-17T22:40:44.299089+00:00"
     }
   ],
   "used_media_ids": [
@@ -1570,7 +1576,19 @@
     "3023131",
     "4958038",
     "3854101",
-    "113610"
+    "113610",
+    "6211656",
+    "1148947",
+    "7205366",
+    "570963",
+    "3102151",
+    "2401263",
+    "6886784",
+    "1318702",
+    "1177291",
+    "4968242",
+    "6526807",
+    "8661375"
   ],
   "videos": [
     {
@@ -4595,6 +4613,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T22:07:48.778410+00:00"
+    },
+    {
+      "topic": "The Asymmetry Slip: How a Micro-Lateral Lip Pull Betrays Absolute Deception in the First Two Seconds",
+      "language": "ko",
+      "mode": "short",
+      "title": "법칙 #04 (4/5부) 거짓말이 새어 나오는 찰나의 침묵, 입꼬리의 비밀",
+      "description": "상대방의 무의식이 드러나는 결정적 순간은 대화 시작 후 단 2초입니다. 미세한 입꼬리 비대칭이 어떻게 치밀하게 설계된 거짓말을 무너뜨리는지, 그 생물학적 메커니즘을 파헤칩니다.\n\n거짓은 뇌의 통제를 벗어나 신체 언어로 치환됩니다. 이 영상을 통해 상대의 위선을 간파하고 대화의 주도권을 완전히 장악하는 다크 심리학의 핵심 원리를 확인하십시오.\n\n#미세표정분석 #거짓말탐지 #비언어적단서 #심리적방어 #침묵의전술",
+      "tags": [
+        "심리테크닉",
+        "다크심리학",
+        "행동분석",
+        "거짓말판별"
+      ],
+      "duration_seconds": 40.82,
+      "youtube_video_id": "DYQhOlPu3aY",
+      "youtube_url": "https://www.youtube.com/shorts/DYQhOlPu3aY",
+      "facebook_video_id": "1216212434312549",
+      "facebook_url": "https://www.facebook.com/reel/1216212434312549",
+      "publish_at": "2026-12-18T03:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T22:40:45.636911+00:00"
     }
   ],
   "activity_logs": [],

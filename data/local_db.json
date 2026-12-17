@@ -444,6 +444,12 @@
       "normalized_topic": "the quiet predator 3 microbehaviors of people who test your boundaries",
       "mode": "short",
       "created_at": "2026-12-11T02:54:17.479589+00:00"
+    },
+    {
+      "topic": "The Null Resonance: How Strategic Temporal Voids Disarm Group Rationality Through Calculated Silence",
+      "normalized_topic": "the null resonance how strategic temporal voids disarm group rationality through calculated silence",
+      "mode": "short",
+      "created_at": "2026-12-17T04:39:41.754034+00:00"
     }
   ],
   "used_media_ids": [
@@ -1067,7 +1073,19 @@
     "8653526",
     "8531576",
     "598119",
-    "479270"
+    "479270",
+    "5235249",
+    "3914892",
+    "10505991",
+    "5587706",
+    "6620619",
+    "8222919",
+    "7433144",
+    "7586442",
+    "6975527",
+    "5337079",
+    "271388",
+    "10424088"
   ],
   "videos": [
     {
@@ -3499,6 +3517,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-11T02:53:55.821793+00:00"
+    },
+    {
+      "topic": "The Null Resonance: How Strategic Temporal Voids Disarm Group Rationality Through Calculated Silence",
+      "language": "ko",
+      "mode": "short",
+      "title": "법칙 #03 (3/5부): 말 한마디 없이 집단의 이성을 무너뜨리는 전략적 공백의 비밀",
+      "description": "다크 심리학과 무의식 행동 분석을 통해 집단의 이성을 단숨에 마비시키는 전략적 공백의 법칙을 파헤칩니다. 침묵을 무기로 상대방의 방어 기제를 해제하고 주도권을 쥐는 고도의 심리적 메커니즘을 확인하세요.\n\n프사이치 아카이브가 공개하는 이번 분석을 통해 대화 속 보이지 않는 권력 구조와 침묵이 지닌 파괴적인 영향력을 통찰하게 될 것입니다.\n\n#전략적침묵 #공백의법칙 #집단심리조작 #무의식지배 #다크심리학",
+      "tags": [
+        "전략적 침묵",
+        "집단 이성 마비",
+        "심리적 공백",
+        "다크 심리학"
+      ],
+      "duration_seconds": 29.06,
+      "youtube_video_id": "aFs5oWDWnaM",
+      "youtube_url": "https://www.youtube.com/shorts/aFs5oWDWnaM",
+      "facebook_video_id": "1685114326433498",
+      "facebook_url": "https://www.facebook.com/reel/1685114326433498",
+      "publish_at": "2026-12-17T09:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T04:39:43.051927+00:00"
     }
   ],
   "activity_logs": [],

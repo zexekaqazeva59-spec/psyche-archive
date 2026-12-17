@@ -480,6 +480,12 @@
       "normalized_topic": "the truncated nod how a single aborted vertical shift in structural architecture betrays subconscious resistance before the first interaction",
       "mode": "short",
       "created_at": "2026-12-17T08:02:33.303982+00:00"
+    },
+    {
+      "topic": "The Null-Yield Gambit: How Radical Over-Agreement Weaponizes Complacency to Disarm Coercive Demands",
+      "normalized_topic": "the nullyield gambit how radical overagreement weaponizes complacency to disarm coercive demands",
+      "mode": "short",
+      "created_at": "2026-12-17T08:32:25.346984+00:00"
     }
   ],
   "used_media_ids": [
@@ -1242,7 +1248,17 @@
     "2440172",
     "6881859",
     "7305702",
-    "4155825"
+    "4155825",
+    "7629771",
+    "202077",
+    "3412265",
+    "2006113",
+    "10543343",
+    "5294744",
+    "4708870",
+    "1138187",
+    "3755884",
+    "2126207"
   ],
   "videos": [
     {
@@ -3812,6 +3828,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T08:02:34.267829+00:00"
+    },
+    {
+      "topic": "The Null-Yield Gambit: How Radical Over-Agreement Weaponizes Complacency to Disarm Coercive Demands",
+      "language": "ja",
+      "mode": "short",
+      "title": "要求を完封する過剰同調の罠…相手の自尊心を自壊させる裏の心理技術",
+      "description": "本編の完全解説はこちら： https://youtu.be/DLnIebOvFnQ\n\n押し付けられるプレッシャーや強制的な要求に対し、正面から反発するのではなく「すべてを完全に肯定する」ことで相手の攻撃意欲を無力化する極限の心理戦術。自尊心を暴走させ自壊へと導くこの奇妙な防衛メカニズムは、無意識の隙を突き行動の主導権を根底から書き換えてしまいます。\n\n本編動画では、この過剰同調がもたらす認知の歪みと、巧妙な悪意ある要求を無効化する洗練されたプロテクト手法の全貌を徹底的に紐解いています。今すぐ本編の扉を開き、日常の人間関係における主導権を完全に掌握するための心理的防衛術を手に入れてください。\n\n#過剰同調の罠 #要求の無効化 #心理的防衛術 #認知の主導権 #マニピュレーターの自壊",
+      "tags": [
+        "過剰同調",
+        "心理的防衛",
+        "認知の主導権",
+        "行動科学"
+      ],
+      "duration_seconds": 29.18,
+      "youtube_video_id": "5evmL0e5Iko",
+      "youtube_url": "https://www.youtube.com/shorts/5evmL0e5Iko",
+      "facebook_video_id": "2086003375436686",
+      "facebook_url": "https://www.facebook.com/reel/2086003375436686",
+      "publish_at": "2026-12-17T13:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T08:32:26.725393+00:00"
     }
   ],
   "activity_logs": [],

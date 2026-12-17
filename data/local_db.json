@@ -570,6 +570,12 @@
       "normalized_topic": "the amnestic draft how subconscious syntax rewrites personal history and erases autonomous memory before awareness forms",
       "mode": "medium",
       "created_at": "2026-12-17T18:28:38.274097+00:00"
+    },
+    {
+      "topic": "The Inversion Mirror: How Weaponized Hyper-Compliance Traps a Manipulator in Their Own Architecture",
+      "normalized_topic": "the inversion mirror how weaponized hypercompliance traps a manipulator in their own architecture",
+      "mode": "short",
+      "created_at": "2026-12-17T19:12:26.223192+00:00"
     }
   ],
   "used_media_ids": [
@@ -1531,7 +1537,16 @@
     "7896610",
     "1850417",
     "1706910",
-    "3325170"
+    "3325170",
+    "403677",
+    "6087675",
+    "7231312",
+    "1724900",
+    "7791190",
+    "3023131",
+    "4958038",
+    "3854101",
+    "113610"
   ],
   "videos": [
     {
@@ -4443,6 +4458,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T18:28:39.882880+00:00"
+    },
+    {
+      "topic": "The Inversion Mirror: How Weaponized Hyper-Compliance Traps a Manipulator in Their Own Architecture",
+      "language": "es",
+      "mode": "short",
+      "title": "La trampa de la obediencia total: Convierte al abusador en su presa",
+      "description": "Mira el análisis psicológico completo aquí: https://youtu.be/YSxixDw3Wr8\n\nLa psicología oscura a menudo se basa en la resistencia, pero ¿qué ocurre cuando eliminas toda oposición? La hiper-conformidad es una técnica táctica diseñada para que el manipulador pierda el control al no encontrar un punto de fricción donde ejercer su presión habitual. Al reflejar exactamente lo que esperan, el arquitecto del engaño se ve forzado a exponer sus verdaderas intenciones en un vacío de respuestas.\n\nEste análisis desglosa cómo la inversión del espejo transforma la sumisión aparente en un mecanismo de desarme total. Descubre los principios de la arquitectura inversa y por qué dejar de luchar es, en realidad, la forma más letal de contraataque psicológico que existe en el arsenal del comportamiento estratégico.\n\n#EspejoInvertido #HiperConformidad #DesarmePsicologico #ArquitecturaDelCaos #IngenieriaSocial",
+      "tags": [
+        "psicologia oscura",
+        "manipulacion",
+        "ingenieria social",
+        "estrategia mental"
+      ],
+      "duration_seconds": 40.9,
+      "youtube_video_id": "LA89RqE7udE",
+      "youtube_url": "https://www.youtube.com/shorts/LA89RqE7udE",
+      "facebook_video_id": "2029934021725937",
+      "facebook_url": "https://www.facebook.com/reel/2029934021725937",
+      "publish_at": "2026-12-18T00:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T19:12:27.639315+00:00"
     }
   ],
   "activity_logs": [],

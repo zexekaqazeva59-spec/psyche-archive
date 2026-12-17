@@ -528,6 +528,12 @@
       "normalized_topic": "the labyrinthine drift how noneuclidean spatial geometry and acoustic dampening subconsciously hijack decisionmaking autonomy",
       "mode": "medium",
       "created_at": "2026-12-17T14:47:53.913580+00:00"
+    },
+    {
+      "topic": "The Fissure Threshold: How Calculated Semantic Ambiguity Hijacks Subconscious Autonomy and Induces Blind Compliance",
+      "normalized_topic": "the fissure threshold how calculated semantic ambiguity hijacks subconscious autonomy and induces blind compliance",
+      "mode": "medium",
+      "created_at": "2026-12-17T15:04:52.973673+00:00"
     }
   ],
   "used_media_ids": [
@@ -1390,7 +1396,24 @@
     "3892831",
     "9024209",
     "2511184",
-    "9214949"
+    "9214949",
+    "1283963",
+    "3007467",
+    "2675322",
+    "438400",
+    "4041584",
+    "7932156",
+    "9638315",
+    "3019017",
+    "5155252",
+    "3615590",
+    "1655783",
+    "748171",
+    "4459235",
+    "195741",
+    "1624284",
+    "55935",
+    "6365467"
   ],
   "videos": [
     {
@@ -4139,6 +4162,30 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T14:47:55.427180+00:00"
+    },
+    {
+      "topic": "The Fissure Threshold: How Calculated Semantic Ambiguity Hijacks Subconscious Autonomy and Induces Blind Compliance",
+      "language": "fr",
+      "mode": "medium",
+      "title": "Pourquoi votre cerveau dit oui à ce que vous n'avez jamais pensé",
+      "description": "Avez-vous déjà accepté une requête absurde, avec l'étrange impression d'avoir été manipulé sans un mot plus haut que l'autre ? Ce n'est pas un hasard, mais le résultat d'un mécanisme précis : le Seuil de Fissure. Cette faille cognitive exploite l'ambiguïté sémantique pour forcer votre subconscient à valider un faux consensus à votre insu.\n\nComprendre ce piège invisible est la seule façon de reprendre le contrôle total de vos décisions face aux influences extérieures. Plongez au cœur des mécanismes cachés de la persuasion et apprenez à désarmer ces tactiques redoutables avant qu'elles ne s'activent contre vous.\n\n#SeuilDeFissure #PiègeSémantique #ConsentementForcé #PiratageMental #BiaisSubconscient",
+      "tags": [
+        "psychologie sombre",
+        "biais cognitif",
+        "manipulation mentale",
+        "esprit subconscient",
+        "comportement humain",
+        "influence sociale"
+      ],
+      "duration_seconds": 703.15,
+      "youtube_video_id": "Gmt91TqO3MM",
+      "youtube_url": "https://youtu.be/Gmt91TqO3MM",
+      "facebook_video_id": "1486554616964824",
+      "facebook_url": "https://www.facebook.com/1524989150697375/videos/1486554616964824",
+      "publish_at": "2026-12-17T19:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T15:04:54.459097+00:00"
     }
   ],
   "activity_logs": [],

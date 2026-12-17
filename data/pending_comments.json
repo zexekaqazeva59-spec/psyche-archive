@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "a6ceee7ab7",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1176132272079458",
-      "publish_at_utc": "2026-12-17T00:20:00+00:00",
-      "comment_text": "¿Alguna vez has intentado darle la razón a alguien que solo buscaba discutir para ver cómo se queda sin argumentos al instante? Cuéntanos tu experiencia en los comentarios y síguenos para no perderte la segunda parte de esta técnica fascinante.",
-      "retry_count": 0
-    },
-    {
       "id": "9542c0d4a5",
       "platform": "facebook",
       "lang": "pt",

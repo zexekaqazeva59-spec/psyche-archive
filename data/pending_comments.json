@@ -2,51 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "13e5cfed50",
-      "platform": "youtube",
-      "lang": "ko",
-      "video_id": "9ofp0ECurow",
-      "publish_at_utc": "2026-12-17T11:50:00+00:00",
-      "comment_text": "건축적 비대칭과 저주파음이 어떻게 우리의 자유 의지를 무력화하고 공간적 방향 감각을 해킹하는지 알게 되니 정말 소름 돋지 않나요? 오늘 영상에서 다룬 심리적 신호들 중 여러분에게 가장 충격적이었던 것은 무엇인지 댓글로 공유해 주세요.\n\nhttps://www.youtube.com/playlist?list=PLHf9qDuqGp8g",
-      "retry_count": 0
-    },
-    {
-      "id": "0319474af3",
-      "platform": "facebook",
-      "lang": "ko",
-      "video_id": "1709017134165651",
-      "publish_at_utc": "2026-12-17T11:50:00+00:00",
-      "comment_text": "여러분은 평소에 특정 공간에 들어갔을 때 이유 없이 불안해지거나 마음이 급해진 경험이 있으신가요? 건축적 비대칭과 저주파가 우리의 무의식을 어떻게 조종하는지 다룰 다음 이야기가 궁금하시다면, 지금 바로 팔로우하고 다음 파트를 기다려주세요!",
-      "retry_count": 0
-    },
-    {
-      "id": "03014e2313",
-      "platform": "facebook",
-      "lang": "de",
-      "video_id": "1715041360409591",
-      "publish_at_utc": "2026-12-17T12:20:00+00:00",
-      "comment_text": "Hast du bei deinem letzten wichtigen Gespräch jemals bemerkt, wie sich der Mundwinkel deines Gegenübers kurz asymmetrisch verzogen hat, ohne dass er es wollte? Schreib mir deine Erfahrung in die Kommentare und folge der Seite, damit du Teil 2 unserer Analyse zur verdeckten Abwehr nicht verpasst.",
-      "retry_count": 0
-    },
-    {
-      "id": "3ae7447cc6",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1713411430518308",
-      "publish_at_utc": "2026-12-17T12:35:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué ce léger mouvement de rotation de la main chez quelqu'un qui cède totalement le contrôle ? Dites-le-nous en commentaire et abonnez-vous pour ne pas rater la suite de notre série sur la psychologie des profondeurs.",
-      "retry_count": 0
-    },
-    {
-      "id": "c459fb6085",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1186194923805371",
-      "publish_at_utc": "2026-12-17T12:50:00+00:00",
-      "comment_text": "¿Alguna vez has notado ese leve amago de giro en la cabeza que la gente hace justo antes de saludarte y que delata su rechazo inconsciente? Déjanos tu experiencia en los comentarios y síguenos para no perderte la Parte 2 de esta serie.",
-      "retry_count": 0
-    },
-    {
       "id": "cfb37faa6f",
       "platform": "facebook",
       "lang": "ja",

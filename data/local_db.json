@@ -510,6 +510,12 @@
       "normalized_topic": "the chronoveto how weaponized silence and broken cadence paralyze decisionmaking in highstakes power loops",
       "mode": "short",
       "created_at": "2026-12-17T12:06:43.373038+00:00"
+    },
+    {
+      "topic": "The Chronos Intercept: How Strategic Dead Air Hijacks the Subconscious Authority of Competitors",
+      "normalized_topic": "the chronos intercept how strategic dead air hijacks the subconscious authority of competitors",
+      "mode": "short",
+      "created_at": "2026-12-17T12:35:04.702488+00:00"
     }
   ],
   "used_media_ids": [
@@ -1327,7 +1333,19 @@
     "4853352",
     "8324499",
     "1979951",
-    "9380550"
+    "9380550",
+    "2598856",
+    "4832590",
+    "4319223",
+    "2208600",
+    "7405403",
+    "1716782",
+    "6576666",
+    "7605414",
+    "4450613",
+    "5339659",
+    "1302067",
+    "451481"
   ],
   "videos": [
     {
@@ -4007,6 +4025,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T12:06:44.224537+00:00"
+    },
+    {
+      "topic": "The Chronos Intercept: How Strategic Dead Air Hijacks the Subconscious Authority of Competitors",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #05 (Partie 5/5) : Le piège mortel du silence calculé",
+      "description": "Plongez au cœur des mécanismes invisibles de la psychologie sombre avec cette cinquième et dernière loi dédiée à l'interception chronologique. En privant votre interlocuteur de repères verbaux, vous forcez son subconscient à combler le vide, révélant instantanément ses failles et ses insécurités les plus profondes.\n\nCette analyse décrypte comment un simple silence calculé renverse le rapport de force sans un seul mot. Maîtrisez l'art subtil de la domination par l'attente et redéfinissez votre impact dans chaque négociation de haute intensité.\n\n#ChronosIntercept #SilenceStratégique #AutoritéSubconsciente #MaîtriseDuTemps #PsychologieSombre",
+      "tags": [
+        "silence strategique",
+        "autorite subconsciente",
+        "manipulation temporelle",
+        "psychologie sombre"
+      ],
+      "duration_seconds": 36.05,
+      "youtube_video_id": "niC3SqwVZws",
+      "youtube_url": "https://www.youtube.com/shorts/niC3SqwVZws",
+      "facebook_video_id": "1140494088791547",
+      "facebook_url": "https://www.facebook.com/reel/1140494088791547",
+      "publish_at": "2026-12-17T17:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T12:35:06.258795+00:00"
     }
   ],
   "activity_logs": [],

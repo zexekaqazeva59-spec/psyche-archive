@@ -522,6 +522,12 @@
       "normalized_topic": "the acoustic vacuum how strategic nonresponse weaponizes ambient silence to hijack a rivals defensive reasoning",
       "mode": "short",
       "created_at": "2026-12-17T14:25:12.628122+00:00"
+    },
+    {
+      "topic": "The Labyrinthine Drift: How Non-Euclidean Spatial Geometry and Acoustic Dampening Subconsciously Hijack Decision-Making Autonomy",
+      "normalized_topic": "the labyrinthine drift how noneuclidean spatial geometry and acoustic dampening subconsciously hijack decisionmaking autonomy",
+      "mode": "medium",
+      "created_at": "2026-12-17T14:47:53.913580+00:00"
     }
   ],
   "used_media_ids": [
@@ -1362,7 +1368,29 @@
     "4536734",
     "8211559",
     "11658",
-    "1871433"
+    "1871433",
+    "664000",
+    "2805489",
+    "6243559",
+    "6122257",
+    "1004250",
+    "2276843",
+    "2897807",
+    "2357502",
+    "7614755",
+    "164964",
+    "1844964",
+    "10612537",
+    "4287031",
+    "274614",
+    "1840526",
+    "880462",
+    "4613920",
+    "3558581",
+    "3892831",
+    "9024209",
+    "2511184",
+    "9214949"
   ],
   "videos": [
     {
@@ -4086,6 +4114,31 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T14:25:13.538237+00:00"
+    },
+    {
+      "topic": "The Labyrinthine Drift: How Non-Euclidean Spatial Geometry and Acoustic Dampening Subconsciously Hijack Decision-Making Autonomy",
+      "language": "de",
+      "mode": "medium",
+      "title": "Unmögliche Architektur: Wie Räume deinen freien Willen stehlen",
+      "description": "Tauche ein in die Welt der architektonischen Täuschung, die darauf ausgelegt ist, deine Entscheidungsfreiheit systematisch zu untergraben. Wenn sich Geometrien biegen und Umgebungsgeräusche verstummen, verliert dein Gehirn die Orientierung und wird anfällig für unsichtbare Verhaltenssteuerung.\n\nErfahre, welche verborgenen psychologischen Trigger und räumlichen Taktiken gewöhnliche Orte in ein Labyrinth für deinen Geist verwandeln. Bleib bis zum Ende dran, um die kognitiven Fallen zu entlarven, die dein Bewusstsein in einem ständigen Zustand der geistigen Drift gefangen halten.\n\n#ArchitekturFalle #RaumPsychologie #GeometrieManipulation #KognitiveSteuerung #SubliminaleUmgebung",
+      "tags": [
+        "Raumpsychologie",
+        "Architektur psychologie",
+        "Manipulationstechniken",
+        "Entscheidungsfindung",
+        "Gehirnwäsche",
+        "Unbewusste Beeinflussung",
+        "Mentale Fallen"
+      ],
+      "duration_seconds": 704.9,
+      "youtube_video_id": "paVCs_oV6ds",
+      "youtube_url": "https://youtu.be/paVCs_oV6ds",
+      "facebook_video_id": "2068964453820698",
+      "facebook_url": "https://www.facebook.com/1465327796669419/videos/2068964453820698",
+      "publish_at": "2026-12-17T19:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T14:47:55.427180+00:00"
     }
   ],
   "activity_logs": [],

@@ -72,6 +72,15 @@
       "publish_at_utc": "2026-12-17T12:35:00+00:00",
       "comment_text": "Avez-vous déjà remarqué ce léger mouvement de rotation de la main chez quelqu'un qui cède totalement le contrôle ? Dites-le-nous en commentaire et abonnez-vous pour ne pas rater la suite de notre série sur la psychologie des profondeurs.",
       "retry_count": 0
+    },
+    {
+      "id": "c459fb6085",
+      "platform": "facebook",
+      "lang": "es",
+      "video_id": "1186194923805371",
+      "publish_at_utc": "2026-12-17T12:50:00+00:00",
+      "comment_text": "¿Alguna vez has notado ese leve amago de giro en la cabeza que la gente hace justo antes de saludarte y que delata su rechazo inconsciente? Déjanos tu experiencia en los comentarios y síguenos para no perderte la Parte 2 de esta serie.",
+      "retry_count": 0
     }
   ],
   "perm_alerted_at": {}

@@ -474,6 +474,12 @@
       "normalized_topic": "the palmar drift how subconscious handrotation reveals absolute surrender in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-17T08:00:00.384631+00:00"
+    },
+    {
+      "topic": "The Truncated Nod: How a Single Aborted Vertical Shift in Structural Architecture Betrays Subconscious Resistance Before the First Interaction",
+      "normalized_topic": "the truncated nod how a single aborted vertical shift in structural architecture betrays subconscious resistance before the first interaction",
+      "mode": "short",
+      "created_at": "2026-12-17T08:02:33.303982+00:00"
     }
   ],
   "used_media_ids": [
@@ -1225,7 +1231,18 @@
     "7035917",
     "316692",
     "166539",
-    "6563147"
+    "6563147",
+    "202552",
+    "171156",
+    "398845",
+    "6803696",
+    "4358747",
+    "7705763",
+    "4059473",
+    "2440172",
+    "6881859",
+    "7305702",
+    "4155825"
   ],
   "videos": [
     {
@@ -3773,6 +3790,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T08:00:01.749274+00:00"
+    },
+    {
+      "topic": "The Truncated Nod: How a Single Aborted Vertical Shift in Structural Architecture Betrays Subconscious Resistance Before the First Interaction",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #01 (Parte 1/5): El Nodo Truncado delator",
+      "description": "En este episodio inicial de nuestra serie sobre leyes de persuasión oscura, exploramos el fenómeno del nodo truncado. Analizamos cómo un micro-movimiento vertical abortado en la arquitectura corporal revela el rechazo instintivo antes de cualquier intercambio verbal.\n\nComprender esta señal subconsciente te otorga una ventaja táctica inigualable en la lectura del lenguaje no verbal avanzado. Prepárate para desentrañar los secretos más ocultos de la mente humana y continúa con la Parte 2 para conocer el contraataque exacto.\n\n#NodoTruncado #ResistenciaSubconsciente #PsicologiaOscura #LenguajeNoVerbal #PersuasionOscura",
+      "tags": [
+        "nodo truncado",
+        "resistencia subconsciente",
+        "lenguaje corporal oscuro",
+        "psicologia del engaño"
+      ],
+      "duration_seconds": 40.85,
+      "youtube_video_id": "6FD-KkolWMk",
+      "youtube_url": "https://www.youtube.com/shorts/6FD-KkolWMk",
+      "facebook_video_id": "1186194923805371",
+      "facebook_url": "https://www.facebook.com/reel/1186194923805371",
+      "publish_at": "2026-12-17T12:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T08:02:34.267829+00:00"
     }
   ],
   "activity_logs": [],

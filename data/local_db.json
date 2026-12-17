@@ -468,6 +468,12 @@
       "normalized_topic": "the asymmetry shift how a millisecond lip corner tilt betrays secret defiance in highstakes pacts",
       "mode": "short",
       "created_at": "2026-12-17T07:30:50.121764+00:00"
+    },
+    {
+      "topic": "The Palmar Drift: How Subconscious Hand-Rotation Reveals Absolute Surrender in the First Two Seconds",
+      "normalized_topic": "the palmar drift how subconscious handrotation reveals absolute surrender in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-17T08:00:00.384631+00:00"
     }
   ],
   "used_media_ids": [
@@ -1207,7 +1213,19 @@
     "4646552",
     "1626550",
     "3831567",
-    "888447"
+    "888447",
+    "7295489",
+    "2479467",
+    "3255569",
+    "3077218",
+    "7629244",
+    "5512634",
+    "3358429",
+    "1930809",
+    "7035917",
+    "316692",
+    "166539",
+    "6563147"
   ],
   "videos": [
     {
@@ -3733,6 +3751,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T07:30:50.917013+00:00"
+    },
+    {
+      "topic": "The Palmar Drift: How Subconscious Hand-Rotation Reveals Absolute Surrender in the First Two Seconds",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #05 (Partie 5/5) : La dérive palmaire et la soumission totale",
+      "description": "La dérive palmaire est un mécanisme réflexe archaïque qui expose votre vulnérabilité biologique avant même que vous ne puissiez formuler une pensée consciente. Ce signal de soumission absolue, capté en deux secondes, transforme instantanément une interaction sociale en une dynamique de prédation où le contrôle vous échappe irrémédiablement.\n\nDans cette analyse finale, nous décodons comment cette micro-rotation de l'avant-bras agit comme un aveu de faiblesse devant un interlocuteur averti. Maîtriser cette lecture, c'est posséder la clé pour neutraliser les intentions dominantes et reprendre l'avantage dans des échanges où chaque geste est une stratégie invisible.\n\n#DérivePalmaire #MicroSignal #SoumissionInconsciente #ArchétypeDominance #PsycheArchive",
+      "tags": [
+        "psychologie sombre",
+        "dérive palmaire",
+        "langage corporel",
+        "influence subliminale"
+      ],
+      "duration_seconds": 43.94,
+      "youtube_video_id": "2BfoopdF3x4",
+      "youtube_url": "https://www.youtube.com/shorts/2BfoopdF3x4",
+      "facebook_video_id": "1713411430518308",
+      "facebook_url": "https://www.facebook.com/reel/1713411430518308",
+      "publish_at": "2026-12-17T12:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T08:00:01.749274+00:00"
     }
   ],
   "activity_logs": [],

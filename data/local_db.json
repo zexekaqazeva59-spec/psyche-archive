@@ -558,6 +558,12 @@
       "normalized_topic": "the premature capitulation how weaponized overagreement forces a gaslighter into immediate cognitive panic",
       "mode": "short",
       "created_at": "2026-12-17T16:12:15.312416+00:00"
+    },
+    {
+      "topic": "The Null-Resonance Effect: How Weaponized Stillness and Absolute Ocular Fixedness Freeze a Competitor's Cognitive Defenses",
+      "normalized_topic": "the nullresonance effect how weaponized stillness and absolute ocular fixedness freeze a competitors cognitive defenses",
+      "mode": "short",
+      "created_at": "2026-12-17T17:19:04.748227+00:00"
     }
   ],
   "used_media_ids": [
@@ -1489,7 +1495,18 @@
     "8019730",
     "4082129",
     "8236115",
-    "192202"
+    "192202",
+    "8258264",
+    "7755463",
+    "6218882",
+    "7412852",
+    "8727795",
+    "5036023",
+    "3964050",
+    "4483776",
+    "3503712",
+    "7899557",
+    "298819"
   ],
   "videos": [
     {
@@ -4353,6 +4370,29 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T16:12:16.833877+00:00"
+    },
+    {
+      "topic": "The Null-Resonance Effect: How Weaponized Stillness and Absolute Ocular Fixedness Freeze a Competitor's Cognitive Defenses",
+      "language": "en",
+      "mode": "short",
+      "title": "Law #02 (Part 2/5): The Weaponized Stillness That Freezes Minds",
+      "description": "Unlock the disturbing mechanics of the Null-Resonance Effect in this second installment of our dark persuasion series. Discover how calculated physical stillness and unwavering optical focus act as an invisible anchor, completely paralyzing a rival's analytical reasoning without a single spoken word.\n\nExplore the chilling boundary where behavioral control meets absolute silence. Watch until the final frame to discover how this cognitive trap sets up the next psychological weapon revealed in Part 3/5.\n\n#NullResonance #WeaponizedStillness #CognitiveParalysis #DarkPersuasion #SilentDominance",
+      "tags": [
+        "null resonance effect",
+        "weaponized stillness",
+        "dark psychology",
+        "cognitive defenses",
+        "silent persuasion"
+      ],
+      "duration_seconds": 38.35,
+      "youtube_video_id": "dznn0b5yOyU",
+      "youtube_url": "https://www.youtube.com/shorts/dznn0b5yOyU",
+      "facebook_video_id": "1504388098455885",
+      "facebook_url": "https://www.facebook.com/reel/1504388098455885",
+      "publish_at": "2026-12-17T22:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T17:19:06.328040+00:00"
     }
   ],
   "activity_logs": [],

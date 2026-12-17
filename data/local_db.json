@@ -540,6 +540,12 @@
       "normalized_topic": "the entropy pivot how artificially inducing cognitive incongruence instantly shatters a manipulators predicted dominance",
       "mode": "short",
       "created_at": "2026-12-17T16:27:31.048784+00:00"
+    },
+    {
+      "topic": "The Panoptic Threshold: How Subconscious Spatial Compression and Geometric Perimeters Hijack Free Will in Modern Labyrinths",
+      "normalized_topic": "the panoptic threshold how subconscious spatial compression and geometric perimeters hijack free will in modern labyrinths",
+      "mode": "medium",
+      "created_at": "2026-12-17T16:29:06.930298+00:00"
     }
   ],
   "used_media_ids": [
@@ -1427,7 +1433,30 @@
     "8161888",
     "356369",
     "7784756",
-    "5235525"
+    "5235525",
+    "1580298",
+    "1594921",
+    "3864564",
+    "321524",
+    "824194",
+    "4614639",
+    "5974934",
+    "4984333",
+    "4358755",
+    "7219971",
+    "6904401",
+    "5439192",
+    "1193784",
+    "1882395",
+    "1579915",
+    "6784496",
+    "2514312",
+    "2031021",
+    "407081",
+    "4950624",
+    "1014567",
+    "1949981",
+    "1703330"
   ],
   "videos": [
     {
@@ -4222,6 +4251,31 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T16:27:32.713813+00:00"
+    },
+    {
+      "topic": "The Panoptic Threshold: How Subconscious Spatial Compression and Geometric Perimeters Hijack Free Will in Modern Labyrinths",
+      "language": "es",
+      "mode": "medium",
+      "title": "La jaula invisible: Cómo tu entorno decide por ti",
+      "description": "La arquitectura moderna ya no es solo refugio; opera como un motor psicológico sofisticado diseñado para limitar tu enfoque y socavar tu autonomía. A través del umbral panóptico, revelamos cómo los perímetros geométricos sutiles y la compresión espacial activan respuestas biológicas profundas que anulan tus decisiones conscientes, atrapándote en bucles de comportamiento predecibles.\n\nDescubre la ciencia oculta detrás de cómo lo que te rodea manipula tu libre albedrío en silencio. Desde los pasillos asfixiantes de las ciudades hasta la vigilancia digital abierta, decodificamos los mecanismos usados para forzar tu cumplimiento. Es momento de ver los muros invisibles que te aprisionan.\n\n#UmbralPanoptico #ArquitecturaMental #PrisionEspacial #ControlAmbiental #PsicologiaInvisible",
+      "tags": [
+        "psicologia oscura",
+        "control mental",
+        "conducta humana",
+        "sesgos cognitivos",
+        "manipulacion ambiental",
+        "arquitectura y psicologia",
+        "psicologia social"
+      ],
+      "duration_seconds": 702.96,
+      "youtube_video_id": "YSxixDw3Wr8",
+      "youtube_url": "https://youtu.be/YSxixDw3Wr8",
+      "facebook_video_id": "1749650786582113",
+      "facebook_url": "https://www.facebook.com/1425273207345109/videos/1749650786582113",
+      "publish_at": "2026-12-17T21:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T16:29:07.974156+00:00"
     }
   ],
   "activity_logs": [],

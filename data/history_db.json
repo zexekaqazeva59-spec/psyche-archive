@@ -225,7 +225,8 @@
         "The Quiet Exit: Decoding the Behavioral Markers of Anticipatory Grief and Emotional Detachment Before a Relationship Ends",
         "The Mirror Trap: How Mimicking Micro-Postures Induces Forced Compliance Without Consent",
         "The Truncated Nod: How a Single Aborted Vertical Shift in Structural Architecture Betrays Subconscious Resistance Before the First Interaction",
-        "The Acoustic Vacuum: How Strategic Non-Response Weaponizes Ambient Silence to Hijack a Rival's Defensive Reasoning"
+        "The Acoustic Vacuum: How Strategic Non-Response Weaponizes Ambient Silence to Hijack a Rival's Defensive Reasoning",
+        "The Panoptic Threshold: How Subconscious Spatial Compression and Geometric Perimeters Hijack Free Will in Modern Labyrinths"
       ],
       "script_hashes": [
         "ac6e08360c310bc8dd46d49aab3338f091f4ad277cc3f19edc7b73a3f15c855f",
@@ -239,7 +240,8 @@
         "d7c4b553c26dcee13601f0988169fbd68bee832282501180c1def90ae535dc4f",
         "66eecfa434933fa5828387c97f4b48988a2dfcbcdf3cdb57548f55ed7cb1c2f0",
         "9f2535d7801be3de4f82d02f92aba87fb0bb679743fbc3163031dc6f8e8ceb1a",
-        "e8c3acdd6d3d85cf69f0b2a28f89ad58aa085737858c709ee5979f5995d49a0f"
+        "e8c3acdd6d3d85cf69f0b2a28f89ad58aa085737858c709ee5979f5995d49a0f",
+        "c4e361a6427cc906bc0f17805accb75a6b33e6f962de7b0bd092fa4e34227a80"
       ],
       "titles": [
         "El arma secreta para desarmar manipuladores sin decir no",
@@ -253,7 +255,8 @@
         "Se fue meses antes: la psicología oculta de la retirada silenciosa",
         "Ley #01 (Parte 1/5): La Trampa del Espejo",
         "Ley #01 (Parte 1/5): El Nodo Truncado delator",
-        "Ley #02 (Parte 2/5): El arma invisible del vacío acústico"
+        "Ley #02 (Parte 2/5): El arma invisible del vacío acústico",
+        "La jaula invisible: Cómo tu entorno decide por ti"
       ],
       "description_sigs": [
         "existe una técnica de influencia inversa capaz de cortocircuitar la mente de cualquier manipulador profesional de forma inmediata al utilizar el yudo de la conformidad dejas de resistirte al ataque y permites que el peso del agresor se convierta en su propia trampa definitiva sin alzar la voz analizamos el mecanismo subconsciente que destruye la agresión psicológica mediante el exceso de acuerdo e",
@@ -267,7 +270,8 @@
         "alguna vez te has preguntado por qué alguien parece completamente indiferente cuando una relación termina en este análisis profundo decodificamos los mecanismos subconscientes del desapego emocional y el duelo anticipado descubre los marcadores conductuales ocultos que demuestran que una persona se rindió meses antes de hacer las maletas explora las cuatro fases psicológicas de la ruptura silencio",
         "descubre el mecanismo oculto detrás de la sincronización inconsciente de micro posturas una táctica de influencia oscura que hackea el cerebro humano para forzar la sumisión sin que la víctima lo note en este primer episodio de nuestra serie exclusiva analizamos cómo el reflejo corporal anula el pensamiento crítico preparando el terreno para el siguiente nivel de control mental que revelaremos en ",
         "en este episodio inicial de nuestra serie sobre leyes de persuasión oscura exploramos el fenómeno del nodo truncado analizamos cómo un micro movimiento vertical abortado en la arquitectura corporal revela el rechazo instintivo antes de cualquier intercambio verbal comprender esta señal subconsciente te otorga una ventaja táctica inigualable en la lectura del lenguaje no verbal avanzado prepárate p",
-        "el vacío acústico es la herramienta definitiva para fracturar la arquitectura defensiva de cualquier interlocutor al retener deliberadamente una respuesta obligas a tu contraparte a llenar el espacio sonoro con sus propias inseguridades revelando información que de otro modo permanecería enterrada bajo capas de lógica estructurada esta técnica no trata de ignorar sino de amplificar la presión psic"
+        "el vacío acústico es la herramienta definitiva para fracturar la arquitectura defensiva de cualquier interlocutor al retener deliberadamente una respuesta obligas a tu contraparte a llenar el espacio sonoro con sus propias inseguridades revelando información que de otro modo permanecería enterrada bajo capas de lógica estructurada esta técnica no trata de ignorar sino de amplificar la presión psic",
+        "la arquitectura moderna ya no es solo refugio opera como un motor psicológico sofisticado diseñado para limitar tu enfoque y socavar tu autonomía a través del umbral panóptico revelamos cómo los perímetros geométricos sutiles y la compresión espacial activan respuestas biológicas profundas que anulan tus decisiones conscientes atrapándote en bucles de comportamiento predecibles descubre la ciencia"
       ],
       "hashtag_sets": [
         [
@@ -353,6 +357,13 @@
           "#IngenieriaSocial",
           "#DominioCognitivo",
           "#FracturaDefensiva"
+        ],
+        [
+          "#UmbralPanoptico",
+          "#ArquitecturaMental",
+          "#PrisionEspacial",
+          "#ControlAmbiental",
+          "#PsicologiaInvisible"
         ]
       ],
       "series_counter": 2,
@@ -367,6 +378,16 @@
           "facebook_video_id": "1846506936474548",
           "facebook_url": "https://www.facebook.com/1425273207345109/videos/1846506936474548",
           "publish_utc": "2026-12-13T21:20:00+00:00"
+        },
+        "2026-12-18": {
+          "mode": "medium",
+          "title": "La jaula invisible: Cómo tu entorno decide por ti",
+          "topic": "The Panoptic Threshold: How Subconscious Spatial Compression and Geometric Perimeters Hijack Free Will in Modern Labyrinths",
+          "youtube_video_id": "YSxixDw3Wr8",
+          "youtube_url": "https://youtu.be/YSxixDw3Wr8",
+          "facebook_video_id": "1749650786582113",
+          "facebook_url": "https://www.facebook.com/1425273207345109/videos/1749650786582113",
+          "publish_utc": "2026-12-17T21:20:00+00:00"
         }
       },
       "slot_status": {
@@ -381,13 +402,13 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-14",
+          "date_bdt": "2026-12-18",
           "mode": "medium",
-          "title": "Se fue meses antes: la psicología oculta de la retirada silenciosa",
-          "publish_utc": "2026-12-13T21:20:00+00:00",
-          "youtube_url": "https://youtu.be/B59fX-uGWKY",
+          "title": "La jaula invisible: Cómo tu entorno decide por ti",
+          "publish_utc": "2026-12-17T21:20:00+00:00",
+          "youtube_url": "https://youtu.be/YSxixDw3Wr8",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1425273207345109/videos/1846506936474548",
+          "facebook_url": "https://www.facebook.com/1425273207345109/videos/1749650786582113",
           "facebook_status": "scheduled"
         },
         "short_3": {
@@ -715,13 +736,13 @@
           "facebook_status": "scheduled"
         },
         "short_3": {
-          "date_bdt": "2026-12-18",
+          "date_bdt": "2026-12-17",
           "mode": "short",
-          "title": "Le piège mental qui détruit l'emprise invisible",
-          "publish_utc": "2026-12-17T21:35:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/nFomkw-9Efk",
+          "title": "Loi #05 (Partie 5/5) : Le Null Echo pour briser un manipulateur",
+          "publish_utc": "2026-12-16T21:35:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/vFRNSEHEEak",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1895951634765980",
+          "facebook_url": "https://www.facebook.com/reel/1502960105140741",
           "facebook_status": "scheduled"
         },
         "long": {

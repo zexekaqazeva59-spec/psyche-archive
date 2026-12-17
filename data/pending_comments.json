@@ -1,15 +1,5 @@
 {
   "brand": "Psyche Archive",
-  "pending": [
-    {
-      "id": "fbc01f5a77",
-      "platform": "facebook",
-      "lang": "ja",
-      "video_id": "1898046058173224",
-      "publish_at_utc": "2026-12-17T03:20:00+00:00",
-      "comment_text": "会話の途中で相手のまばたきが急に増えた瞬間を見たことはありませんか？第2話以降も見逃さないように、ぜひアカウントをフォローして深層心理術の続きをお待ちください！",
-      "retry_count": 0
-    }
-  ],
+  "pending": [],
   "perm_alerted_at": {}
 }

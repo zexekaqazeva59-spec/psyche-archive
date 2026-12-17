@@ -2,51 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "4ecb3bde46",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "2132903864006954",
-      "publish_at_utc": "2026-12-17T19:20:00+00:00",
-      "comment_text": "¿Alguna vez has notado cómo un silencio calculado puede descolocar por completo a alguien que busca discutir contigo? Síguenos para descubrir la tercera parte de esta serie y dominar el arte del vacío acústico.",
-      "retry_count": 0
-    },
-    {
-      "id": "ad8c4c603f",
-      "platform": "youtube",
-      "lang": "de",
-      "video_id": "paVCs_oV6ds",
-      "publish_at_utc": "2026-12-17T19:20:00+00:00",
-      "comment_text": "Schon faszinierend, wie unsichtbare architektonische Winkel und gedämpfte Akustik unbemerkt unsere Entscheidungen im Alltag manipulieren. Welcher psychologische Effekt aus diesem Video hat dich am meisten überrascht?\n\nhttps://www.youtube.com/playlist?list=PLPrYKFxpunVU",
-      "retry_count": 0
-    },
-    {
-      "id": "9574be9c17",
-      "platform": "facebook",
-      "lang": "de",
-      "video_id": "2068964453820698",
-      "publish_at_utc": "2026-12-17T19:20:00+00:00",
-      "comment_text": "Hast du dich in einem Gebäude schon mal völlig orientierungslos gefühlt, obwohl der Weg logisch schien? Schreib es in die Kommentare und folge Psyche Archive Deutsch, um Teil zwei nicht zu verpassen.",
-      "retry_count": 0
-    },
-    {
-      "id": "1a62ecd9b1",
-      "platform": "youtube",
-      "lang": "fr",
-      "video_id": "Gmt91TqO3MM",
-      "publish_at_utc": "2026-12-17T19:35:00+00:00",
-      "comment_text": "La frontière de la fissure prouve que notre esprit peut être manipulé à notre insu par de simples nuances sémantiques. Quel est le mécanisme psychologique présenté dans cette vidéo qui vous a le plus surpris ou dérangé ?\n\nhttps://www.youtube.com/playlist?list=PLSHlkLJkbCVo",
-      "retry_count": 0
-    },
-    {
-      "id": "3a79873b46",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1486554616964824",
-      "publish_at_utc": "2026-12-17T19:35:00+00:00",
-      "comment_text": "Avez-vous déjà eu l'impression d'accepter une idée sans même comprendre pourquoi votre esprit s'est laissé convaincre aussi facilement ? Dites-le-nous en commentaire et abonnez-vous pour ne pas rater la suite de notre analyse sur les mécanismes cachés de l'influence.",
-      "retry_count": 0
-    },
-    {
       "id": "8a01d43a69",
       "platform": "facebook",
       "lang": "fr",

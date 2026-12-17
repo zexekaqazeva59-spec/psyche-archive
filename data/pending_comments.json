@@ -1,5 +1,15 @@
 {
   "brand": "Psyche Archive",
-  "pending": [],
+  "pending": [
+    {
+      "id": "8b326a779b",
+      "platform": "facebook",
+      "lang": "ja",
+      "video_id": "1023843290310143",
+      "publish_at_utc": "2026-12-17T09:20:00+00:00",
+      "comment_text": "相手を沈黙させる「瞬きゼロの凝視」と「計算された空白」、あなたならこの重圧に何秒耐えられますか？続きが気になる方は、ぜひフォローして次回の更新をお待ちください。",
+      "retry_count": 0
+    }
+  ],
   "perm_alerted_at": {}
 }

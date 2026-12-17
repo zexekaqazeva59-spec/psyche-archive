@@ -462,6 +462,12 @@
       "normalized_topic": "the chasm threshold how architectural asymmetry and subaudible frequencies weaponize spatial disorientation to hijack independent choice",
       "mode": "deep_dive",
       "created_at": "2026-12-17T07:24:30.262628+00:00"
+    },
+    {
+      "topic": "The Asymmetry Shift: How a Millisecond Lip Corner Tilt Betrays Secret Defiance in High-Stakes Pacts",
+      "normalized_topic": "the asymmetry shift how a millisecond lip corner tilt betrays secret defiance in highstakes pacts",
+      "mode": "short",
+      "created_at": "2026-12-17T07:30:50.121764+00:00"
     }
   ],
   "used_media_ids": [
@@ -1191,7 +1197,17 @@
     "1778575",
     "4956789",
     "1655504",
-    "1025099"
+    "1025099",
+    "5092487",
+    "3995108",
+    "2644607",
+    "1825569",
+    "1929089",
+    "2429861",
+    "4646552",
+    "1626550",
+    "3831567",
+    "888447"
   ],
   "videos": [
     {
@@ -3694,6 +3710,29 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T07:24:31.460443+00:00"
+    },
+    {
+      "topic": "The Asymmetry Shift: How a Millisecond Lip Corner Tilt Betrays Secret Defiance in High-Stakes Pacts",
+      "language": "de",
+      "mode": "short",
+      "title": "Gesetz #01 (Teil 1/5): Die verdeckte Abwehr im Pakt",
+      "description": "Entdecken Sie die verborgenen Mechanismen der dunklen Psychologie und lernen Sie, wie unbewusste Mikro-Signale in kritischen Momenten eine fundamentale innere Ablehnung verraten. Dieses erste Gesetz durchbricht die Fassade vollkommener Zustimmung und enthüllt die ungeschminkte Wahrheit hinter scheinbar perfekten Vereinbarungen.\n\nErfahren Sie in dieser präzisen Analyse von Psyche Archive Deutsch, wie Sie winzige physische Anomalien deuten, um verborgene Absichten frühzeitig zu erkennen. Die Beherrschung dieser unsichtbaren Signale verschafft Ihnen einen entscheidenden kognitiven Vorteil in jeder hochdotierten Verhandlung.\n\n#AsymmetrieShift #MikroMimik #PaktVerrat #DunkleTaktik #UnbewussteAbwehr",
+      "tags": [
+        "dunkle psychologie",
+        "körpersprache geheimnisse",
+        "mikromimik",
+        "verhandlungstaktik",
+        "subkonsequentes verhalten"
+      ],
+      "duration_seconds": 30.84,
+      "youtube_video_id": "AeSuNoFx_Ts",
+      "youtube_url": "https://www.youtube.com/shorts/AeSuNoFx_Ts",
+      "facebook_video_id": "1715041360409591",
+      "facebook_url": "https://www.facebook.com/reel/1715041360409591",
+      "publish_at": "2026-12-17T12:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T07:30:50.917013+00:00"
     }
   ],
   "activity_logs": [],

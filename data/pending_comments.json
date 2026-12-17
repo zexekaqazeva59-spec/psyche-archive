@@ -2,33 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "3fad3073fa",
-      "platform": "facebook",
-      "lang": "de",
-      "video_id": "1249985161039560",
-      "publish_at_utc": "2026-12-17T17:20:00+00:00",
-      "comment_text": "Wie gehst du in Verhandlungen damit um, wenn dein Gegenüber plötzlich absichtlich schweigt, um dich aus dem Konzept zu bringen? Folge unserer Seite, um Teil 3 dieser psychologischen Reihe nicht zu verpassen.",
-      "retry_count": 0
-    },
-    {
-      "id": "074cfb5b8b",
-      "platform": "facebook",
-      "lang": "en",
-      "video_id": "4613979632264389",
-      "publish_at_utc": "2026-12-17T17:25:00+00:00",
-      "comment_text": "Did you catch yourself making this micro-expression before reading Law #02, and make sure to follow Psyche Archive so you don't miss Part 3?",
-      "retry_count": 0
-    },
-    {
-      "id": "c6ac54a1aa",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1140494088791547",
-      "publish_at_utc": "2026-12-17T17:35:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué comment un simple silence peut déstabiliser totalement votre interlocuteur dans une négociation ? Dites-le-nous en commentaire et abonnez-vous à Psyche Archive Français pour ne rien manquer de notre prochaine analyse sur l'influence psychologique.",
-      "retry_count": 0
-    },
-    {
       "id": "4ecb3bde46",
       "platform": "facebook",
       "lang": "es",

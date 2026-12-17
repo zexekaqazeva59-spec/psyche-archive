@@ -564,6 +564,12 @@
       "normalized_topic": "the nullresonance effect how weaponized stillness and absolute ocular fixedness freeze a competitors cognitive defenses",
       "mode": "short",
       "created_at": "2026-12-17T17:19:04.748227+00:00"
+    },
+    {
+      "topic": "The Amnestic Draft: How Subconscious Syntax Rewrites Personal History and Erases Autonomous Memory Before Awareness Forms",
+      "normalized_topic": "the amnestic draft how subconscious syntax rewrites personal history and erases autonomous memory before awareness forms",
+      "mode": "medium",
+      "created_at": "2026-12-17T18:28:38.274097+00:00"
     }
   ],
   "used_media_ids": [
@@ -1506,7 +1512,26 @@
     "4483776",
     "3503712",
     "7899557",
-    "298819"
+    "298819",
+    "1590047",
+    "9151035",
+    "11175",
+    "3464777",
+    "1191084",
+    "1281662",
+    "5366496",
+    "4032134",
+    "2476117",
+    "2119589",
+    "1839298",
+    "1314359",
+    "851328",
+    "8005603",
+    "3652571",
+    "7896610",
+    "1850417",
+    "1706910",
+    "3325170"
   ],
   "videos": [
     {
@@ -4393,6 +4418,31 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T17:19:06.328040+00:00"
+    },
+    {
+      "topic": "The Amnestic Draft: How Subconscious Syntax Rewrites Personal History and Erases Autonomous Memory Before Awareness Forms",
+      "language": "pt",
+      "mode": "medium",
+      "title": "Por que seu cérebro está apagando suas próprias memórias?",
+      "description": "Você já teve a sensação de que uma memória importante foi reescrita antes mesmo de você terminar de vivenciá-la? Descubra o Rascunho Amnésico, um processo psicológico oculto onde a mente edita sua história em tempo real para proteger o ego, deixando para trás uma versão do passado que nunca aconteceu de verdade.\n\nExplore a arquitetura cognitiva que atua como um censor invisível e aprenda a identificar as lacunas na sua própria autobiografia. Ao compreender como o cérebro silencia experiências autônomas antes de chegarem à consciência, você recupera o poder de resgatar sua verdadeira narrativa e identidade.\n\n#RascunhoAmnesico #CensuraCognitiva #EdicaoSubconsciente #ApagamentoDeMemoria #SintaxePsicologica",
+      "tags": [
+        "psicologia sombria",
+        "comportamento humano",
+        "mente subconsciente",
+        "vies cognitivo",
+        "memoria humana",
+        "autobiografia",
+        "neurociencia"
+      ],
+      "duration_seconds": 680.42,
+      "youtube_video_id": "3qO7GcnmeC4",
+      "youtube_url": "https://youtu.be/3qO7GcnmeC4",
+      "facebook_video_id": "1501103322236038",
+      "facebook_url": "https://www.facebook.com/1481139475084928/videos/1501103322236038",
+      "publish_at": "2026-12-17T23:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T18:28:39.882880+00:00"
     }
   ],
   "activity_logs": [],

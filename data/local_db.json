@@ -516,6 +516,12 @@
       "normalized_topic": "the chronos intercept how strategic dead air hijacks the subconscious authority of competitors",
       "mode": "short",
       "created_at": "2026-12-17T12:35:04.702488+00:00"
+    },
+    {
+      "topic": "The Acoustic Vacuum: How Strategic Non-Response Weaponizes Ambient Silence to Hijack a Rival's Defensive Reasoning",
+      "normalized_topic": "the acoustic vacuum how strategic nonresponse weaponizes ambient silence to hijack a rivals defensive reasoning",
+      "mode": "short",
+      "created_at": "2026-12-17T14:25:12.628122+00:00"
     }
   ],
   "used_media_ids": [
@@ -1345,7 +1351,18 @@
     "4450613",
     "5339659",
     "1302067",
-    "451481"
+    "451481",
+    "10219297",
+    "1205261",
+    "10451518",
+    "7543677",
+    "4559617",
+    "5519945",
+    "1390586",
+    "4536734",
+    "8211559",
+    "11658",
+    "1871433"
   ],
   "videos": [
     {
@@ -4047,6 +4064,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T12:35:06.258795+00:00"
+    },
+    {
+      "topic": "The Acoustic Vacuum: How Strategic Non-Response Weaponizes Ambient Silence to Hijack a Rival's Defensive Reasoning",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #02 (Parte 2/5): El arma invisible del vacío acústico",
+      "description": "El vacío acústico es la herramienta definitiva para fracturar la arquitectura defensiva de cualquier interlocutor. Al retener deliberadamente una respuesta, obligas a tu contraparte a llenar el espacio sonoro con sus propias inseguridades, revelando información que de otro modo permanecería enterrada bajo capas de lógica estructurada.\n\nEsta técnica no trata de ignorar, sino de amplificar la presión psicológica a través de la inacción calculada. Aprende a dominar el silencio como un instrumento de precisión para desmantelar argumentos ajenos y forzar el colapso de sus defensas cognitivas antes de que la conversación siquiera alcance su punto crítico.\n\n#VacioAcustico #SilencioArmado #IngenieriaSocial #DominioCognitivo #FracturaDefensiva",
+      "tags": [
+        "psicologia oscura",
+        "persuasion tactica",
+        "manipulacion silenciosa",
+        "control de la conversacion"
+      ],
+      "duration_seconds": 40.75,
+      "youtube_video_id": "iy-I_YFlNt0",
+      "youtube_url": "https://www.youtube.com/shorts/iy-I_YFlNt0",
+      "facebook_video_id": "2132903864006954",
+      "facebook_url": "https://www.facebook.com/reel/2132903864006954",
+      "publish_at": "2026-12-17T19:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T14:25:13.538237+00:00"
     }
   ],
   "activity_logs": [],

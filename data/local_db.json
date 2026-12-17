@@ -498,6 +498,18 @@
       "normalized_topic": "the palpebral flash how weaponized eyelid asymmetry betrays manufactured sincerity in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-17T10:17:46.359692+00:00"
+    },
+    {
+      "topic": "The Glabella Collapse: How an Invisible Temporal Furrow Betrays Complete Strategic Surrender in the First Two Seconds",
+      "normalized_topic": "the glabella collapse how an invisible temporal furrow betrays complete strategic surrender in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-17T12:22:06.382517+00:00"
+    },
+    {
+      "topic": "The Chrono-Veto: How Weaponized Silence and Broken Cadence Paralyze Decision-Making in High-Stakes Power Loops",
+      "normalized_topic": "the chronoveto how weaponized silence and broken cadence paralyze decisionmaking in highstakes power loops",
+      "mode": "short",
+      "created_at": "2026-12-17T12:06:43.373038+00:00"
     }
   ],
   "used_media_ids": [
@@ -1292,7 +1304,30 @@
     "6546233",
     "4806494",
     "2497838",
-    "4952834"
+    "4952834",
+    "6767997",
+    "1140334",
+    "2453307",
+    "7509394",
+    "7965967",
+    "4690897",
+    "451038",
+    "2398402",
+    "7187203",
+    "1090486",
+    "4575510",
+    "5620039",
+    "5550764",
+    "4462921",
+    "8112905",
+    "6327182",
+    "5069306",
+    "8538468",
+    "6945126",
+    "4853352",
+    "8324499",
+    "1979951",
+    "9380550"
   ],
   "videos": [
     {
@@ -3928,6 +3963,50 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T10:17:47.974447+00:00"
+    },
+    {
+      "topic": "The Glabella Collapse: How an Invisible Temporal Furrow Betrays Complete Strategic Surrender in the First Two Seconds",
+      "language": "en",
+      "mode": "short",
+      "title": "Law #02: The Glabella Collapse (Part 2/5)",
+      "description": "True power is often ceded in the silent micro-seconds before a negotiation begins. The glabella collapse is an involuntary physiological signature that signals total internal capitulation to an opponent, revealing a strategic vulnerability that cannot be hidden by words alone.\n\nMastering the detection of this temporal furrow allows you to identify when an adversary has lost their defensive footing. By understanding this silent law of dark persuasion, you gain the ability to exploit the exact moment confidence dissolves into submission.\n\n#GlabellaCollapse #MicroExpressionTruth #SubconsciousBetrayal #DarkPersuasionTactics #BehavioralDominance",
+      "tags": [
+        "dark psychology",
+        "body language",
+        "persuasion",
+        "subconscious"
+      ],
+      "duration_seconds": 35.09,
+      "youtube_video_id": "rnJlRGPSjas",
+      "youtube_url": "https://www.youtube.com/shorts/rnJlRGPSjas",
+      "facebook_video_id": "4613979632264389",
+      "facebook_url": "https://www.facebook.com/reel/4613979632264389",
+      "publish_at": "2026-12-17T17:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T12:22:07.155063+00:00"
+    },
+    {
+      "topic": "The Chrono-Veto: How Weaponized Silence and Broken Cadence Paralyze Decision-Making in High-Stakes Power Loops",
+      "language": "de",
+      "mode": "short",
+      "title": "Gesetz #02 (Teil 2/5): Das kalkulierte Veto der Stille",
+      "description": "Erfahre in diesem tiefen Einblick der dunklen Psychologie, wie gezielte Pausen und zerstörte Rhythmen das menschliche Entscheidungszentrum lähmen. Wenn das Chrono-Veto greift, bricht rationale Logik unter der Last künstlich erzeugter Leere zusammen.\n\nTauche ein in die versteckten Mechanismen sozialer Dominanz und erfahre im nächsten Teil, welche noch dunklere Gegenstrategie Machtstrukturen für immer verändert.\n\n#ChronoVeto #WaffenSchweigen #TaktischeLeere #EntscheidungsParalyse #MachtLoops",
+      "tags": [
+        "dunkle psychologie",
+        "waffenhaftes schweigen",
+        "entscheidungsparalyse",
+        "soziale beeinflussung"
+      ],
+      "duration_seconds": 41.69,
+      "youtube_video_id": "NfQ4rM3k5mk",
+      "youtube_url": "https://www.youtube.com/shorts/NfQ4rM3k5mk",
+      "facebook_video_id": "1249985161039560",
+      "facebook_url": "https://www.facebook.com/reel/1249985161039560",
+      "publish_at": "2026-12-17T17:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-17T12:06:44.224537+00:00"
     }
   ],
   "activity_logs": [],

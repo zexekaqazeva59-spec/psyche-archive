@@ -72,6 +72,24 @@
       "publish_at_utc": "2026-12-17T15:20:00+00:00",
       "comment_text": "Você já reparou em alguém piscando de forma assimétrica durante uma conversa importante? Comenta aqui embaixo se você acha que consegue detectar uma mentira só pelo olhar e siga a nossa página para não perder a próxima série de revelações.",
       "retry_count": 0
+    },
+    {
+      "id": "3fad3073fa",
+      "platform": "facebook",
+      "lang": "de",
+      "video_id": "1249985161039560",
+      "publish_at_utc": "2026-12-17T17:20:00+00:00",
+      "comment_text": "Wie gehst du in Verhandlungen damit um, wenn dein Gegenüber plötzlich absichtlich schweigt, um dich aus dem Konzept zu bringen? Folge unserer Seite, um Teil 3 dieser psychologischen Reihe nicht zu verpassen.",
+      "retry_count": 0
+    },
+    {
+      "id": "074cfb5b8b",
+      "platform": "facebook",
+      "lang": "en",
+      "video_id": "4613979632264389",
+      "publish_at_utc": "2026-12-17T17:25:00+00:00",
+      "comment_text": "Did you catch yourself making this micro-expression before reading Law #02, and make sure to follow Psyche Archive so you don't miss Part 3?",
+      "retry_count": 0
     }
   ],
   "perm_alerted_at": {}

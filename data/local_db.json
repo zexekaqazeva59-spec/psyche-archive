@@ -726,6 +726,12 @@
       "normalized_topic": "the inversion pivot how weaponizing overacknowledgment instantly shatters a manipulators psychological dominance",
       "mode": "short",
       "created_at": "2026-12-18T16:24:28.796826+00:00"
+    },
+    {
+      "topic": "The Occlusion Gap: How Intentional Gaze-Deflection Rewires a Target's Need for External Validation",
+      "normalized_topic": "the occlusion gap how intentional gazedeflection rewires a targets need for external validation",
+      "mode": "short",
+      "created_at": "2026-12-18T17:06:50.866345+00:00"
     }
   ],
   "used_media_ids": [
@@ -1963,7 +1969,17 @@
     "5090008",
     "7228118",
     "3567130",
-    "205718"
+    "205718",
+    "77276",
+    "7474695",
+    "5136188",
+    "1806470",
+    "5301517",
+    "7514884",
+    "8352403",
+    "2590003",
+    "4260641",
+    "7371306"
   ],
   "videos": [
     {
@@ -5464,6 +5480,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T16:24:30.122645+00:00"
+    },
+    {
+      "topic": "The Occlusion Gap: How Intentional Gaze-Deflection Rewires a Target's Need for External Validation",
+      "language": "en",
+      "mode": "short",
+      "title": "Law #04 (Part 4/5): The Occlusion Gap That Forces Submission",
+      "description": "The Occlusion Gap is a subtle psychological weapon that weaponizes the absence of attention to dismantle a target's sense of security. By intentionally deflecting your gaze during moments of high emotional stakes, you force the subject into a state of hyper-vigilance, making them desperate to earn back the validation they once took for granted.\n\nThis technique rewires the target's reward loop, transforming silence and redirection into a mechanism of control. Mastering this subtle shift in engagement turns every social interaction into a precise exercise in dominance, leaving your counterpart adrift in their own need for your approval.\n\n#OcclusionGap #GazeDeflection #ValidationDissonance #PsychologicalDominance #SubconsciousControl",
+      "tags": [
+        "dark psychology",
+        "social influence",
+        "behavioral manipulation",
+        "gaze control"
+      ],
+      "duration_seconds": 40.61,
+      "youtube_video_id": "X0KmQmhg9FY",
+      "youtube_url": "https://www.youtube.com/shorts/X0KmQmhg9FY",
+      "facebook_video_id": "1836185834328663",
+      "facebook_url": "https://www.facebook.com/reel/1836185834328663",
+      "publish_at": "2026-12-18T22:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T17:06:51.651397+00:00"
     }
   ],
   "activity_logs": [],

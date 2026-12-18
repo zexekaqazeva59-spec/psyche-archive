@@ -2,33 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "00e5f7bd53",
-      "platform": "youtube",
-      "lang": "es",
-      "video_id": "LdaV0xaPnJo",
-      "publish_at_utc": "2026-12-18T21:20:00+00:00",
-      "comment_text": "¿Te has dado cuenta de cómo los pasillos estrechos y la compresión espacial manipulan tus decisiones sin que lo notes? Cuéntame en los comentarios cuál de estas señales psicológicas te sorprendió más.\n\nhttps://www.youtube.com/playlist?list=PLaT14PzBNEp8",
-      "retry_count": 0
-    },
-    {
-      "id": "24676ed2d3",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1923196782427143",
-      "publish_at_utc": "2026-12-18T21:20:00+00:00",
-      "comment_text": "¿Alguna vez has sentido una ansiedad extraña al caminar por pasillos demasiado estrechos o edificios simétricos que parecen manipular tus decisiones? Síguenos para no perderte la segunda parte y descubrir cómo la geometría oculta de la ciudad controla cada uno de tus pasos.",
-      "retry_count": 0
-    },
-    {
-      "id": "672ffeb57c",
-      "platform": "facebook",
-      "lang": "de",
-      "video_id": "4727899740867853",
-      "publish_at_utc": "2026-12-18T21:20:00+00:00",
-      "comment_text": "Wie gehst du bisher vor, wenn du merkst, dass jemand versucht, dich in ein berechenbares Verhaltensmuster zu drängen? Lass es mich in den Kommentaren wissen und folge Psyche Archive Deutsch, um Teil 2 nicht zu verpassen!",
-      "retry_count": 0
-    },
-    {
       "id": "898a32144c",
       "platform": "facebook",
       "lang": "pt",

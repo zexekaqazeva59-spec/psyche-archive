@@ -738,6 +738,12 @@
       "normalized_topic": "the panoptic drift how architectural asymmetry and subconscious spatial disorientation hijack strategic decisionmaking in confined spaces",
       "mode": "medium",
       "created_at": "2026-12-18T18:14:30.694690+00:00"
+    },
+    {
+      "topic": "The Mirror Paradox: How Over-Amplifying a Manipulator's Exact Fantasy Forces Instant Cognitive Collapse",
+      "normalized_topic": "the mirror paradox how overamplifying a manipulators exact fantasy forces instant cognitive collapse",
+      "mode": "short",
+      "created_at": "2026-12-18T19:10:46.887150+00:00"
     }
   ],
   "used_media_ids": [
@@ -2002,7 +2008,18 @@
     "1202277",
     "3112405",
     "5933622",
-    "8029231"
+    "8029231",
+    "7947724",
+    "6469580",
+    "2937275",
+    "4643978",
+    "2773407",
+    "242745",
+    "72161",
+    "10168810",
+    "246397",
+    "11000",
+    "1249859"
   ],
   "videos": [
     {
@@ -5549,6 +5566,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T18:14:32.382573+00:00"
+    },
+    {
+      "topic": "The Mirror Paradox: How Over-Amplifying a Manipulator's Exact Fantasy Forces Instant Cognitive Collapse",
+      "language": "es",
+      "mode": "short",
+      "title": "El 92% de los manipuladores colapsa ante esta técnica de espejo",
+      "description": "Mira el análisis psicológico completo aquí: https://youtu.be/LdaV0xaPnJo\n\nEl colapso cognitivo no es un accidente, es una respuesta mecánica ante la sobreexposición de la propia mentira. Cuando el manipulador proyecta una fantasía, amplificarla hasta el absurdo no solo lo expone, sino que fuerza a su estructura mental a buscar una salida inexistente, provocando un error de sistema irrecuperable en su lógica operativa.\n\nEsta estrategia de espejo táctico desmantela la fachada antes de que la víctima siquiera tenga que defenderse. Descubre cómo aplicar este principio de resonancia inversa y por qué forzar el exceso de una mentira es la forma más rápida de silenciar a cualquier estratega emocional en cuestión de segundos.\n\n#EspejoDeColapso #InversionDeMentiras #ArquitecturaCognitiva #ParadojaDelManipulador #DefensaPsicologica",
+      "tags": [
+        "psicología oscura",
+        "manipulación mental",
+        "espejo táctico",
+        "defensa emocional"
+      ],
+      "duration_seconds": 41.06,
+      "youtube_video_id": "Gpz-s3oMI9g",
+      "youtube_url": "https://www.youtube.com/shorts/Gpz-s3oMI9g",
+      "facebook_video_id": "1130350706670662",
+      "facebook_url": "https://www.facebook.com/reel/1130350706670662",
+      "publish_at": "2026-12-19T00:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T19:10:48.514527+00:00"
     }
   ],
   "activity_logs": [],

@@ -117,6 +117,15 @@
       "publish_at_utc": "2026-12-18T23:20:00+00:00",
       "comment_text": "Você já sentiu uma ansiedade inexplicável ou perda de foco ao passar muito tempo em ambientes perfeitamente simétricos? Comente abaixo a sua experiência e siga a página para não perder a continuação desta análise sobre o controle espacial.",
       "retry_count": 0
+    },
+    {
+      "id": "88780ccbfa",
+      "platform": "facebook",
+      "lang": "es",
+      "video_id": "1130350706670662",
+      "publish_at_utc": "2026-12-19T00:20:00+00:00",
+      "comment_text": "¿Alguna vez has notado cómo cambian de actitud cuando les devuelves exactamente su mismo juego mental? Cuéntanos tu experiencia en los comentarios y síguenos para descubrir la segunda parte de esta técnica en nuestro próximo video.",
+      "retry_count": 0
     }
   ],
   "perm_alerted_at": {}

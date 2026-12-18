@@ -624,6 +624,12 @@
       "normalized_topic": "the panoptic threshold how infinite recursive reflections and asymmetric corridor geometry weaponize spatial disorientation to induce total cognitive subjugation",
       "mode": "medium",
       "created_at": "2026-12-18T06:27:01.611049+00:00"
+    },
+    {
+      "topic": "The Panopticon Drift: How Spatial Geometry and Interlocking Gears Weaponize Architectural Entropy to Subjugate Independent Thought",
+      "normalized_topic": "the panopticon drift how spatial geometry and interlocking gears weaponize architectural entropy to subjugate independent thought",
+      "mode": "medium",
+      "created_at": "2026-12-18T06:56:54.011090+00:00"
     }
   ],
   "used_media_ids": [
@@ -1650,7 +1656,29 @@
     "2722647",
     "1378979",
     "3513611",
-    "4041582"
+    "4041582",
+    "4655512",
+    "4186091",
+    "2058926",
+    "3839139",
+    "4891142",
+    "4762210",
+    "7415851",
+    "7921956",
+    "7032235",
+    "1037806",
+    "3260046",
+    "10495576",
+    "3915169",
+    "21254",
+    "1700772",
+    "10543460",
+    "1931077",
+    "2036304",
+    "2596809",
+    "2800649",
+    "668783",
+    "628275"
   ],
   "videos": [
     {
@@ -4766,6 +4794,31 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T06:27:02.815563+00:00"
+    },
+    {
+      "topic": "The Panopticon Drift: How Spatial Geometry and Interlocking Gears Weaponize Architectural Entropy to Subjugate Independent Thought",
+      "language": "ko",
+      "mode": "medium",
+      "title": "내 생각인 줄 알았지? 특정 공간에만 들어가면 바보가 되는 이유",
+      "description": "특정 방에만 들어가면 왜 독창적인 생각은 사라지고 누군가의 뜻대로 움직이고 싶어질까요? 공간의 기하학과 무의식적 행동 조종이 만나 우리를 침묵의 순응 기계로 만드는 서늘한 진실을 파헤칩니다.\n\n내 의지와 상관없이 발동되는 환경적 심리 통제의 메커니즘을 마주하고, 보이지 않는 건축적 감옥에서 벗어나는 단서를 발견하세요.\n\n#공간심리조작 #건축적엔트로피 #무의식순응 #인지기하학 #심리적통제",
+      "tags": [
+        "다크심리학",
+        "공간심리",
+        "무의식",
+        "인지편향",
+        "사회적영향",
+        "행동경제학",
+        "마인드컨트롤"
+      ],
+      "duration_seconds": 701.09,
+      "youtube_video_id": "pvSjdXuNNtI",
+      "youtube_url": "https://youtu.be/pvSjdXuNNtI",
+      "facebook_video_id": "1805154500599972",
+      "facebook_url": "https://www.facebook.com/1406745069199190/videos/1805154500599972",
+      "publish_at": "2026-12-18T11:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T06:56:55.525981+00:00"
     }
   ],
   "activity_logs": [],

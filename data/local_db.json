@@ -642,6 +642,12 @@
       "normalized_topic": "the cartographers tremor how an imperceptible lateral jaw shift betrays absolute strategic surrender in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-18T07:52:21.313742+00:00"
+    },
+    {
+      "topic": "The Palmar Inversion: How an Unseen Finger Curl Betrays Absolute Desperation in the First Two Seconds",
+      "normalized_topic": "the palmar inversion how an unseen finger curl betrays absolute desperation in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-18T08:12:13.410886+00:00"
     }
   ],
   "used_media_ids": [
@@ -1711,7 +1717,13 @@
     "2168170",
     "7057873",
     "7025229",
-    "2395766"
+    "2395766",
+    "10119351",
+    "7833770",
+    "4595444",
+    "3385957",
+    "834886",
+    "7070281"
   ],
   "videos": [
     {
@@ -4897,6 +4909,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T07:52:22.522121+00:00"
+    },
+    {
+      "topic": "The Palmar Inversion: How an Unseen Finger Curl Betrays Absolute Desperation in the First Two Seconds",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #02 (Parte 2/5): El Giro Palmar Delata Su Pánico Oculto",
+      "description": "En este segundo episodio de nuestra serie exclusiva de psicología oscura, analizamos la inversión palmar y cómo un sutil cambio en los dedos traiciona la verdadera vulnerabilidad de alguien. Descodifica las señales ocultas que la mente intenta enmascarar en el umbral de los primeros dos segundos de interacción.\n\nExploramos los mecanismos subconscientes del lenguaje corporal que revelan el pánico antes de que la razón intervenga. Suscríbete a Psyche Archive Español y domina las leyes silenciosas de la influencia y la persuasión sin caer en manipulaciones externas.\n\n#InversionPalmar #DesesperacionOculta #LenguajeInvoluntario #PsicologiaSubconsciente #DefesaCognitiva",
+      "tags": [
+        "inversion palmar",
+        "psicologia oscura",
+        "lenguaje corporal",
+        "micro expresiones"
+      ],
+      "duration_seconds": 40.87,
+      "youtube_video_id": "c794aIl2sr8",
+      "youtube_url": "https://www.youtube.com/shorts/c794aIl2sr8",
+      "facebook_video_id": "1798170034595694",
+      "facebook_url": "https://www.facebook.com/reel/1798170034595694",
+      "publish_at": "2026-12-18T12:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T08:12:14.949337+00:00"
     }
   ],
   "activity_logs": [],

@@ -756,6 +756,12 @@
       "normalized_topic": "the mirror paradox how overconforming to an aggressors exact demand instantly triggers their subconscious panic",
       "mode": "short",
       "created_at": "2026-12-18T21:35:36.364104+00:00"
+    },
+    {
+      "topic": "The Clavicular Dip: How an Imperceptible Shoulder Depression Betrays Absolute Subconscious Surrender in the First Two Seconds",
+      "normalized_topic": "the clavicular dip how an imperceptible shoulder depression betrays absolute subconscious surrender in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-18T22:11:41.710764+00:00"
     }
   ],
   "used_media_ids": [
@@ -5685,6 +5691,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T21:35:37.916715+00:00"
+    },
+    {
+      "topic": "The Clavicular Dip: How an Imperceptible Shoulder Depression Betrays Absolute Subconscious Surrender in the First Two Seconds",
+      "language": "ja",
+      "mode": "short",
+      "title": "法則#05 (第5/5話): 0.5秒の肩の沈み込みが暴露する、あなたの無意識の完全降伏",
+      "description": "対人関係における主導権は、言葉が交わされる遥か以前、わずか2秒の微細な身体的変化によって決定づけられています。本稿では、鎖骨付近のわずかな沈み込みが示す「無意識の降伏」のメカニズムを解剖します。\n\nこの微細な挙動は、自身の防御壁が崩壊した瞬間を相手に教える合図となります。知らぬ間に相手の優位を確定させてしまうこの現象を理解し、無意識の主導権を奪還するための深層心理術を学びましょう。\n\n#無意識の降伏 #鎖骨のサイン #深層心理の剥離 #非言語の支配 #微細信号の解析",
+      "tags": [
+        "心理学",
+        "ボディランゲージ",
+        "深層心理",
+        "行動経済学"
+      ],
+      "duration_seconds": 41.06,
+      "youtube_video_id": "Pg-3zYyuEW8",
+      "youtube_url": "https://www.youtube.com/shorts/Pg-3zYyuEW8",
+      "facebook_video_id": "2352427025515232",
+      "facebook_url": "https://www.facebook.com/reel/2352427025515232",
+      "publish_at": "2026-12-19T03:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T22:11:43.291100+00:00"
     }
   ],
   "activity_logs": [],

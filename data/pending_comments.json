@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "2393895da2",
-      "platform": "youtube",
-      "lang": "fr",
-      "video_id": "kJYaRLoCM3g",
-      "publish_at_utc": "2026-12-18T19:35:00+00:00",
-      "comment_text": "Entre géométrie acoustique et fréquences ambiantes, notre cerveau enregistre des souvenirs à notre insu dans certains espaces clos. Quel est le signe psychologique qui vous a le plus surpris dans cette analyse ?\n\nhttps://www.youtube.com/playlist?list=PLSHlkLJkbCVo",
-      "retry_count": 0
-    },
-    {
-      "id": "ee5f347386",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1717456966660568",
-      "publish_at_utc": "2026-12-18T19:35:00+00:00",
-      "comment_text": "Avez-vous déjà eu l'impression étrange que certains espaces modifient instantanément vos souvenirs et votre état d'esprit ? Dites-le-nous en commentaire et abonnez-vous pour ne pas rater la suite de notre enquête sur l'architecture invisible.",
-      "retry_count": 0
-    },
-    {
       "id": "00e5f7bd53",
       "platform": "youtube",
       "lang": "es",

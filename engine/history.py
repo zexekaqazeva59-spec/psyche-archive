@@ -44,6 +44,12 @@ class HistoryManager:
     SIMILARITY_THRESHOLD = 0.78
     DESCRIPTION_THRESHOLD = 0.80
     HASHTAG_THRESHOLD = 0.80
+    HOOK_ANGLES_4 = [
+        ("A", "Surprising number, percentage, or exact second-count"),
+        ("B", "Direct confrontational second-person question"),
+        ("C", "'What if / Imagine...' vivid behavioral comparison"),
+        ("D", "Short, chilling unknown psychological micro-fact"),
+    ]
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
@@ -60,6 +66,8 @@ class HistoryManager:
             "series_theme": f"{CHANNELS[lang]['brand_name']} 5-Part Series",
             "daily_long_videos": {},
             "slot_status": {},
+            "short_publish_history": [],
+            "hook_angle_idx": 0,
         }
 
     def _ensure_initialized(self) -> None:
@@ -99,6 +107,53 @@ class HistoryManager:
     def get_used_hashtag_sets(self, lang: str, limit: int = 40) -> List[List[str]]:
         data = self._read()
         return data["languages"][lang].get("hashtag_sets", [])[:limit]
+
+    def get_next_hook_angle(self, lang: str) -> Tuple[str, str]:
+        """Rotate across 4 distinct title/hook angles so consecutive posts never repeat the same pattern."""
+        data = self._read()
+        b = data["languages"][lang]
+        idx = int(b.get("hook_angle_idx", 0)) % len(self.HOOK_ANGLES_4)
+        return self.HOOK_ANGLES_4[idx]
+
+    def check_short_posting_guard(
+        self,
+        lang: str,
+        target_publish_utc: datetime,
+        max_per_24h: int = 3,
+        min_gap_hours: float = 3.8,
+    ) -> Tuple[bool, str]:
+        """Prevent rolling-24h cap violations (>3 Shorts/Reels) or clustering (<4h apart)."""
+        data = self._read()
+        b = data["languages"][lang]
+        raw_hist = b.get("short_publish_history", [])
+        # Also include slot_status short_1..short_3 timestamps if short_publish_history is empty
+        if not raw_hist:
+            for sk in ("short_1", "short_2", "short_3"):
+                pub_iso = (b.get("slot_status") or {}).get(sk, {}).get("publish_utc")
+                if pub_iso:
+                    raw_hist.append(pub_iso)
+
+        recent_dts: List[datetime] = []
+        for iso in raw_hist:
+            try:
+                dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+                recent_dts.append(dt)
+            except Exception:
+                continue
+
+        window_cnt = 0
+        for dt in recent_dts:
+            diff_h = abs((target_publish_utc - dt).total_seconds()) / 3600.0
+            if diff_h < 0.25:
+                return False, f"Duplicate slot within 15m of {dt.isoformat()}"
+            if diff_h < min_gap_hours:
+                return False, f"Clustering guard: only {diff_h:.2f}h gap from {dt.isoformat()} (<{min_gap_hours}h)"
+            if 0 <= (target_publish_utc - dt).total_seconds() < 86400:
+                window_cnt += 1
+
+        if window_cnt >= max_per_24h:
+            return False, f"Rolling 24h cap reached ({window_cnt}/{max_per_24h} Shorts/Reels)"
+        return True, "OK"
 
     def get_series_state(self, lang: str) -> Tuple[int, str]:
         data = self._read()
@@ -202,6 +257,14 @@ class HistoryManager:
         if advance_series:
             cur = int(b.get("series_counter", 1))
             b["series_counter"] = 1 if cur >= 5 else cur + 1
+
+        b["hook_angle_idx"] = (int(b.get("hook_angle_idx", 0)) + 1) % len(self.HOOK_ANGLES_4)
+        if mode == "short" or slot_type.startswith("short_"):
+            sph = b.setdefault("short_publish_history", [])
+            pub_iso = publish_utc.isoformat()
+            if pub_iso not in sph:
+                sph.insert(0, pub_iso)
+                b["short_publish_history"] = sph[:30]
 
         bdt_date = publish_utc.astimezone(BDT_TZ).strftime("%Y-%m-%d")
         if slot_type == "long" or mode in ("medium", "deep_dive"):

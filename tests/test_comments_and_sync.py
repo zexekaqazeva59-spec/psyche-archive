@@ -1,0 +1,139 @@
+"""Unit tests for comments_queue.py and git_sync_state.py."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+import engine.comments_queue as cq
+
+
+class TestCommentsQueue(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.qpath = Path(self.tmp.name) / "pending_comments.json"
+        self.orig_path = cq.PENDING_COMMENTS_PATH
+        cq.PENDING_COMMENTS_PATH = self.qpath
+
+    def tearDown(self) -> None:
+        cq.PENDING_COMMENTS_PATH = self.orig_path
+        self.tmp.cleanup()
+
+    def test_not_public_yet_keeps_item_without_incrementing_retry(self) -> None:
+        pub = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
+        self.qpath.write_text(
+            json.dumps(
+                {
+                    "brand": "Psyche Archive",
+                    "pending": [
+                        {
+                            "id": "t1",
+                            "platform": "facebook",
+                            "lang": "en",
+                            "video_id": "12345",
+                            "publish_at_utc": pub,
+                            "comment_text": "Test hook",
+                            "retry_count": 0,
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        with patch.object(cq, "_post_facebook_comment", return_value="not_public_yet"):
+            res = cq.process_pending_comments()
+        self.assertEqual(res["remaining"], 1)
+        self.assertEqual(res["posted"], 0)
+        saved = json.loads(self.qpath.read_text(encoding="utf-8"))
+        self.assertEqual(saved["pending"][0]["retry_count"], 0)
+
+    def test_already_posted_marks_posted_and_removes_from_queue(self) -> None:
+        pub = (datetime.now(timezone.utc) - timedelta(minutes=15)).isoformat()
+        self.qpath.write_text(
+            json.dumps(
+                {
+                    "brand": "Psyche Archive",
+                    "pending": [
+                        {
+                            "id": "t2",
+                            "platform": "youtube",
+                            "lang": "de",
+                            "video_id": "vid99",
+                            "publish_at_utc": pub,
+                            "comment_text": "Test YT comment",
+                            "retry_count": 0,
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        with patch.object(cq, "_post_youtube_comment", return_value="already_posted"):
+            res = cq.process_pending_comments()
+        self.assertEqual(res["posted"], 1)
+        self.assertEqual(res["remaining"], 0)
+
+    def test_72h_expiry_uses_publish_at_utc_not_enqueue_time(self) -> None:
+        future_pub = (datetime.now(timezone.utc) + timedelta(hours=5)).isoformat()
+        expired_pub = (datetime.now(timezone.utc) - timedelta(hours=73)).isoformat()
+        self.qpath.write_text(
+            json.dumps(
+                {
+                    "brand": "Psyche Archive",
+                    "pending": [
+                        {
+                            "id": "keep_future",
+                            "platform": "facebook",
+                            "lang": "fr",
+                            "video_id": "f1",
+                            "publish_at_utc": future_pub,
+                            "comment_text": "Future",
+                            "retry_count": 0,
+                        },
+                        {
+                            "id": "drop_old",
+                            "platform": "facebook",
+                            "lang": "fr",
+                            "video_id": "f2",
+                            "publish_at_utc": expired_pub,
+                            "comment_text": "Old",
+                            "retry_count": 0,
+                        },
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        res = cq.process_pending_comments()
+        self.assertEqual(res["removed"], 1)
+        self.assertEqual(res["remaining"], 1)
+        saved = json.loads(self.qpath.read_text(encoding="utf-8"))
+        self.assertEqual(saved["pending"][0]["id"], "keep_future")
+
+    def test_merge_dict_deep_in_git_sync_state(self) -> None:
+        from scripts.git_sync_state import _merge_dict_deep
+
+        base = {"en": {"topics": ["A"], "counter": 1}}
+        inc = {"en": {"topics": ["A", "B"], "counter": 2}, "es": {"topics": ["C"]}}
+        merged = _merge_dict_deep(base, inc)
+        self.assertEqual(merged["en"]["topics"], ["A", "B"])
+        self.assertEqual(merged["en"]["counter"], 2)
+        self.assertEqual(merged["es"]["topics"], ["C"])
+
+    def test_short_posting_guard_and_hook_rotation(self) -> None:
+        from engine.history import HistoryManager
+
+        hm = HistoryManager()
+        base = datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc)
+        ok, _ = hm.check_short_posting_guard("en", base)
+        self.assertTrue(ok)
+        ang1, _ = hm.get_next_hook_angle("en")
+        self.assertIn(ang1, ("A", "B", "C", "D"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

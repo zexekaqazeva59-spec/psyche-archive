@@ -127,6 +127,7 @@ def process_language_slot(
             lang=lang,
             mode=mode,
             out_mp4=out_mp4,
+            hook_text=localized.get("thumbnail_hook", ""),
         )
 
         thumb_path = OUTPUT_DIR / f"psyche_{mode}_{lang}_{slot_type}_{run_id}_thumb.jpg"
@@ -350,6 +351,11 @@ def run_pipeline(
 
     results: List[Dict[str, Any]] = []
     for idx, (lang, slot_type, mode, pub_utc) in enumerate(tasks):
+        if mode == "short":
+            allowed, guard_reason = history.check_short_posting_guard(lang, pub_utc)
+            if not allowed:
+                logger.warning("Short posting guard blocked %s/%s: %s", lang, slot_type, guard_reason)
+                continue
         lock_key = f"psyche_{lang}_{slot_type}_{pub_utc.strftime('%Y%m%d_%H%M')}"
         if not db.acquire_lock(lock_key, run_id, ttl_minutes=240):
             logger.warning("Lock already held for %s; skipping.", lock_key)

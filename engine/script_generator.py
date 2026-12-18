@@ -204,6 +204,8 @@ Return ONLY valid JSON:
         series_title_tag = ch.get("series_title_fmt", "Law #{part:02d} (Part {part}/5)").format(part=part)
         used_tags = history.get_used_hashtag_sets(lang)
         hashtag_rule = self._build_dynamic_hashtags_rule(used_tags, ch["name"])
+        hook_code, hook_style = history.get_next_hook_angle(lang)
+        recent_titles = " | ".join(history._read()["languages"][lang].get("titles", [])[:5]) or "none"
 
         if slot_type == "short_3" and long_video_info:
             long_title = long_video_info.get("title", topic)
@@ -232,7 +234,7 @@ STRUCTURE:
 - Title MUST natively integrate "{series_title_tag}" (max 75 chars total) with completely original phrasing.
 - First 3 seconds (Scene 1): Open IMMEDIATELY with a psychological pattern-interrupt or unsettling behavioral truth (ZERO greetings, ZERO "welcome back").
 - Middle (10-12 fast visual scenes, 2.5-3.5s per scene): Unpack this specific psychological law/manipulation tactic with razor-sharp precision.
-- Final 2 seconds (Last scene): End with a 2-second curiosity cliffhanger CTA teasing Episode {next_part}/5 (e.g., teasing the even darker counter-tactic revealed in Part {next_part}/5). STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
+- Final 2 seconds (Last scene): End with a thought-provoking reflection or natural question that sparks comments and re-watches while teasing Episode {next_part}/5. STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
 """
 
         if lang == "ja":
@@ -253,6 +255,9 @@ Scene count: 10 to 12 fast-paced scenes (~2.5-3.5s each).
 {funnel_instructions}
 
 STRICT RULES:
+- HOOK ANGLE ({hook_code}): Use this exact opening/title angle: "{hook_style}". Do NOT repeat verbs, phrasing, or templates from recent titles: [{recent_titles}].
+- OPENING FRAME (First 1.5s): Scene 1's visual_prompt & pixabay_query MUST directly depict the core psychological metaphor of "{topic}" (no generic filler) and "thumbnail_hook" MUST be 2 to 4 bold uppercase scroll-stopping words in {ch['name']}.
+- ORIGINAL PACING & VISUAL VARIETY: Every scene must have a distinct visual_prompt and pixabay_query (never repeat the same scene query back-to-back).
 - STRICTLY NO HUMANS / NO PORTRAITS: visual_prompt and pixabay_query MUST ONLY describe inanimate environments, ancient architecture, museum artifacts, antique clockwork gears, deep space nebulae, obsidian mirrors, or geometric labyrinths. NEVER mention humans, people, men, women, silhouettes of people, faces, eyes, or hands.
 - {hashtag_rule}
 - Title MUST be <= 70 characters in {ch['name']}, Curiosity Gap style, and NEVER contain any URL/link.
@@ -316,7 +321,7 @@ Return ONLY valid JSON:
             intro_rule += " NATURAL MID-ROLL CTA (~35-40% mark): Naturally weave 1 organic sentence into the middle of this chapter inviting the listener to subscribe/follow the archive to uncover future hidden laws."
 
         outro_rule = (
-            "End with a haunting closing insight AND a 1-line teaser hinting at the next documentary coming up in the archive."
+            "End with a haunting closing insight, a natural thought-provoking question for viewers to reflect/comment on (no spammy bait), AND a 1-line teaser hinting at the next documentary coming up in the archive."
             if chapter_num == total_chapters
             else "End with an open curiosity cliffhanger pulling the viewer into the next chapter."
         )
@@ -367,6 +372,7 @@ Return ONLY valid JSON:
         )
         used_tags = history.get_used_hashtag_sets(lang)
         hashtag_rule = self._build_dynamic_hashtags_rule(used_tags, "English")
+        hook_code, hook_style = history.get_next_hook_angle(lang)
 
         outline_prompt = f"""
 You are planning {style_hint} for "Psyche Archive" on:
@@ -374,6 +380,7 @@ You are planning {style_hint} for "Psyche Archive" on:
 
 Create high-CTR curiosity-gap YouTube/Facebook metadata AND a {num_chapters}-chapter documentary outline.
 Each chapter must explore a distinct psychological mechanism, hidden behavioral tell, cognitive bias, or covert influence pattern.
+- HOOK ANGLE ({hook_code}): Frame the title & opening using "{hook_style}".
 - "title": High-CTR curiosity-gap title (STRICTLY <= 70 chars, NEVER include any URLs)
 - "thumbnail_hook": strictly 2-4 high-contrast uppercase words creating an irresistible curiosity gap
 - "description": 2 engaging SEO paragraphs (STRICTLY NO Video Chapters, NO timestamps like 00:00)
@@ -455,6 +462,8 @@ Return ONLY valid JSON:
         ch = CHANNELS[lang]
         used_tags = history.get_used_hashtag_sets(lang)
         hashtag_rule = self._build_dynamic_hashtags_rule(used_tags, ch["name"])
+        hook_code, hook_style = history.get_next_hook_angle(lang)
+        recent_titles = " | ".join(history._read()["languages"][lang].get("titles", [])[:5]) or "none"
 
         meta_prompt = f"""
 Localize the following YouTube/Facebook documentary metadata into natural, high-CTR, native {ch['name']} for "{ch['brand_name']}":

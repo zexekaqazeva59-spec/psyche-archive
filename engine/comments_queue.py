@@ -138,7 +138,8 @@ def _post_youtube_comment(lang: str, video_id: str, comment_text: str) -> str:
     items = v_res.json().get("items") or []
     if not items:
         return "deleted"
-    if items[0].get("status", {}).get("privacyStatus") != "public":
+    v_status = items[0].get("status", {})
+    if v_status.get("privacyStatus") != "public" or v_status.get("uploadStatus") == "uploaded":
         return "not_public_yet"
 
     # Pre-post duplicate check: skip if our own channel already commented on this video

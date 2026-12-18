@@ -312,6 +312,7 @@ class MediaFetcher:
         visuals_dir = work_dir / "visuals"
         visuals_dir.mkdir(parents=True, exist_ok=True)
         paths: List[Path] = []
+        used_queries: set[str] = set()
 
         for idx, scene in enumerate(scenes):
             out_path = visuals_dir / f"scene_{idx:03d}.jpg"
@@ -321,6 +322,9 @@ class MediaFetcher:
 
             prompt = scene.get("visual_prompt", "ancient obsidian monolith in golden fog")
             query = scene.get("pixabay_query", SAFE_INANIMATE_QUERIES[idx % len(SAFE_INANIMATE_QUERIES)])
+            if query.lower().strip() in used_queries:
+                query = SAFE_INANIMATE_QUERIES[(idx + len(used_queries)) % len(SAFE_INANIMATE_QUERIES)]
+            used_queries.add(query.lower().strip())
 
             ok = self._generate_flux_image(prompt, spec.width, spec.height, out_path)
             if not ok:

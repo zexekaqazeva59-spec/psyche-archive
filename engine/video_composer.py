@@ -31,6 +31,7 @@ class VideoComposer:
         lang: str,
         mode: str,
         out_mp4: Path,
+        hook_text: str = "",
     ) -> Path:
         spec = FORMAT_SPECS[mode]
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -111,10 +112,22 @@ class VideoComposer:
         wm_y = "145" if spec.is_short else "36"
         wm_x = "w-tw-48" if spec.is_short else "w-tw-36"
 
+        hook_filter = ""
+        clean_hook = " ".join((hook_text or "").replace("'", "").replace(":", " ").split())[:34]
+        if clean_hook:
+            hook_fs = 52 if spec.is_short else 58
+            hook_y = "240" if spec.is_short else "95"
+            hook_filter = (
+                f",drawtext=text='{clean_hook}'{font_opt}:fontsize={hook_fs}:fontcolor=0xF4F1EA:"
+                f"box=1:boxcolor=0x0B0D12@0.78:boxborderw=16:"
+                f"x=(w-text_w)/2:y={hook_y}:enable='between(t,0,1.5)'"
+            )
+
         vf_chain = (
             f"ass='{ass_escaped}',"
             f"drawtext=text='{watermark}'{font_opt}:fontsize=22:fontcolor=0xD4AF37@0.48:"
             f"x={wm_x}:y={wm_y}:shadowcolor=0x000000@0.6:shadowx=1:shadowy=1"
+            f"{hook_filter}"
         )
 
         subprocess.run(

@@ -732,6 +732,12 @@
       "normalized_topic": "the occlusion gap how intentional gazedeflection rewires a targets need for external validation",
       "mode": "short",
       "created_at": "2026-12-18T17:06:50.866345+00:00"
+    },
+    {
+      "topic": "The Panoptic Drift: How Architectural Asymmetry and Subconscious Spatial Disorientation Hijack Strategic Decision-Making in Confined Spaces",
+      "normalized_topic": "the panoptic drift how architectural asymmetry and subconscious spatial disorientation hijack strategic decisionmaking in confined spaces",
+      "mode": "medium",
+      "created_at": "2026-12-18T18:14:30.694690+00:00"
     }
   ],
   "used_media_ids": [
@@ -1979,7 +1985,24 @@
     "8352403",
     "2590003",
     "4260641",
-    "7371306"
+    "7371306",
+    "102840",
+    "3112436",
+    "2393782",
+    "3104077",
+    "2702172",
+    "4927286",
+    "1154846",
+    "5195046",
+    "4917748",
+    "981262",
+    "175686",
+    "229934",
+    "4032951",
+    "1202277",
+    "3112405",
+    "5933622",
+    "8029231"
   ],
   "videos": [
     {
@@ -5502,6 +5525,30 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T17:06:51.651397+00:00"
+    },
+    {
+      "topic": "The Panoptic Drift: How Architectural Asymmetry and Subconscious Spatial Disorientation Hijack Strategic Decision-Making in Confined Spaces",
+      "language": "pt",
+      "mode": "medium",
+      "title": "Salas simétricas destroem sua mente? O perigo invisível",
+      "description": "Você já percebeu como sua capacidade de tomar decisões some ao entrar em um ambiente perfeitamente simétrico e sem janelas? Isso não é simples cansaço; trata-se de um fenômeno psicológico manipulador conhecido como a Deriva Panóptica. Investigamos como arquitetos e designers usam a desorientação espacial para burlar seu raciocínio consciente e forçá-lo a padrões previsíveis.\n\nNesta análise profunda, desvendamos os gatilhos arquitetônicos silenciosos que sequestram seus processos cognitivos. Da manipulação sutil de luz e sombra ao estresse subconsciente, descubra como seu ambiente edita suas escolhas ativamente e aprenda a blindar sua clareza mental contra essa coerção invisível.\n\n#DerivaPanoptica #ArquiteturaCognitiva #PsicologiaEspacial #ManipulacaoAmbiental #NeurocienciaArquitetonica",
+      "tags": [
+        "psicologia sombria",
+        "comportamento humano",
+        "mente subconsciente",
+        "viés cognitivo",
+        "arquitetura hostil",
+        "manipulação mental"
+      ],
+      "duration_seconds": 699.14,
+      "youtube_video_id": "OcERWbNXETE",
+      "youtube_url": "https://youtu.be/OcERWbNXETE",
+      "facebook_video_id": "2408325950008718",
+      "facebook_url": "https://www.facebook.com/1481139475084928/videos/2408325950008718",
+      "publish_at": "2026-12-18T23:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T18:14:32.382573+00:00"
     }
   ],
   "activity_logs": [],

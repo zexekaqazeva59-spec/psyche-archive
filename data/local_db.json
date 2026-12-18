@@ -696,6 +696,12 @@
       "normalized_topic": "the threshold paradox how subacoustic frequency shifts and angular doorway geometry subconsciously impair critical risk assessment",
       "mode": "medium",
       "created_at": "2026-12-18T14:40:50.125342+00:00"
+    },
+    {
+      "topic": "The Panoptic Drift: How Acoustic Geometry and Ambient Frequency Hijack Subconscious Memory Formation in Enclosed Spaces",
+      "normalized_topic": "the panoptic drift how acoustic geometry and ambient frequency hijack subconscious memory formation in enclosed spaces",
+      "mode": "medium",
+      "created_at": "2026-12-18T14:57:14.652759+00:00"
     }
   ],
   "used_media_ids": [
@@ -1861,7 +1867,27 @@
     "3667867",
     "4755234",
     "2946959",
-    "1587863"
+    "1587863",
+    "4455554",
+    "4567291",
+    "9509596",
+    "1197599",
+    "5275765",
+    "10414523",
+    "1475318",
+    "2355458",
+    "6657951",
+    "3599450",
+    "4491173",
+    "5967218",
+    "384596",
+    "7058725",
+    "1050487",
+    "2041063",
+    "4907935",
+    "8072864",
+    "5118010",
+    "5122792"
   ],
   "videos": [
     {
@@ -5248,6 +5274,29 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T14:40:51.388058+00:00"
+    },
+    {
+      "topic": "The Panoptic Drift: How Acoustic Geometry and Ambient Frequency Hijack Subconscious Memory Formation in Enclosed Spaces",
+      "language": "fr",
+      "mode": "medium",
+      "title": "Ces pièces modifient votre cerveau à votre insu : L'architecture occu…",
+      "description": "Entrez dans l'architecture invisible conçue pour réécrire silencieusement votre passé. La plupart des gens pensent que leurs souvenirs leur appartiennent, pourtant, certaines acoustiques structurelles et fréquences basses peuvent altérer systématiquement l'encodage de vos expériences dans votre subconscient. Découvrez les leviers environnementaux cachés qui manipulent vos prises de décision et déforment la réalité au sein d'espaces clos.\n\nPlongez dans la science troublante de la manipulation spatiale et apprenez comment les principes modernes exploitent vos vulnérabilités cognitives. Restez jusqu'à la révélation finale pour comprendre comment protéger votre esprit des environnements ingéniés pour altérer vos pensées bien après votre départ.\n\n#ArchitectureSubliminale #IngénierieCognitive #EspaceManipulation #PiratageMnésique #EnvironnementSubconscient",
+      "tags": [
+        "psychologie sombre",
+        "manipulation mentale",
+        "biais cognitifs",
+        "architecture comportementale",
+        "influence subconsciente"
+      ],
+      "duration_seconds": 699.86,
+      "youtube_video_id": "kJYaRLoCM3g",
+      "youtube_url": "https://youtu.be/kJYaRLoCM3g",
+      "facebook_video_id": "1717456966660568",
+      "facebook_url": "https://www.facebook.com/1524989150697375/videos/1717456966660568",
+      "publish_at": "2026-12-18T19:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T14:57:16.559832+00:00"
     }
   ],
   "activity_logs": [],

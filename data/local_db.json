@@ -630,6 +630,12 @@
       "normalized_topic": "the panopticon drift how spatial geometry and interlocking gears weaponize architectural entropy to subjugate independent thought",
       "mode": "medium",
       "created_at": "2026-12-18T06:56:54.011090+00:00"
+    },
+    {
+      "topic": "The Jugular Pulse Index: How a Sub-Millimeter Carotid Throbbing Rate Betrays Absolute Deception in the First Two Seconds",
+      "normalized_topic": "the jugular pulse index how a submillimeter carotid throbbing rate betrays absolute deception in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-18T07:39:16.147647+00:00"
     }
   ],
   "used_media_ids": [
@@ -1678,7 +1684,18 @@
     "2596809",
     "2800649",
     "668783",
-    "628275"
+    "628275",
+    "10435875",
+    "10562289",
+    "4441991",
+    "4791978",
+    "4588073",
+    "8318963",
+    "595327",
+    "2000785",
+    "7505208",
+    "9888486",
+    "10274718"
   ],
   "videos": [
     {
@@ -4819,6 +4836,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T06:56:55.525981+00:00"
+    },
+    {
+      "topic": "The Jugular Pulse Index: How a Sub-Millimeter Carotid Throbbing Rate Betrays Absolute Deception in the First Two Seconds",
+      "language": "de",
+      "mode": "short",
+      "title": "Gesetz #02: Der Verrat in deinem Puls – Dein Körper lügt nie",
+      "description": "In dieser Episode entschlüsseln wir das zweite Gesetz der dunklen Überzeugung: den Jugular-Puls-Index. Ein winziges, unbewusstes Zucken am Hals verrät absolute Täuschung, oft noch bevor das Gehirn die Lüge formuliert hat. Es ist ein biologisches Signal, das sich nicht unterdrücken lässt und jeden Täuschungsversuch in den ersten zwei Sekunden entlarvt.\n\nErfahren Sie, wie dieses spezifische Signal die Dynamik zwischen Wahrheit und Manipulation radikal verändert. Wer dieses Gesetz beherrscht, blickt durch die Fassade jedes Gesprächspartners. Bleiben Sie wachsam, denn in Teil 3 betreten wir ein Territorium, das die psychologische Verteidigung komplett aufhebelt.\n\n#PulsVerrat #JugularIndex #BiologischeTäuschung #DunklePsychologie #WahrheitsCode",
+      "tags": [
+        "Dunkle Psychologie",
+        "Körpersprache",
+        "Manipulation",
+        "Nichtverbale Kommunikation"
+      ],
+      "duration_seconds": 55.78,
+      "youtube_video_id": "y82IYzs9s38",
+      "youtube_url": "https://www.youtube.com/shorts/y82IYzs9s38",
+      "facebook_video_id": "1968364280794478",
+      "facebook_url": "https://www.facebook.com/reel/1968364280794478",
+      "publish_at": "2026-12-18T12:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T07:39:17.425631+00:00"
     }
   ],
   "activity_logs": [],

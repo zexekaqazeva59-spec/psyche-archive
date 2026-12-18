@@ -2,33 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "288ac248af",
-      "platform": "facebook",
-      "lang": "de",
-      "video_id": "1968364280794478",
-      "publish_at_utc": "2026-12-18T12:20:00+00:00",
-      "comment_text": "Hast du schon mal bemerkt, wie sich dein Puls verrät, wenn du versuchst, jemanden anzulügen, und konntest du das Pochen im Hals selbst beobachten? Folge jetzt der Psyche Archive Deutsch, um das nächste psychologische Gesetz nicht zu verpassen!",
-      "retry_count": 0
-    },
-    {
-      "id": "fcafa84c09",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1059550793853960",
-      "publish_at_utc": "2026-12-18T12:35:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué ce micro-mouvement de la mâchoire chez vos interlocuteurs lors d'une négociation tendue ? Abonnez-vous pour ne pas rater la partie 2 et décoder tous les secrets de la soumission stratégique.",
-      "retry_count": 0
-    },
-    {
-      "id": "6e1ed20b1f",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1798170034595694",
-      "publish_at_utc": "2026-12-18T12:50:00+00:00",
-      "comment_text": "¿Alguna vez notaste este sutil movimiento de dedos cuando alguien intenta ocultar su desesperación? Sigue la página para no perderte la tercera parte de esta serie y dominar la lectura del lenguaje corporal.",
-      "retry_count": 0
-    },
-    {
       "id": "9eff2cd923",
       "platform": "facebook",
       "lang": "ja",

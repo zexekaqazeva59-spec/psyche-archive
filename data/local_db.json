@@ -618,6 +618,12 @@
       "normalized_topic": "the deadair pivot how calculated acoustic voids weaponize silence to hijack authority",
       "mode": "short",
       "created_at": "2026-12-18T04:43:28.920443+00:00"
+    },
+    {
+      "topic": "The Panoptic Threshold: How Infinite Recursive Reflections and Asymmetric Corridor Geometry Weaponize Spatial Disorientation to Induce Total Cognitive Subjugation",
+      "normalized_topic": "the panoptic threshold how infinite recursive reflections and asymmetric corridor geometry weaponize spatial disorientation to induce total cognitive subjugation",
+      "mode": "medium",
+      "created_at": "2026-12-18T06:27:01.611049+00:00"
     }
   ],
   "used_media_ids": [
@@ -1621,7 +1627,30 @@
     "9889582",
     "4478793",
     "7038731",
-    "10245975"
+    "10245975",
+    "3233076",
+    "7893124",
+    "1846847",
+    "2037287",
+    "10582749",
+    "1425414",
+    "2710120",
+    "2614952",
+    "9360784",
+    "6930364",
+    "6380217",
+    "863546",
+    "4865808",
+    "10265145",
+    "7459783",
+    "6872221",
+    "2058930",
+    "6484592",
+    "3436812",
+    "2722647",
+    "1378979",
+    "3513611",
+    "4041582"
   ],
   "videos": [
     {
@@ -4712,6 +4741,31 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T04:43:30.422616+00:00"
+    },
+    {
+      "topic": "The Panoptic Threshold: How Infinite Recursive Reflections and Asymmetric Corridor Geometry Weaponize Spatial Disorientation to Induce Total Cognitive Subjugation",
+      "language": "ja",
+      "mode": "medium",
+      "title": "なぜ特定の部屋に入ると、脳の理性が崩壊し始めるのか？",
+      "description": "特定の建築空間に足を踏み入れた瞬間、理由のない恐怖感や激しい見当識障害に襲われた経験はありませんか？本動画では、非対称な構造や無限に続く鏡像が人間の深層心理に与える影響を徹底解剖します。空間的な仕掛けがどのように理性的な防衛本能を迂回し、無意識のパニックを引き起こすのか、その隠されたメカニズムを暴きます。\n\n何気なく過ごしている日常の環境が、実はあなたの意思決定パターンや認知機能を裏で書き換えているという事実。環境デザインに潜むダークな心理誘導のからくりを知ることで、知らぬ間に仕組まれた精神的コントロールから自身の心を完全に守り抜く術を手に入れてください。\n\n#空間心理の闇 #無意識の迷宮 #建築的洗脳 #認知の剥離 #環境的支配術",
+      "tags": [
+        "ダーク心理学",
+        "空間洗脳",
+        "深層心理",
+        "認知バイアス",
+        "環境心理学",
+        "人間の行動",
+        "マインドコントロール"
+      ],
+      "duration_seconds": 701.11,
+      "youtube_video_id": "pn4obG7Ov4A",
+      "youtube_url": "https://youtu.be/pn4obG7Ov4A",
+      "facebook_video_id": "1149042204432743",
+      "facebook_url": "https://www.facebook.com/1512422405285526/videos/1149042204432743",
+      "publish_at": "2026-12-18T11:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T06:27:02.815563+00:00"
     }
   ],
   "activity_logs": [],

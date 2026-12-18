@@ -20,7 +20,8 @@
         "The Chronos Fracture: How Antique Pendulum Resonance Exploits Subconscious Time-Distortion to Erase Free Will",
         "The Shadow Leverage: How Amplifying a Secret Interrogator's Bluff Instantly Reverses Psychological Control",
         "The Palmar Drift: How an Involuntary Lateral Wrist Rotation Betrays Total Strategic Surrender in the First Two Seconds",
-        "The Occlusion Gap: How Intentional Gaze-Deflection Rewires a Target's Need for External Validation"
+        "The Occlusion Gap: How Intentional Gaze-Deflection Rewires a Target's Need for External Validation",
+        "The Labyrinthine Drift: How Non-Euclidean Spatial Geometry and Acoustic Dampening Subconsciously Hijack Decision-Making Autonomy"
       ],
       "script_hashes": [
         "9c7757397af83401f8e41b0c88bd1b8c16206cae6fcf3790933c55c8baaa0337",
@@ -39,7 +40,8 @@
         "5c35c9823719466d46c63b4c03323a51d3dbe9961e9ed9746b6647a60b8dfacd",
         "814a0fa01d39f1fa2aa9f1542dd4a02e119f858ce42148583e723bc62d6457c3",
         "e86da73d26af5282882e26441459cf7a51218c8153e8765f1b1af708aaf15ce1",
-        "9e7fd468e617fdf4b071803af9d2a1de8825fb054af899f449faaeb427e742a1"
+        "9e7fd468e617fdf4b071803af9d2a1de8825fb054af899f449faaeb427e742a1",
+        "8825295262da943cab31170dc00e31d90b61c470569adbc11022992487448a5e"
       ],
       "titles": [
         "The Echo-Inversion: How To Delete Yourself From A Predator's Map",
@@ -58,7 +60,8 @@
         "Why This Antique Clock Sound Destroys Free Will Instantly",
         "Turn Their Bluff Into Your Ultimate Weapon",
         "Law #03 (Part 3/5): The Wrist Rotation That Reveals Total Surrender",
-        "Law #04 (Part 4/5): The Occlusion Gap That Forces Submission"
+        "Law #04 (Part 4/5): The Occlusion Gap That Forces Submission",
+        "Why 84% of People Make Irrational Choices in Non-Euclidean Spaces"
       ],
       "description_sigs": [
         "manipulators rely on your predictable reactions to anchor their control by utilizing the echo inversion maneuver you stop responding to their bait and start mirroring their inevitable future absence this creates a psychological vacuum that forces the aggressor to face their own dependency effectively turning their projected need against them mastering this technique requires understanding the prec",
@@ -77,7 +80,8 @@
         "have you ever felt completely paralyzed by time losing hours while staring into the rhythmic sway of an antique clock beneath the comforting tick lies a sophisticated psychological weapon that hacks your subconscious temporal processing slowly stripping away autonomous decision making without your consent in this deep dive case study we expose the dark mechanics of acoustic frequency entrainment a",
         "unlock the hidden mechanics of cognitive inversion when dealing with high stakes psychological pressure and covert manipulation most targets fold under manufactured urgency failing to recognize the subtle acoustic frequencies that undermine independent reasoning dive deep into the architecture of behavioral subversion and learn how weaponized sound patterns can instantly disarm external control ac",
         "the palmar drift is a silent involuntary micro movement that signals an immediate collapse of your psychological defenses in the high stakes theater of negotiation and influence this lateral wrist rotation acts as a biological white flag broadcasting your total strategic surrender to any keen observer within the first two seconds of interaction mastering the suppression of this autonomic response ",
-        "the occlusion gap is a subtle psychological weapon that weaponizes the absence of attention to dismantle a target s sense of security by intentionally deflecting your gaze during moments of high emotional stakes you force the subject into a state of hyper vigilance making them desperate to earn back the validation they once took for granted this technique rewires the target s reward loop transform"
+        "the occlusion gap is a subtle psychological weapon that weaponizes the absence of attention to dismantle a target s sense of security by intentionally deflecting your gaze during moments of high emotional stakes you force the subject into a state of hyper vigilance making them desperate to earn back the validation they once took for granted this technique rewires the target s reward loop transform",
+        "ever wonder why you feel disoriented or suddenly agreeable inside certain buildings beneath the surface of modern architecture lies a calculated psychological weapon we break down how non euclidean geometry and calibrated acoustic dampening are used to strip away your critical thinking forcing your brain into a state of heightened suggestibility where autonomy is quietly traded for compliance this"
       ],
       "hashtag_sets": [
         [
@@ -198,6 +202,13 @@
           "#ValidationDissonance",
           "#PsychologicalDominance",
           "#SubconsciousControl"
+        ],
+        [
+          "#SpatialManipulation",
+          "#ArchitecturalGaslighting",
+          "#CognitiveDrift",
+          "#AcousticSubversion",
+          "#BehavioralGeometry"
         ]
       ],
       "series_counter": 5,
@@ -232,6 +243,16 @@
           "facebook_video_id": "1494700945366639",
           "facebook_url": "https://www.facebook.com/1527228733802665/videos/1494700945366639",
           "publish_utc": "2026-12-18T00:50:00+00:00"
+        },
+        "2026-12-19": {
+          "mode": "medium",
+          "title": "Why 84% of People Make Irrational Choices in Non-Euclidean Spaces",
+          "topic": "The Labyrinthine Drift: How Non-Euclidean Spatial Geometry and Acoustic Dampening Subconsciously Hijack Decision-Making Autonomy",
+          "youtube_video_id": "iZrk2nYf91g",
+          "youtube_url": "https://youtu.be/iZrk2nYf91g",
+          "facebook_video_id": "30633955292874180",
+          "facebook_url": "https://www.facebook.com/1527228733802665/videos/30633955292874180",
+          "publish_utc": "2026-12-19T00:50:00+00:00"
         }
       },
       "slot_status": {
@@ -246,13 +267,13 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-18",
+          "date_bdt": "2026-12-19",
           "mode": "medium",
-          "title": "Why This Antique Clock Sound Destroys Free Will Instantly",
-          "publish_utc": "2026-12-18T00:50:00+00:00",
-          "youtube_url": "https://youtu.be/JF6myMkj-X4",
+          "title": "Why 84% of People Make Irrational Choices in Non-Euclidean Spaces",
+          "publish_utc": "2026-12-19T00:50:00+00:00",
+          "youtube_url": "https://youtu.be/iZrk2nYf91g",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1527228733802665/videos/1494700945366639",
+          "facebook_url": "https://www.facebook.com/1527228733802665/videos/30633955292874180",
           "facebook_status": "scheduled"
         },
         "short_3": {
@@ -275,7 +296,8 @@
           "facebook_url": "https://www.facebook.com/reel/30063604776578035",
           "facebook_status": "scheduled"
         }
-      }
+      },
+      "hook_angle_idx": 1
     },
     "es": {
       "topics": [

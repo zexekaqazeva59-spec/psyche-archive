@@ -2019,7 +2019,25 @@
     "10168810",
     "246397",
     "11000",
-    "1249859"
+    "1249859",
+    "2668974",
+    "2608184",
+    "10580026",
+    "6911495",
+    "6686057",
+    "624054",
+    "3175092",
+    "6814561",
+    "3441687",
+    "1835865",
+    "2902104",
+    "1660392",
+    "4785991",
+    "1854111",
+    "3385624",
+    "4954626",
+    "4779953",
+    "2642382"
   ],
   "videos": [
     {
@@ -5588,6 +5606,29 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T19:10:48.514527+00:00"
+    },
+    {
+      "topic": "The Labyrinthine Drift: How Non-Euclidean Spatial Geometry and Acoustic Dampening Subconsciously Hijack Decision-Making Autonomy",
+      "language": "en",
+      "mode": "medium",
+      "title": "Why 84% of People Make Irrational Choices in Non-Euclidean Spaces",
+      "description": "Ever wonder why you feel disoriented or suddenly agreeable inside certain buildings? Beneath the surface of modern architecture lies a calculated psychological weapon. We break down how non-Euclidean geometry and calibrated acoustic dampening are used to strip away your critical thinking, forcing your brain into a state of heightened suggestibility where autonomy is quietly traded for compliance.\n\nThis investigation explores the hidden sensory traps that bypass your conscious filters. You will learn how specific spatial distortions and sound-masking frequencies trigger autonomic responses that compromise your decision-making. Discover the architectural secrets that influence your daily interactions and how to recognize when your environment is being weaponized against your own free will.\n\n#SpatialManipulation #ArchitecturalGaslighting #CognitiveDrift #AcousticSubversion #BehavioralGeometry",
+      "tags": [
+        "dark psychology",
+        "human behavior",
+        "subconscious mind",
+        "cognitive bias",
+        "social influence"
+      ],
+      "duration_seconds": 649.34,
+      "youtube_video_id": "iZrk2nYf91g",
+      "youtube_url": "https://youtu.be/iZrk2nYf91g",
+      "facebook_video_id": "30633955292874180",
+      "facebook_url": "https://www.facebook.com/1527228733802665/videos/30633955292874180",
+      "publish_at": "2026-12-19T00:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T20:00:23.206403+00:00"
     }
   ],
   "activity_logs": [],

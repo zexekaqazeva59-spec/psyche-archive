@@ -708,6 +708,18 @@
       "normalized_topic": "the threshold paradox how subconscious architectural compression and spatial asymmetry hijack free will in modern labyrinths",
       "mode": "medium",
       "created_at": "2026-12-18T16:18:39.220900+00:00"
+    },
+    {
+      "topic": "The Ocular Stasis Protocol: How Calculated Unblinking Stillness Triggers Primal Cognitive Submission",
+      "normalized_topic": "the ocular stasis protocol how calculated unblinking stillness triggers primal cognitive submission",
+      "mode": "short",
+      "created_at": "2026-12-18T16:19:21.736187+00:00"
+    },
+    {
+      "topic": "The Entropy Rebound: Using Strategic Cognitive Entropy to Collapse a Manipulator's Predictability Loop",
+      "normalized_topic": "the entropy rebound using strategic cognitive entropy to collapse a manipulators predictability loop",
+      "mode": "short",
+      "created_at": "2026-12-18T16:05:45.240658+00:00"
     }
   ],
   "used_media_ids": [
@@ -1916,7 +1928,28 @@
     "7003563",
     "3122210",
     "6724217",
-    "3372907"
+    "3372907",
+    "8030980",
+    "1868000",
+    "252384",
+    "11165",
+    "7188630",
+    "5362750",
+    "8357154",
+    "7453407",
+    "4874650",
+    "4879004",
+    "9939590",
+    "5436762",
+    "96707",
+    "9937029",
+    "496918",
+    "1523106",
+    "530340",
+    "5026670",
+    "5818580",
+    "7723086",
+    "6809883"
   ],
   "videos": [
     {
@@ -5351,6 +5384,50 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T16:18:40.130808+00:00"
+    },
+    {
+      "topic": "The Ocular Stasis Protocol: How Calculated Unblinking Stillness Triggers Primal Cognitive Submission",
+      "language": "pt",
+      "mode": "short",
+      "title": "Lei #03 (Parte 3/5): O Poder Silencioso da Imobilidade Ocular",
+      "description": "O Protocolo de Estase Ocular explora a vulnerabilidade cognitiva gerada pela ausência de micro-movimentos faciais. Ao eliminar o piscar estratégico, você drena a segurança do interlocutor, forçando seu sistema límbico a uma posição de deferência involuntária e submissão silenciosa.\n\nEsta técnica desmantela a confiança alheia ao introduzir uma assimetria de poder onde o silêncio se torna uma arma de pressão psicológica. Entenda como o controle da sua própria imobilidade é o gatilho definitivo para dominar fluxos de influência em qualquer interação social complexa.\n\n#EstaseOcular #DominioSilencioso #ArquiteturaDaSubmissao #PsicologiaDeImpacto #ProtocoloDeImobilidade",
+      "tags": [
+        "Psicologia Sombria",
+        "Estase Ocular",
+        "Influência Primal",
+        "Comportamento Cognitivo"
+      ],
+      "duration_seconds": 41.04,
+      "youtube_video_id": "9yIvIplkGQM",
+      "youtube_url": "https://www.youtube.com/shorts/9yIvIplkGQM",
+      "facebook_video_id": "1478317650585122",
+      "facebook_url": "https://www.facebook.com/reel/1478317650585122",
+      "publish_at": "2026-12-18T21:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T16:19:22.287353+00:00"
+    },
+    {
+      "topic": "The Entropy Rebound: Using Strategic Cognitive Entropy to Collapse a Manipulator's Predictability Loop",
+      "language": "de",
+      "mode": "short",
+      "title": "Manipulatoren hassen dieses unvorhersehbare Chaos",
+      "description": "Die vollständige psychologische Analyse hier ansehen: https://youtu.be/EEF2AUlXVKM\n\nJeder Manipulator baut auf einem starren Berechenbarkeits-Loop auf, der deine Reaktionen im Voraus steuert. Sobald du jedoch gezielte kognitive Entropie in dieses geschlossene System einspeist, bricht die Kontrollstruktur augenblicklich zusammen.\n\nErfahre in der heutigen Analyse, wie du dieses unsichtbare Machtspiel durchbrichst und das Steuer im Verborgenen übernimmst.\n\n#EntropieRebound #KognitivesChaos #BerechenbarkeitsLoop #MentaleSouveränität #PsychologischeAbwehr",
+      "tags": [
+        "Entropie Rebound",
+        "Manipulator kontrollieren",
+        "kognitive Entropie",
+        "dunkle Psychologie Taktik"
+      ],
+      "duration_seconds": 34.75,
+      "youtube_video_id": "3Ya7qrmxyik",
+      "youtube_url": "https://www.youtube.com/shorts/3Ya7qrmxyik",
+      "facebook_video_id": "4727899740867853",
+      "facebook_url": "https://www.facebook.com/reel/4727899740867853",
+      "publish_at": "2026-12-18T21:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T16:05:46.713328+00:00"
     }
   ],
   "activity_logs": [],

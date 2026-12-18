@@ -90,6 +90,24 @@
       "publish_at_utc": "2026-12-18T21:20:00+00:00",
       "comment_text": "¿Alguna vez has sentido una ansiedad extraña al caminar por pasillos demasiado estrechos o edificios simétricos que parecen manipular tus decisiones? Síguenos para no perderte la segunda parte y descubrir cómo la geometría oculta de la ciudad controla cada uno de tus pasos.",
       "retry_count": 0
+    },
+    {
+      "id": "672ffeb57c",
+      "platform": "facebook",
+      "lang": "de",
+      "video_id": "4727899740867853",
+      "publish_at_utc": "2026-12-18T21:20:00+00:00",
+      "comment_text": "Wie gehst du bisher vor, wenn du merkst, dass jemand versucht, dich in ein berechenbares Verhaltensmuster zu drängen? Lass es mich in den Kommentaren wissen und folge Psyche Archive Deutsch, um Teil 2 nicht zu verpassen!",
+      "retry_count": 0
+    },
+    {
+      "id": "898a32144c",
+      "platform": "facebook",
+      "lang": "pt",
+      "video_id": "1478317650585122",
+      "publish_at_utc": "2026-12-18T21:25:00+00:00",
+      "comment_text": "Você já tentou manter o contato visual sem piscar durante uma conversa difícil e percebeu como a outra pessoa desvia o olhar primeiro? Deixe nos comentários sua experiência com essa técnica e siga nossa página para não perder a Parte 4 desta série!",
+      "retry_count": 0
     }
   ],
   "perm_alerted_at": {}

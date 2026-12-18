@@ -666,6 +666,12 @@
       "normalized_topic": "the mandibular pivot how a nanosecond jaw displacement betrays subconscious strategic vulnerability in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-18T10:10:40.282592+00:00"
+    },
+    {
+      "topic": "The Obsidian Pause: How Weaponizing Seven Seconds of Absolute Dead Air Destroys a Competitor's Cognitive Sovereignty",
+      "normalized_topic": "the obsidian pause how weaponizing seven seconds of absolute dead air destroys a competitors cognitive sovereignty",
+      "mode": "short",
+      "created_at": "2026-12-18T12:27:03.626681+00:00"
     }
   ],
   "used_media_ids": [
@@ -1768,7 +1774,16 @@
     "1346430",
     "7741260",
     "3638146",
-    "3164434"
+    "3164434",
+    "4344165",
+    "7704150",
+    "8085882",
+    "3733892",
+    "4629",
+    "9757563",
+    "8863513",
+    "3598951",
+    "10149235"
   ],
   "videos": [
     {
@@ -5043,6 +5058,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T10:10:41.885800+00:00"
+    },
+    {
+      "topic": "The Obsidian Pause: How Weaponizing Seven Seconds of Absolute Dead Air Destroys a Competitor's Cognitive Sovereignty",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #01 (Partie 1/5) : Le silence de sept secondes qui brise tout",
+      "description": "Découvrez comment le silence devient l'arme la plus dévastatrice dans un rapport de force. En maîtrisant la pause d'obsidienne, vous ne vous contentez pas de vous taire, vous forcez l'autre à combler le vide avec ses propres insécurités, provoquant une érosion immédiate de sa souveraineté cognitive.\n\nCette technique de manipulation sombre exploite une faille archaïque de notre psyché. Apprenez à transformer un simple silence en un gouffre insondable qui désoriente vos adversaires avant même que vous n'ayez prononcé un seul mot supplémentaire.\n\n#SilenceObsidienne #GuerrePsychologique #SouverainetéCognitive #PressionSilencieuse #MaîtriseDuVide",
+      "tags": [
+        "psychologie sombre",
+        "influence sociale",
+        "manipulation mentale",
+        "stratégie de communication"
+      ],
+      "duration_seconds": 45.72,
+      "youtube_video_id": "w2cGglW7Gvs",
+      "youtube_url": "https://www.youtube.com/shorts/w2cGglW7Gvs",
+      "facebook_video_id": "1749948073212885",
+      "facebook_url": "https://www.facebook.com/reel/1749948073212885",
+      "publish_at": "2026-12-18T17:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T12:27:04.555165+00:00"
     }
   ],
   "activity_logs": [],

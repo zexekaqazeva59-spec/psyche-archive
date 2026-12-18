@@ -684,6 +684,12 @@
       "normalized_topic": "the deadair vector how weaponized micropauses and unblinking ocular anchors hijack subconscious dominance",
       "mode": "short",
       "created_at": "2026-12-18T12:12:00.340786+00:00"
+    },
+    {
+      "topic": "The Synaptic Dissonance Gap: How Controlled Latency in Verbal Response Forces Subconscious Devaluation of a Rival's Logic",
+      "normalized_topic": "the synaptic dissonance gap how controlled latency in verbal response forces subconscious devaluation of a rivals logic",
+      "mode": "short",
+      "created_at": "2026-12-18T14:21:54.628012+00:00"
     }
   ],
   "used_media_ids": [
@@ -1818,7 +1824,17 @@
     "9573417",
     "3534637",
     "8005043",
-    "8881473"
+    "8881473",
+    "626622",
+    "5971599",
+    "10295083",
+    "7914112",
+    "7631596",
+    "11589",
+    "7715404",
+    "2635914",
+    "5357465",
+    "9220801"
   ],
   "videos": [
     {
@@ -5159,6 +5175,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T12:12:01.073260+00:00"
+    },
+    {
+      "topic": "The Synaptic Dissonance Gap: How Controlled Latency in Verbal Response Forces Subconscious Devaluation of a Rival's Logic",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #03 (Parte 3/5): El poder del silencio que anula la lógica",
+      "description": "La pausa estratégica no es solo silencio; es una herramienta de ingeniería cognitiva diseñada para colapsar la estructura lógica de tu interlocutor. Al introducir una latencia controlada antes de responder, obligas al cerebro rival a dudar de su propia afirmación, creando un vacío donde la incertidumbre se convierte en inseguridad absoluta.\n\nEsta técnica desmantela la jerarquía discursiva sin articular una sola palabra ofensiva. Al dominar el ritmo de la interacción, dejas que el peso de la expectativa aplaste la confianza de quien intenta persuadirte. Descubre cómo el silencio calculado transforma tu presencia en un muro infranqueable de autoridad psicológica.\n\n#BrechaSinaptica #LatenciaControlada #DominioCognitivo #SilencioEstrategico #ArquitecturaMental",
+      "tags": [
+        "Psicología Oscura",
+        "Manipulación",
+        "Comunicación Estratégica",
+        "Persuasión"
+      ],
+      "duration_seconds": 43.25,
+      "youtube_video_id": "yqrBUSGKaGs",
+      "youtube_url": "https://www.youtube.com/shorts/yqrBUSGKaGs",
+      "facebook_video_id": "2414688159298265",
+      "facebook_url": "https://www.facebook.com/reel/2414688159298265",
+      "publish_at": "2026-12-18T19:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T14:21:56.652756+00:00"
     }
   ],
   "activity_logs": [],

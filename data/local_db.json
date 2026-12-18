@@ -612,6 +612,12 @@
       "normalized_topic": "the obsidian pause how weaponized stillness and calculated deadair fracture a rivals neural equilibrium",
       "mode": "short",
       "created_at": "2026-12-18T04:24:10.975336+00:00"
+    },
+    {
+      "topic": "The Dead-Air Pivot: How Calculated Acoustic Voids Weaponize Silence to Hijack Authority",
+      "normalized_topic": "the deadair pivot how calculated acoustic voids weaponize silence to hijack authority",
+      "mode": "short",
+      "created_at": "2026-12-18T04:43:28.920443+00:00"
     }
   ],
   "used_media_ids": [
@@ -1603,7 +1609,19 @@
     "2196266",
     "6952834",
     "3346785",
-    "9888485"
+    "9888485",
+    "7076192",
+    "6982804",
+    "6002451",
+    "4000478",
+    "8390068",
+    "2895387",
+    "7786211",
+    "4301176",
+    "9889582",
+    "4478793",
+    "7038731",
+    "10245975"
   ],
   "videos": [
     {
@@ -4672,6 +4690,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T04:24:12.528439+00:00"
+    },
+    {
+      "topic": "The Dead-Air Pivot: How Calculated Acoustic Voids Weaponize Silence to Hijack Authority",
+      "language": "ko",
+      "mode": "short",
+      "title": "대화를 끊는 순간 완성되는 지배의 법칙 #05 (5/5부)",
+      "description": "대화 속에서 의도적으로 만들어낸 공백은 상대의 불안을 극대화하고 주도권을 빼앗는 가장 잔인한 심리적 무기입니다. 소음이 사라진 빈자리에 상대의 방어선이 무너져 내리는 치명적인 메커니즘을 해부합니다.\n\n침묵의 공백을 통제하는 자가 모든 협상과 관계를 지배합니다. 이 파괴적인 심리 법칙을 통해 타인의 무의식을 완벽하게 장악하는 방법을 확인해 보세요.\n\n#데드에어피벗 #음향공백 #침묵의권력 #전략적묵묵 #다크심리학",
+      "tags": [
+        "데드에어피벗",
+        "음향공백",
+        "침묵의권력",
+        "전략적묵묵"
+      ],
+      "duration_seconds": 40.46,
+      "youtube_video_id": "tpdeCr4Peuo",
+      "youtube_url": "https://www.youtube.com/shorts/tpdeCr4Peuo",
+      "facebook_video_id": "944115622028314",
+      "facebook_url": "https://www.facebook.com/reel/944115622028314",
+      "publish_at": "2026-12-18T09:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T04:43:30.422616+00:00"
     }
   ],
   "activity_logs": [],

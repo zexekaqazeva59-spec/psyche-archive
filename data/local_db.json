@@ -654,6 +654,12 @@
       "normalized_topic": "the prism rebound how weaponizing overcompliance instantly flips tactical coercion back on the manipulator",
       "mode": "short",
       "created_at": "2026-12-18T08:30:34.505053+00:00"
+    },
+    {
+      "topic": "The Alibi Loop: How Weaponized Hyper-Detail Weaponizes a Liar's Own Fabricated Timeline Against Them",
+      "normalized_topic": "the alibi loop how weaponized hyperdetail weaponizes a liars own fabricated timeline against them",
+      "mode": "short",
+      "created_at": "2026-12-18T08:51:42.876765+00:00"
     }
   ],
   "used_media_ids": [
@@ -1737,7 +1743,17 @@
     "2414",
     "4375672",
     "4887693",
-    "6823260"
+    "6823260",
+    "1817726",
+    "7518551",
+    "3342628",
+    "4386922",
+    "5406330",
+    "6575572",
+    "7629509",
+    "55884",
+    "6583471",
+    "2269336"
   ],
   "videos": [
     {
@@ -4967,6 +4983,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T08:30:35.315306+00:00"
+    },
+    {
+      "topic": "The Alibi Loop: How Weaponized Hyper-Detail Weaponizes a Liar's Own Fabricated Timeline Against Them",
+      "language": "ko",
+      "mode": "short",
+      "title": "거짓말쟁이가 디테일에 집착하는 이유: 완벽한 알리바이가 함정이 되는 순간",
+      "description": "전체 심층 심리 분석 영상 보기: https://youtu.be/pvSjdXuNNtI\n\n거짓말을 숨기기 위해 세밀한 정보를 덧붙이는 행위는 오히려 뇌의 인지 부하를 높여 자멸을 초래합니다. 심리학적으로 과도한 디테일은 기억의 일관성을 무너뜨리는 치명적인 패턴이 됩니다.\n\n이 영상에서는 조작된 타임라인이 어떻게 스스로를 배신하는지 분석합니다. 정교하게 설계된 거짓이 무너지는 심리적 메커니즘과 그 틈을 파고드는 방어술을 확인하십시오.\n\n#알리바이함정 #디테일의역설 #거짓말탐지심리 #인지적자멸 #심리적방어술",
+      "tags": [
+        "거짓말 심리",
+        "인지 편향",
+        "알리바이",
+        "심리 분석"
+      ],
+      "duration_seconds": 40.87,
+      "youtube_video_id": "RjrI3XL5X_0",
+      "youtube_url": "https://www.youtube.com/shorts/RjrI3XL5X_0",
+      "facebook_video_id": "1722683519561815",
+      "facebook_url": "https://www.facebook.com/reel/1722683519561815",
+      "publish_at": "2026-12-18T13:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T08:51:44.377917+00:00"
     }
   ],
   "activity_logs": [],

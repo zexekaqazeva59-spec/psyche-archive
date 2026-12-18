@@ -648,6 +648,12 @@
       "normalized_topic": "the palmar inversion how an unseen finger curl betrays absolute desperation in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-18T08:12:13.410886+00:00"
+    },
+    {
+      "topic": "The Prism Rebound: How Weaponizing Over-Compliance Instantly Flips Tactical Coercion Back on the Manipulator",
+      "normalized_topic": "the prism rebound how weaponizing overcompliance instantly flips tactical coercion back on the manipulator",
+      "mode": "short",
+      "created_at": "2026-12-18T08:30:34.505053+00:00"
     }
   ],
   "used_media_ids": [
@@ -1723,7 +1729,15 @@
     "4595444",
     "3385957",
     "834886",
-    "7070281"
+    "7070281",
+    "10453398",
+    "4914643",
+    "8859844",
+    "7823580",
+    "2414",
+    "4375672",
+    "4887693",
+    "6823260"
   ],
   "videos": [
     {
@@ -4931,6 +4945,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T08:12:14.949337+00:00"
+    },
+    {
+      "topic": "The Prism Rebound: How Weaponizing Over-Compliance Instantly Flips Tactical Coercion Back on the Manipulator",
+      "language": "ja",
+      "mode": "short",
+      "title": "「過剰な服従」は最強の武器になる。支配者の論理を自滅させる禁断の逆転術",
+      "description": "本編の完全解説はこちら： https://youtu.be/pn4obG7Ov4A\n\n他者からの強引な誘導や威圧を感じた瞬間、多くの人は反発しますが、それが相手の術中です。本稿では、あえて過剰に服従することで相手の支配欲を飽和させ、自壊させる「プリズム・リバウンド」の構造を解説します。\n\n支配者が仕掛ける認知の罠を逆手に取り、相手の主導権を根底から覆すための心理的防衛策。本編では、この逆転術を安全に実行するための具体的なステップと、失敗してはいけない境界線について徹底的に解剖します。\n\n#心理的逆転 #プリズムリバウンド #支配者の自滅 #認知の罠 #防衛心理学",
+      "tags": [
+        "心理学",
+        "マニピュレーター対策",
+        "逆転の発想",
+        "対人関係"
+      ],
+      "duration_seconds": 40.7,
+      "youtube_video_id": "m_wHS35YWIY",
+      "youtube_url": "https://www.youtube.com/shorts/m_wHS35YWIY",
+      "facebook_video_id": "4573394586211262",
+      "facebook_url": "https://www.facebook.com/reel/4573394586211262",
+      "publish_at": "2026-12-18T13:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T08:30:35.315306+00:00"
     }
   ],
   "activity_logs": [],

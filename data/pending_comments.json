@@ -1,5 +1,15 @@
 {
   "brand": "Psyche Archive",
-  "pending": [],
+  "pending": [
+    {
+      "id": "39682476af",
+      "platform": "facebook",
+      "lang": "ja",
+      "video_id": "1562435062406414",
+      "publish_at_utc": "2026-12-18T09:20:00+00:00",
+      "comment_text": "意図的な沈黙で相手のペースを完全に狂わせる「黒曜石の沈黙」、あなたは日常の交渉や人間関係で試してみたいと思いますか？次回の第5話も見逃さないよう、ぜひフォローして更新をお待ちください！",
+      "retry_count": 0
+    }
+  ],
   "perm_alerted_at": {}
 }

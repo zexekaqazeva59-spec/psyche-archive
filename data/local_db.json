@@ -606,6 +606,12 @@
       "normalized_topic": "the asymmetry slip how a microlateral lip pull betrays absolute deception in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-17T22:40:44.299089+00:00"
+    },
+    {
+      "topic": "The Obsidian Pause: How Weaponized Stillness and Calculated Dead-Air Fracture a Rival's Neural Equilibrium",
+      "normalized_topic": "the obsidian pause how weaponized stillness and calculated deadair fracture a rivals neural equilibrium",
+      "mode": "short",
+      "created_at": "2026-12-18T04:24:10.975336+00:00"
     }
   ],
   "used_media_ids": [
@@ -1588,7 +1594,16 @@
     "1177291",
     "4968242",
     "6526807",
-    "8661375"
+    "8661375",
+    "608575",
+    "6295286",
+    "6929852",
+    "5269158",
+    "458321",
+    "2196266",
+    "6952834",
+    "3346785",
+    "9888485"
   ],
   "videos": [
     {
@@ -4635,6 +4650,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-17T22:40:45.636911+00:00"
+    },
+    {
+      "topic": "The Obsidian Pause: How Weaponized Stillness and Calculated Dead-Air Fracture a Rival's Neural Equilibrium",
+      "language": "ja",
+      "mode": "short",
+      "title": "法則#04 (第4/5話)：黒曜石の沈黙が相手の思考を粉砕する「不作為の支配術」",
+      "description": "沈黙は単なる無言ではありません。相手が期待する反応を意図的に奪うことで、脳の予測プロセスを強制的に停止させ、混乱と焦燥を誘発する高度な心理操作技術です。本編では、会話の主導権を掌握し、相手の神経平衡を崩壊させる「黒曜石の沈黙」のメカニズムを解説します。\n\nこの沈黙に直面した相手は、自らの不安を埋めるために不要な情報を開示し、主導権を明け渡すことになります。なぜこの「死の空白」が最強の武器となるのか。その冷徹な論理を深層心理の観点から解体します。\n\n#沈黙の支配術 #黒曜石の空白 #思考の強制停止 #心理操作の極致 #認知の主導権",
+      "tags": [
+        "心理学",
+        "黒曜石の沈黙",
+        "マニピュレーション",
+        "沈黙の支配"
+      ],
+      "duration_seconds": 41.26,
+      "youtube_video_id": "owLm_XyG9Z0",
+      "youtube_url": "https://www.youtube.com/shorts/owLm_XyG9Z0",
+      "facebook_video_id": "1562435062406414",
+      "facebook_url": "https://www.facebook.com/reel/1562435062406414",
+      "publish_at": "2026-12-18T09:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T04:24:12.528439+00:00"
     }
   ],
   "activity_logs": [],

@@ -762,6 +762,12 @@
       "normalized_topic": "the clavicular dip how an imperceptible shoulder depression betrays absolute subconscious surrender in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-18T22:11:41.710764+00:00"
+    },
+    {
+      "topic": "The Tragus Twitch: How an Involuntary Ear-Cartilage Compression Betrays Ultimate Strategic Deception in the First Two Seconds",
+      "normalized_topic": "the tragus twitch how an involuntary earcartilage compression betrays ultimate strategic deception in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-18T22:25:49.826931+00:00"
     }
   ],
   "used_media_ids": [
@@ -5713,6 +5719,29 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T22:11:43.291100+00:00"
+    },
+    {
+      "topic": "The Tragus Twitch: How an Involuntary Ear-Cartilage Compression Betrays Ultimate Strategic Deception in the First Two Seconds",
+      "language": "ko",
+      "mode": "short",
+      "title": "단 2초의 귀 연골 압박: 거짓말을 고백하는 치명적인 미세 신호, 법칙 #01 (1/5부)",
+      "description": "인간이 전략적 거짓말을 가동하는 단 2초 동안, 뇌의 신경계는 통제 불능의 생리적 반사를 일으킵니다. 이 미세한 연골 압박 반응은 아무리 완벽한 포커페이스라도 감출 수 없는 본능의 배신입니다. 미세 표현과 무의식적 신체 반응을 통해 상대의 진짜 의도를 해체하는 치명적인 심리 법칙을 공개합니다.\n\n침묵 속에서 드러나는 무의식의 실체를 파헤치며, 상대의 방어막을 무너뜨리는 전략적 통찰을 선사합니다. 인간 행동의 가장 깊은 이면을 지배하는 다크 심리학의 첫 번째 법칙을 지금 확인해 보세요.\n\n#이주떨림 #미세표정법칙 #거짓말탐지 #무의식신호 #다크심리학",
+      "tags": [
+        "이주떨림",
+        "미세표정",
+        "거짓말탐지",
+        "다크심리학",
+        "무의식반응"
+      ],
+      "duration_seconds": 41.06,
+      "youtube_video_id": "tb2TaXY6Q8g",
+      "youtube_url": "https://www.youtube.com/shorts/tb2TaXY6Q8g",
+      "facebook_video_id": "1824432722748668",
+      "facebook_url": "https://www.facebook.com/reel/1824432722748668",
+      "publish_at": "2026-12-19T03:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T22:25:50.661058+00:00"
     }
   ],
   "activity_logs": [],

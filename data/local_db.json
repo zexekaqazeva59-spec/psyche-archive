@@ -720,6 +720,12 @@
       "normalized_topic": "the entropy rebound using strategic cognitive entropy to collapse a manipulators predictability loop",
       "mode": "short",
       "created_at": "2026-12-18T16:05:45.240658+00:00"
+    },
+    {
+      "topic": "The Inversion Pivot: How Weaponizing Over-Acknowledgment Instantly Shatters a Manipulator’s Psychological Dominance",
+      "normalized_topic": "the inversion pivot how weaponizing overacknowledgment instantly shatters a manipulators psychological dominance",
+      "mode": "short",
+      "created_at": "2026-12-18T16:24:28.796826+00:00"
     }
   ],
   "used_media_ids": [
@@ -1949,7 +1955,15 @@
     "5026670",
     "5818580",
     "7723086",
-    "6809883"
+    "6809883",
+    "5088322",
+    "7705780",
+    "2576370",
+    "1784292",
+    "5090008",
+    "7228118",
+    "3567130",
+    "205718"
   ],
   "videos": [
     {
@@ -5428,6 +5442,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T16:05:46.713328+00:00"
+    },
+    {
+      "topic": "The Inversion Pivot: How Weaponizing Over-Acknowledgment Instantly Shatters a Manipulator’s Psychological Dominance",
+      "language": "fr",
+      "mode": "short",
+      "title": "L'arme secrète : Comment briser l'emprise d'un manipulateur",
+      "description": "Regardez l'analyse psychologique complète ici : https://youtu.be/kJYaRLoCM3g\n\nDans cet épisode, nous explorons la faille fatale de la domination psychologique. Lorsque vous validez excessivement un manipulateur, vous ne lui donnez pas raison : vous l'isolez dans une boucle de rétroaction qui détruit sa propre autorité.\n\nComprendre cette dynamique permet d'inverser le rapport de force instantanément. Apprenez comment le pivot d'inversion transforme une tentative d'emprise en une implosion interne du sujet dominant sans un seul mot de confrontation.\n\n#PivotInversion #DesarmementPsychologique #StrategieSilence #ManipulationSombre #ContreDominance",
+      "tags": [
+        "psychologie sombre",
+        "influence",
+        "manipulation",
+        "biais cognitif"
+      ],
+      "duration_seconds": 40.94,
+      "youtube_video_id": "VKbh-KD0L2s",
+      "youtube_url": "https://www.youtube.com/shorts/VKbh-KD0L2s",
+      "facebook_video_id": "1167351509113801",
+      "facebook_url": "https://www.facebook.com/reel/1167351509113801",
+      "publish_at": "2026-12-18T21:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T16:24:30.122645+00:00"
     }
   ],
   "activity_logs": [],

@@ -690,6 +690,12 @@
       "normalized_topic": "the synaptic dissonance gap how controlled latency in verbal response forces subconscious devaluation of a rivals logic",
       "mode": "short",
       "created_at": "2026-12-18T14:21:54.628012+00:00"
+    },
+    {
+      "topic": "The Threshold Paradox: How Sub-Acoustic Frequency Shifts and Angular Doorway Geometry Subconsciously Impair Critical Risk Assessment",
+      "normalized_topic": "the threshold paradox how subacoustic frequency shifts and angular doorway geometry subconsciously impair critical risk assessment",
+      "mode": "medium",
+      "created_at": "2026-12-18T14:40:50.125342+00:00"
     }
   ],
   "used_media_ids": [
@@ -1834,7 +1840,28 @@
     "7715404",
     "2635914",
     "5357465",
-    "9220801"
+    "9220801",
+    "3432938",
+    "4251856",
+    "3248631",
+    "1556474",
+    "1072366",
+    "8513467",
+    "7528062",
+    "4232281",
+    "7913551",
+    "9072133",
+    "6719289",
+    "961738",
+    "2235632",
+    "4064068",
+    "2763668",
+    "2947500",
+    "2574033",
+    "3667867",
+    "4755234",
+    "2946959",
+    "1587863"
   ],
   "videos": [
     {
@@ -5197,6 +5224,30 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T14:21:56.652756+00:00"
+    },
+    {
+      "topic": "The Threshold Paradox: How Sub-Acoustic Frequency Shifts and Angular Doorway Geometry Subconsciously Impair Critical Risk Assessment",
+      "language": "de",
+      "mode": "medium",
+      "title": "Diese unsichtbare Geometrie steuert heimlich deine Angst",
+      "description": "Unsichtbare architektonische Reize und tiefe Frequenzen manipulieren unsere Bedrohungserkennung, lange bevor das Bewusstsein einschaltet. Erfahre, wie verborgene Umwelteinflüsse in alltäglichen Räumen rationale Schutzmechanismen aushebeln und das Urteilsvermögen gezielt kompromittieren.\n\nAnalysiere die präzisen psychologischen Trigger und räumlichen Anomalien, die Architektur als Waffe gegen das Nervensystem einsetzen. Lerne diese verdeckten Signale zu erkennen und bewahre dir deine kognitive Autonomie in manipulierten Umgebungen.\n\n#RaumGeometrie #SubAkustik #AngstReize #KognitiverHacks #ArchitekturFalle",
+      "tags": [
+        "dunkle psychologie",
+        "menschliches verhalten",
+        "unterbewusstsein",
+        "kognitive verzerrung",
+        "raumpsychologie",
+        "mentale kontrolle"
+      ],
+      "duration_seconds": 700.87,
+      "youtube_video_id": "EEF2AUlXVKM",
+      "youtube_url": "https://youtu.be/EEF2AUlXVKM",
+      "facebook_video_id": "1838623674063116",
+      "facebook_url": "https://www.facebook.com/1465327796669419/videos/1838623674063116",
+      "publish_at": "2026-12-18T19:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T14:40:51.388058+00:00"
     }
   ],
   "activity_logs": [],

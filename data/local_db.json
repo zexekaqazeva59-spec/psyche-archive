@@ -672,6 +672,18 @@
       "normalized_topic": "the obsidian pause how weaponizing seven seconds of absolute dead air destroys a competitors cognitive sovereignty",
       "mode": "short",
       "created_at": "2026-12-18T12:27:03.626681+00:00"
+    },
+    {
+      "topic": "The Palmar Drift: How an Involuntary Lateral Wrist Rotation Betrays Total Strategic Surrender in the First Two Seconds",
+      "normalized_topic": "the palmar drift how an involuntary lateral wrist rotation betrays total strategic surrender in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-18T12:30:40.499369+00:00"
+    },
+    {
+      "topic": "The Dead-Air Vector: How Weaponized Micro-Pauses and Unblinking Ocular Anchors Hijack Subconscious Dominance",
+      "normalized_topic": "the deadair vector how weaponized micropauses and unblinking ocular anchors hijack subconscious dominance",
+      "mode": "short",
+      "created_at": "2026-12-18T12:12:00.340786+00:00"
     }
   ],
   "used_media_ids": [
@@ -1783,7 +1795,30 @@
     "9757563",
     "8863513",
     "3598951",
-    "10149235"
+    "10149235",
+    "4352360",
+    "5460377",
+    "339344",
+    "896254",
+    "7594534",
+    "8665570",
+    "6553180",
+    "8237387",
+    "2206603",
+    "7494361",
+    "4728199",
+    "4535320",
+    "7852456",
+    "975196",
+    "10084085",
+    "1088702",
+    "1807521",
+    "8336864",
+    "427233",
+    "9573417",
+    "3534637",
+    "8005043",
+    "8881473"
   ],
   "videos": [
     {
@@ -5080,6 +5115,50 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T12:27:04.555165+00:00"
+    },
+    {
+      "topic": "The Palmar Drift: How an Involuntary Lateral Wrist Rotation Betrays Total Strategic Surrender in the First Two Seconds",
+      "language": "en",
+      "mode": "short",
+      "title": "Law #03 (Part 3/5): The Wrist Rotation That Reveals Total Surrender",
+      "description": "The Palmar Drift is a silent, involuntary micro-movement that signals an immediate collapse of your psychological defenses. In the high-stakes theater of negotiation and influence, this lateral wrist rotation acts as a biological white flag, broadcasting your total strategic surrender to any keen observer within the first two seconds of interaction.\n\nMastering the suppression of this autonomic response is the difference between maintaining dominance and becoming an open book. This installment dissects the mechanics behind the drift, teaching you how to recognize the shift in others while hardening your own non-verbal architecture against this common, subconscious betrayal.\n\n#PalmarDrift #AutonomicSurrender #StrategicBetrayal #SubconsciousLeak #NonVerbalDominance",
+      "tags": [
+        "dark psychology",
+        "body language",
+        "social influence",
+        "micro-expressions"
+      ],
+      "duration_seconds": 40.85,
+      "youtube_video_id": "9sndZ2Q7fI4",
+      "youtube_url": "https://www.youtube.com/shorts/9sndZ2Q7fI4",
+      "facebook_video_id": "30063604776578035",
+      "facebook_url": "https://www.facebook.com/reel/30063604776578035",
+      "publish_at": "2026-12-18T17:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T12:30:41.881768+00:00"
+    },
+    {
+      "topic": "The Dead-Air Vector: How Weaponized Micro-Pauses and Unblinking Ocular Anchors Hijack Subconscious Dominance",
+      "language": "de",
+      "mode": "short",
+      "title": "Gesetz #03 (Teil 3/5): Die Waffe des kontrollierten Schweigens",
+      "description": "Erfahre, wie gezielte Mikro-Pausen und starre visuelle Anker das Unterbewusstsein deines Gegenübers in eine defensive Starre versetzen. Diese subtile Technik der dunklen Psychologie hebelt soziale Erwartungen aus und erzwingt eine emotionale Unterwerfung, ohne dass ein einziges Wort fallen muss.\n\nIn dieser Analyse sezieren wir den Dead-Air-Vektor – ein präzises Werkzeug, um Dominanz in jedem Gespräch zu etablieren. Wer die Stille kontrolliert, kontrolliert die Realität des anderen. Bereite dich vor, denn im nächsten Teil entlarven wir den Mechanismus, der diese Falle sofort wieder zuschnappen lässt.\n\n#StilleDominanz #DeadAirVektor #PsychologischeStille #UnbewussteMacht #MentaleDominanz",
+      "tags": [
+        "Dunkle Psychologie",
+        "Körpersprache",
+        "Manipulation",
+        "Soziale Dynamik"
+      ],
+      "duration_seconds": 48.96,
+      "youtube_video_id": "yRtayU9JW5U",
+      "youtube_url": "https://www.youtube.com/shorts/yRtayU9JW5U",
+      "facebook_video_id": "1105525419169026",
+      "facebook_url": "https://www.facebook.com/reel/1105525419169026",
+      "publish_at": "2026-12-18T17:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T12:12:01.073260+00:00"
     }
   ],
   "activity_logs": [],

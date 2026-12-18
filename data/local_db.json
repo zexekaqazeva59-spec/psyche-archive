@@ -636,6 +636,12 @@
       "normalized_topic": "the jugular pulse index how a submillimeter carotid throbbing rate betrays absolute deception in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-18T07:39:16.147647+00:00"
+    },
+    {
+      "topic": "The Cartographer's Tremor: How an Imperceptible Lateral Jaw Shift Betrays Absolute Strategic Surrender in the First Two Seconds",
+      "normalized_topic": "the cartographers tremor how an imperceptible lateral jaw shift betrays absolute strategic surrender in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-18T07:52:21.313742+00:00"
     }
   ],
   "used_media_ids": [
@@ -1695,7 +1701,17 @@
     "2000785",
     "7505208",
     "9888486",
-    "10274718"
+    "10274718",
+    "1790007",
+    "1049401",
+    "7519943",
+    "2179337",
+    "7704148",
+    "7719063",
+    "2168170",
+    "7057873",
+    "7025229",
+    "2395766"
   ],
   "videos": [
     {
@@ -4858,6 +4874,29 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T07:39:17.425631+00:00"
+    },
+    {
+      "topic": "The Cartographer's Tremor: How an Imperceptible Lateral Jaw Shift Betrays Absolute Strategic Surrender in the First Two Seconds",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #01 (Partie 1/5) : Le tic secret de la soumission",
+      "description": "Plongez dans les mécanismes obscurs de la psychologie comportementale avec cette première loi fondamentale de l'influence stratégique. Nous décortiquons comment un infime mouvement latéral de la mâchoire trahit une capitulation mentale instantanée bien avant que la parole ne soit prononcée.\n\nCe premier épisode de notre série exclusive explore les micro-signaux involontaires qui réduisent à néant vos positions de pouvoir dans les interactions tactiques. Apprenez à décoder l'inaperçu pour anticiper la chute de vos adversaires avant qu'ils ne réalisent leur propre défaite.\n\n#TremblementCartographe #RedditionSubconsciente #MicroSignalMaximal #TactiqueOmbre #SymphonieSilencieuse",
+      "tags": [
+        "psychologie sombre",
+        "langage corporel",
+        "micro expression",
+        "soumission inconsciente",
+        "manipulation mentale"
+      ],
+      "duration_seconds": 38.5,
+      "youtube_video_id": "2BhfhuRhbWw",
+      "youtube_url": "https://www.youtube.com/shorts/2BhfhuRhbWw",
+      "facebook_video_id": "1059550793853960",
+      "facebook_url": "https://www.facebook.com/reel/1059550793853960",
+      "publish_at": "2026-12-18T12:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T07:52:22.522121+00:00"
     }
   ],
   "activity_logs": [],

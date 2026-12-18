@@ -702,6 +702,12 @@
       "normalized_topic": "the panoptic drift how acoustic geometry and ambient frequency hijack subconscious memory formation in enclosed spaces",
       "mode": "medium",
       "created_at": "2026-12-18T14:57:14.652759+00:00"
+    },
+    {
+      "topic": "The Threshold Paradox: How Subconscious Architectural Compression and Spatial Asymmetry Hijack Free Will in Modern Labyrinths",
+      "normalized_topic": "the threshold paradox how subconscious architectural compression and spatial asymmetry hijack free will in modern labyrinths",
+      "mode": "medium",
+      "created_at": "2026-12-18T16:18:39.220900+00:00"
     }
   ],
   "used_media_ids": [
@@ -1887,7 +1893,30 @@
     "4907935",
     "8072864",
     "5118010",
-    "5122792"
+    "5122792",
+    "1497436",
+    "3592117",
+    "2609027",
+    "1243106",
+    "4683214",
+    "7646580",
+    "663437",
+    "2789803",
+    "2186349",
+    "1738043",
+    "2408490",
+    "2726595",
+    "854149",
+    "4314035",
+    "2058380",
+    "8529554",
+    "791864",
+    "6974077",
+    "6891727",
+    "7003563",
+    "3122210",
+    "6724217",
+    "3372907"
   ],
   "videos": [
     {
@@ -5297,6 +5326,31 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-18T14:57:16.559832+00:00"
+    },
+    {
+      "topic": "The Threshold Paradox: How Subconscious Architectural Compression and Spatial Asymmetry Hijack Free Will in Modern Labyrinths",
+      "language": "es",
+      "mode": "medium",
+      "title": "Arquitectura Oscura: Cómo los espacios controlan tu mente",
+      "description": "Alguna vez te has preguntado por qué sientes ansiedad en ciertos edificios o por qué cambias de opinión al cruzar una puerta? No es una simple coincidencia; tu cerebro está siendo manipulado físicamente por la compresión arquitectónica y la asimetría espacial. Este documental revela cómo los diseñadores utilizan geometrías invisibles para guiar tus pasos, limitar tu capacidad de decisión y dirigir tu comportamiento subconsciente sin que te des cuenta de que has perdido tu libre albedrío.\n\nDesvelamos los patrones de diseño ocultos que activan la Paradoja del Umbral, un fenómeno psicológico donde el entorno obliga a tu mente a entrar en un estado de sumisión. Desde pasillos estrechos que inducen respuestas de lucha o huida hasta ángulos desorientadores que erosionan tu confianza, aprenderás a identificar estas trampas ambientales. Deja de ser un ocupante pasivo en tu propia vida y empieza a decodificar los disparadores del entorno que dictan tus elecciones diarias.\n\n#ArquitecturaDeControl #ParadojaDelUmbral #IngenieriaSubconsciente #ManipulacionEspacial #GeometriaDelEngaño",
+      "tags": [
+        "psicología oscura",
+        "comportamiento humano",
+        "mente subconsciente",
+        "sesgos cognitivos",
+        "influencia social",
+        "arquitectura hostil",
+        "control mental"
+      ],
+      "duration_seconds": 704.69,
+      "youtube_video_id": "LdaV0xaPnJo",
+      "youtube_url": "https://youtu.be/LdaV0xaPnJo",
+      "facebook_video_id": "1923196782427143",
+      "facebook_url": "https://www.facebook.com/1425273207345109/videos/1923196782427143",
+      "publish_at": "2026-12-18T21:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-18T16:18:40.130808+00:00"
     }
   ],
   "activity_logs": [],

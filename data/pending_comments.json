@@ -72,6 +72,24 @@
       "publish_at_utc": "2026-12-18T19:35:00+00:00",
       "comment_text": "Avez-vous déjà eu l'impression étrange que certains espaces modifient instantanément vos souvenirs et votre état d'esprit ? Dites-le-nous en commentaire et abonnez-vous pour ne pas rater la suite de notre enquête sur l'architecture invisible.",
       "retry_count": 0
+    },
+    {
+      "id": "00e5f7bd53",
+      "platform": "youtube",
+      "lang": "es",
+      "video_id": "LdaV0xaPnJo",
+      "publish_at_utc": "2026-12-18T21:20:00+00:00",
+      "comment_text": "¿Te has dado cuenta de cómo los pasillos estrechos y la compresión espacial manipulan tus decisiones sin que lo notes? Cuéntame en los comentarios cuál de estas señales psicológicas te sorprendió más.\n\nhttps://www.youtube.com/playlist?list=PLaT14PzBNEp8",
+      "retry_count": 0
+    },
+    {
+      "id": "24676ed2d3",
+      "platform": "facebook",
+      "lang": "es",
+      "video_id": "1923196782427143",
+      "publish_at_utc": "2026-12-18T21:20:00+00:00",
+      "comment_text": "¿Alguna vez has sentido una ansiedad extraña al caminar por pasillos demasiado estrechos o edificios simétricos que parecen manipular tus decisiones? Síguenos para no perderte la segunda parte y descubrir cómo la geometría oculta de la ciudad controla cada uno de tus pasos.",
+      "retry_count": 0
     }
   ],
   "perm_alerted_at": {}

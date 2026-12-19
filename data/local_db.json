@@ -816,6 +816,12 @@
       "normalized_topic": "the zenith reversal how weaponizing absolute hypercompliance induces immediate cognitive panic in a manipulator",
       "mode": "short",
       "created_at": "2026-12-19T08:17:40.097631+00:00"
+    },
+    {
+      "topic": "The Null-Vector Pivot: How Weaponized Radical Concession Overloads a Manipulator's Subconscious Expectation Matrix and Instantly Reverses Power Dynamics",
+      "normalized_topic": "the nullvector pivot how weaponized radical concession overloads a manipulators subconscious expectation matrix and instantly reverses power dynamics",
+      "mode": "short",
+      "created_at": "2026-12-19T08:44:20.033510+00:00"
     }
   ],
   "used_media_ids": [
@@ -2242,7 +2248,19 @@
     "8594719",
     "pixabay_vid_6877",
     "7749766",
-    "pixabay_vid_192933"
+    "pixabay_vid_192933",
+    "7024245",
+    "pixabay_vid_27726",
+    "5630022",
+    "pixabay_vid_12543",
+    "4994940",
+    "pixabay_vid_385648",
+    "3309124",
+    "pixabay_vid_86795",
+    "5374568",
+    "pixabay_vid_341638",
+    "10012591",
+    "pixabay_vid_6436"
   ],
   "videos": [
     {
@@ -6105,6 +6123,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T08:17:41.471291+00:00"
+    },
+    {
+      "topic": "The Null-Vector Pivot: How Weaponized Radical Concession Overloads a Manipulator's Subconscious Expectation Matrix and Instantly Reverses Power Dynamics",
+      "language": "ko",
+      "mode": "short",
+      "title": "상대방의 공격을 완벽하게 허무로 만드는 역발상 심리 기술",
+      "description": "전체 심층 심리 분석 영상 보기: https://youtu.be/rqx6azqOwdQ\n\n상대방이 판 함정에 스스로 걸려들게 만드는 가장 치밀하고 은밀한 심리적 반격 기술을 파헤칩니다. 거칠게 밀어붙이는 상대의 기대치를 정면으로 무력화시키는 제로섬의 법칙을 다룹니다.\n\n오늘의 본편 영상에서는 이 역습 메커니즘이 어떻게 무의식의 주도권을 완전히 뒤집어버리는지 그 실전 사례를 심층 분석합니다.\n\n#심리역습 #다크심리학 #무의식조작 #Shorts #관계의기술",
+      "tags": [
+        "심리역습",
+        "다크심리학",
+        "무의식조작",
+        "관계의기술"
+      ],
+      "duration_seconds": 28.56,
+      "youtube_video_id": "N-LuE0PytF8",
+      "youtube_url": "https://www.youtube.com/shorts/N-LuE0PytF8",
+      "facebook_video_id": "1075266385578173",
+      "facebook_url": "https://www.facebook.com/reel/1075266385578173",
+      "publish_at": "2026-12-19T13:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T08:44:21.304578+00:00"
     }
   ],
   "activity_logs": [],

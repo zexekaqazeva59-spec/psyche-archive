@@ -556,7 +556,7 @@
           "#ConductaHumana"
         ]
       ],
-      "series_counter": 1,
+      "series_counter": 5,
       "series_theme": "Las 5 Leyes Silenciosas de la Persuasión Oscura",
       "daily_long_videos": {
         "2026-12-14": {
@@ -592,13 +592,13 @@
       },
       "slot_status": {
         "short_2": {
-          "date_bdt": "2026-12-20",
+          "date_bdt": "2026-12-19",
           "mode": "short",
-          "title": "Ley #05 (Parte 5/5): Imagina congelar el tiempo para doblar mentes",
-          "publish_utc": "2026-12-19T19:20:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/bar54IRXD2U",
+          "title": "Ley #03 (Parte 3/5): El poder del silencio que anula la lógica",
+          "publish_utc": "2026-12-18T19:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/yqrBUSGKaGs",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1903329344154306",
+          "facebook_url": "https://www.facebook.com/reel/2414688159298265",
           "facebook_status": "scheduled"
         },
         "long": {
@@ -632,7 +632,7 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 3,
+      "hook_angle_idx": 2,
       "short_publish_history": [
         "2026-12-19T00:20:00+00:00",
         "2026-12-19T12:50:00+00:00",

@@ -768,7 +768,7 @@
           "#UnbewussteSignale"
         ]
       ],
-      "series_counter": 5,
+      "series_counter": 4,
       "series_theme": "Die 5 stillen Gesetze der dunklen Überzeugung",
       "daily_long_videos": {
         "2026-12-18": {
@@ -794,13 +794,13 @@
       },
       "slot_status": {
         "short_1": {
-          "date_bdt": "2026-12-19",
+          "date_bdt": "2026-12-18",
           "mode": "short",
-          "title": "Gesetz #04 (Teil 4/5): Der 2-Sekunden-Zuckler",
-          "publish_utc": "2026-12-19T12:20:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/PtL_7PonySk",
+          "title": "Gesetz #02: Der Verrat in deinem Puls – Dein Körper lügt nie",
+          "publish_utc": "2026-12-18T12:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/y82IYzs9s38",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1909701473360711",
+          "facebook_url": "https://www.facebook.com/reel/1968364280794478",
           "facebook_status": "scheduled"
         },
         "short_2": {
@@ -854,7 +854,8 @@
         "The Cartographer's Tremor: How an Imperceptible Lateral Jaw Shift Betrays Absolute Strategic Surrender in the First Two Seconds",
         "The Obsidian Pause: How Weaponizing Seven Seconds of Absolute Dead Air Destroys a Competitor's Cognitive Sovereignty",
         "The Panoptic Drift: How Acoustic Geometry and Ambient Frequency Hijack Subconscious Memory Formation in Enclosed Spaces",
-        "The Inversion Pivot: How Weaponizing Over-Acknowledgment Instantly Shatters a Manipulator’s Psychological Dominance"
+        "The Inversion Pivot: How Weaponizing Over-Acknowledgment Instantly Shatters a Manipulator’s Psychological Dominance",
+        "The Submalar Quiver: How an Imperceptible Cheek Muscle Twitch Betrays Absolute Subconscious Surrender in the First Two Seconds"
       ],
       "script_hashes": [
         "0dfa3e06f729c23523407897ca5b5ce237f1f72a2363216b2aa3f0607a5e6b84",
@@ -870,7 +871,8 @@
         "6799cf2e58fe3f63fcdb39fb89ae002743ec375762d366de5c8510a294f89ec5",
         "3b40c5ca20137e0d7f8b9e55a330f15c0edf7bb8aaf8426829c220dafc7e34ab",
         "6d1d18fab17ff769f858c191f38655207e97d61795237e55ad7e40e1462c20a2",
-        "cebe37c143a9c9902410094b70d9ed3fcbc7dc657cf01591158206c05f3a707f"
+        "cebe37c143a9c9902410094b70d9ed3fcbc7dc657cf01591158206c05f3a707f",
+        "d0b9c99dcd91ab59f0d4803c3ff99557a3d6d4f203fd9a7ee275bb792c30fb26"
       ],
       "titles": [
         "Loi #05 (Partie 5/5) : Le Null Echo pour briser un manipulateur",
@@ -886,7 +888,8 @@
         "Loi #01 (Partie 1/5) : Le tic secret de la soumission",
         "Loi #01 (Partie 1/5) : Le silence de sept secondes qui brise tout",
         "Ces pièces modifient votre cerveau à votre insu : L'architecture occu…",
-        "L'arme secrète : Comment briser l'emprise d'un manipulateur"
+        "L'arme secrète : Comment briser l'emprise d'un manipulateur",
+        "Loi #01 (Partie 1/5) : Le tressaillement submalar"
       ],
       "description_sigs": [
         "découvrez la puissance du null echo une technique de contre manipulation qui consiste à refléter exactement la cadence verbale d un agresseur pour saturer son système cognitif en mimant ses silences et ses accélérations avec précision vous provoquez une dissonance interne qui brise son assurance et le pousse à l erreur ce mécanisme de défense transforme votre passivité en une arme redoutable força",
@@ -902,7 +905,8 @@
         "plongez dans les mécanismes obscurs de la psychologie comportementale avec cette première loi fondamentale de l influence stratégique nous décortiquons comment un infime mouvement latéral de la mâchoire trahit une capitulation mentale instantanée bien avant que la parole ne soit prononcée ce premier épisode de notre série exclusive explore les micro signaux involontaires qui réduisent à néant vos ",
         "découvrez comment le silence devient l arme la plus dévastatrice dans un rapport de force en maîtrisant la pause d obsidienne vous ne vous contentez pas de vous taire vous forcez l autre à combler le vide avec ses propres insécurités provoquant une érosion immédiate de sa souveraineté cognitive cette technique de manipulation sombre exploite une faille archaïque de notre psyché apprenez à transfor",
         "entrez dans l architecture invisible conçue pour réécrire silencieusement votre passé la plupart des gens pensent que leurs souvenirs leur appartiennent pourtant certaines acoustiques structurelles et fréquences basses peuvent altérer systématiquement l encodage de vos expériences dans votre subconscient découvrez les leviers environnementaux cachés qui manipulent vos prises de décision et déforme",
-        "dans cet épisode nous explorons la faille fatale de la domination psychologique lorsque vous validez excessivement un manipulateur vous ne lui donnez pas raison vous l isolez dans une boucle de rétroaction qui détruit sa propre autorité comprendre cette dynamique permet d inverser le rapport de force instantanément apprenez comment le pivot d inversion transforme une tentative d emprise en une imp"
+        "dans cet épisode nous explorons la faille fatale de la domination psychologique lorsque vous validez excessivement un manipulateur vous ne lui donnez pas raison vous l isolez dans une boucle de rétroaction qui détruit sa propre autorité comprendre cette dynamique permet d inverser le rapport de force instantanément apprenez comment le pivot d inversion transforme une tentative d emprise en une imp",
+        "explorez les mécanismes les plus secrets de la psychologie sombre à travers l analyse millimétrique du premier contact visuel ce premier volet décrypte la faille nerveuse inconsciente qui expose instantanément la soumission absolue avant même qu une seule parole ne soit prononcée plongez dans l archive de l inconscient pour décoder les signaux que votre propre corps trahit malgré vous et apprenez "
       ],
       "hashtag_sets": [
         [
@@ -1002,9 +1006,16 @@
           "#StrategieSilence",
           "#ManipulationSombre",
           "#ContreDominance"
+        ],
+        [
+          "#TressaillementSubmalar",
+          "#MicroExpression",
+          "#SoumissionInconsciente",
+          "#PsychologieSombre",
+          "#LangageCorporel"
         ]
       ],
-      "series_counter": 1,
+      "series_counter": 2,
       "series_theme": "Les 5 lois silencieuses de la persuasion sombre",
       "daily_long_videos": {
         "2026-12-18": {
@@ -1040,13 +1051,13 @@
           "facebook_status": "scheduled"
         },
         "short_1": {
-          "date_bdt": "2026-12-15",
+          "date_bdt": "2026-12-19",
           "mode": "short",
-          "title": "Fracture Pupillaire : Loi #04 (Partie 4/5)",
-          "publish_utc": "2026-12-15T12:35:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/ywiyOMYH9DY",
+          "title": "Loi #01 (Partie 1/5) : Le tressaillement submalar",
+          "publish_utc": "2026-12-19T12:35:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/dxLbBNVbVOI",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1865808968093772",
+          "facebook_url": "https://www.facebook.com/reel/1755730736065180",
           "facebook_status": "scheduled"
         },
         "short_3": {
@@ -1069,7 +1080,11 @@
           "facebook_url": "https://www.facebook.com/1524989150697375/videos/1717456966660568",
           "facebook_status": "scheduled"
         }
-      }
+      },
+      "hook_angle_idx": 1,
+      "short_publish_history": [
+        "2026-12-19T12:35:00+00:00"
+      ]
     },
     "pt": {
       "topics": [
@@ -1742,13 +1757,13 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-17",
-          "mode": "deep_dive",
-          "title": "無言の空間が意思を書き換える…知られざる建築洗脳の恐怖",
-          "publish_utc": "2026-12-17T11:20:00+00:00",
-          "youtube_url": "https://youtu.be/DLnIebOvFnQ",
+          "date_bdt": "2026-12-19",
+          "mode": "medium",
+          "title": "あなたの記憶は書き換えられている？巧妙な心理操作の罠",
+          "publish_utc": "2026-12-19T11:20:00+00:00",
+          "youtube_url": "https://youtu.be/aI1M5w_2LFA",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1512422405285526/videos/1692782732226461",
+          "facebook_url": "https://www.facebook.com/1512422405285526/videos/1241708071928449",
           "facebook_status": "scheduled"
         },
         "short_3": {
@@ -1772,7 +1787,7 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 2,
+      "hook_angle_idx": 3,
       "short_publish_history": [
         "2026-12-19T03:20:00+00:00",
         "2026-12-19T09:20:00+00:00"

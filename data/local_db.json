@@ -798,6 +798,12 @@
       "normalized_topic": "the palpebral flutter how an involuntary eyelid contraction betrays complete strategic surrender in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-19T07:27:54.451391+00:00"
+    },
+    {
+      "topic": "The Submalar Quiver: How an Imperceptible Cheek Muscle Twitch Betrays Absolute Subconscious Surrender in the First Two Seconds",
+      "normalized_topic": "the submalar quiver how an imperceptible cheek muscle twitch betrays absolute subconscious surrender in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-19T07:41:56.408765+00:00"
     }
   ],
   "used_media_ids": [
@@ -2193,7 +2199,17 @@
     "2448432",
     "pixabay_vid_84530",
     "6778953",
-    "pixabay_vid_170591"
+    "pixabay_vid_170591",
+    "pixabay_vid_5154",
+    "2942469",
+    "pixabay_vid_327458",
+    "4212789",
+    "pixabay_vid_212000",
+    "4907490",
+    "pixabay_vid_165042",
+    "4106766",
+    "pixabay_vid_136740",
+    "9348003"
   ],
   "videos": [
     {
@@ -5990,6 +6006,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T07:27:55.427798+00:00"
+    },
+    {
+      "topic": "The Submalar Quiver: How an Imperceptible Cheek Muscle Twitch Betrays Absolute Subconscious Surrender in the First Two Seconds",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #01 (Partie 1/5) : Le tressaillement submalar",
+      "description": "Explorez les mécanismes les plus secrets de la psychologie sombre à travers l'analyse millimétrique du premier contact visuel. Ce premier volet décrypte la faille nerveuse inconsciente qui expose instantanément la soumission absolue avant même qu'une seule parole ne soit prononcée.\n\nPlongez dans l'archive de l'inconscient pour décoder les signaux que votre propre corps trahit malgré vous, et apprenez à identifier ces micro-réactions qui dictent les rapports de force cachés dans chaque interaction sociale.\n\n#TressaillementSubmalar #MicroExpression #SoumissionInconsciente #Shorts #PsychologieSombre",
+      "tags": [
+        "tressaillement submalar",
+        "micro expression",
+        "soumission inconsciente",
+        "psychologie sombre"
+      ],
+      "duration_seconds": 30.12,
+      "youtube_video_id": "dxLbBNVbVOI",
+      "youtube_url": "https://www.youtube.com/shorts/dxLbBNVbVOI",
+      "facebook_video_id": "1755730736065180",
+      "facebook_url": "https://www.facebook.com/reel/1755730736065180",
+      "publish_at": "2026-12-19T12:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T07:41:57.867805+00:00"
     }
   ],
   "activity_logs": [],

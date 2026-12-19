@@ -780,6 +780,12 @@
       "normalized_topic": "the latency axis how weaponized temporal drift and calculated ocular anchoring disarm subconscious resistance",
       "mode": "short",
       "created_at": "2026-12-19T04:41:35.716698+00:00"
+    },
+    {
+      "topic": "The Apathy Protocol: How Calculated Acoustic Voids and Retrograde Gear Mechanics Exploit Subconscious Fatigue to Induce Total Cognitive Surrender",
+      "normalized_topic": "the apathy protocol how calculated acoustic voids and retrograde gear mechanics exploit subconscious fatigue to induce total cognitive surrender",
+      "mode": "medium",
+      "created_at": "2026-12-19T07:25:23.150635+00:00"
     }
   ],
   "used_media_ids": [
@@ -2123,7 +2129,26 @@
     "1763768",
     "pixabay_vid_309196",
     "8169745",
-    "pixabay_vid_3611"
+    "pixabay_vid_3611",
+    "pixabay_vid_86343",
+    "2821775",
+    "pixabay_vid_107138",
+    "63211",
+    "pixabay_vid_212001",
+    "10127900",
+    "pixabay_vid_17104",
+    "8594725",
+    "pixabay_vid_140151",
+    "8392121",
+    "pixabay_vid_170065",
+    "pixabay_vid_43749",
+    "pixabay_vid_199294",
+    "pixabay_vid_224484",
+    "pixabay_vid_106622",
+    "678447",
+    "pixabay_vid_266428",
+    "3043042",
+    "pixabay_vid_210824"
   ],
   "videos": [
     {
@@ -5848,6 +5873,31 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T04:41:37.149950+00:00"
+    },
+    {
+      "topic": "The Apathy Protocol: How Calculated Acoustic Voids and Retrograde Gear Mechanics Exploit Subconscious Fatigue to Induce Total Cognitive Surrender",
+      "language": "ko",
+      "mode": "medium",
+      "title": "당신의 자유의지를 순식간에 마비시키는 무서운 소리의 정체",
+      "description": "모든 소음이 사라진 기묘한 방에 들어서는 순간, 뇌는 극심한 혼란에 빠지며 스스로 생각하는 힘을 잃어버리기 시작합니다. 본 영상에서는 인간의 인지 방어막을 무너뜨리고 멘탈을 순식간에 무력화하는 소음 차단과 환경 설계의 숨겨진 심리 법칙을 심층적으로 파헤칩니다.\n\n무의식적인 통제가 이루어지는 순간 방어 기제가 어떻게 무너지며, 외부 자극이 차단된 공간에서 인간이 어떻게 절대적 순종 상태에 빠져드는지 그 충격적인 진실을 확인해 보세요.\n\n#감각차단 #인지피로 #무의식조종 #다크심리학 #심리학",
+      "tags": [
+        "다크심리학",
+        "인간행동",
+        "무의식",
+        "인지적오류",
+        "심리조종",
+        "환경심리",
+        "멘탈붕괴"
+      ],
+      "duration_seconds": 739.73,
+      "youtube_video_id": "rqx6azqOwdQ",
+      "youtube_url": "https://youtu.be/rqx6azqOwdQ",
+      "facebook_video_id": "3090593644618898",
+      "facebook_url": "https://www.facebook.com/1406745069199190/videos/3090593644618898",
+      "publish_at": "2026-12-19T11:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T07:25:23.923165+00:00"
     }
   ],
   "activity_logs": [],

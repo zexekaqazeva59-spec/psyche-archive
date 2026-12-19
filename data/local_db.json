@@ -930,6 +930,12 @@
       "normalized_topic": "the masseter lock how an invisible mandibular tension surge betrays absolute strategic capitulation in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-19T22:11:01.329131+00:00"
+    },
+    {
+      "topic": "The Nasolabial Collapse: How an Invisible Facial Crease Betrays Complete Subconscious Capitulation in the First Two Seconds",
+      "normalized_topic": "the nasolabial collapse how an invisible facial crease betrays complete subconscious capitulation in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-19T22:27:47.643362+00:00"
     }
   ],
   "used_media_ids": [
@@ -2696,7 +2702,12 @@
     "pixabay_vid_385632",
     "pixabay_vid_236633",
     "pixabay_vid_364249",
-    "pixabay_vid_55405"
+    "pixabay_vid_55405",
+    "pixabay_vid_210207",
+    "pixabay_vid_91088",
+    "pixabay_vid_2394",
+    "pixabay_vid_27803",
+    "pixabay_vid_136915"
   ],
   "videos": [
     {
@@ -6988,6 +6999,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T22:11:02.915408+00:00"
+    },
+    {
+      "topic": "The Nasolabial Collapse: How an Invisible Facial Crease Betrays Complete Subconscious Capitulation in the First Two Seconds",
+      "language": "ko",
+      "mode": "short",
+      "title": "법칙 #03 (3/5부): 당신의 패배를 알리는 2초의 균열, 팔자주름의 배신",
+      "description": "사람의 감정은 숨길 수 있어도, 뇌가 보내는 무의식적 신호는 완벽하게 통제할 수 없습니다. 특히 대화의 시작 2초 동안 입가 주변에서 발생하는 미세한 근육의 이완은 상대에게 당신의 심리적 주도권을 완전히 넘겨주었다는 치명적인 증거가 됩니다.\n\n이 영상에서는 팔자주름이라 불리는 비순구의 미세한 변화가 어떻게 당신의 서열을 규정하고, 상대방에게 완전한 복종을 의미하는지 파헤칩니다. 거울 속에 숨겨진 당신의 무의식적 항복 신호를 읽어내고, 반대로 상대의 심리를 제압하는 심리적 방어 기제를 지금 바로 확인하십시오.\n\n#미세표정 #비순구심리학 #무의식적항복 #Shorts #다크심리학",
+      "tags": [
+        "심리 지배",
+        "무의식",
+        "비언어적 단서",
+        "사회적 영향력"
+      ],
+      "duration_seconds": 44.86,
+      "youtube_video_id": "RvOHhPyUjBQ",
+      "youtube_url": "https://www.youtube.com/shorts/RvOHhPyUjBQ",
+      "facebook_video_id": "2051518698848210",
+      "facebook_url": "https://www.facebook.com/reel/2051518698848210",
+      "publish_at": "2026-12-20T03:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T22:27:49.160705+00:00"
     }
   ],
   "activity_logs": [],

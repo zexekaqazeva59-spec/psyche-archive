@@ -804,6 +804,12 @@
       "normalized_topic": "the submalar quiver how an imperceptible cheek muscle twitch betrays absolute subconscious surrender in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-19T07:41:56.408765+00:00"
+    },
+    {
+      "topic": "The Jugular Tense: How an Unseen Neck Tendon Micro-Contraction Betrays Total Subconscious Subjugation in the First Two Seconds",
+      "normalized_topic": "the jugular tense how an unseen neck tendon microcontraction betrays total subconscious subjugation in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-19T07:52:08.859814+00:00"
     }
   ],
   "used_media_ids": [
@@ -2209,7 +2215,18 @@
     "pixabay_vid_165042",
     "4106766",
     "pixabay_vid_136740",
-    "9348003"
+    "9348003",
+    "1006628",
+    "pixabay_vid_85358",
+    "6873000",
+    "pixabay_vid_6044",
+    "453987",
+    "pixabay_vid_144961",
+    "7380263",
+    "pixabay_vid_14507",
+    "2998780",
+    "pixabay_vid_16160",
+    "10073067"
   ],
   "videos": [
     {
@@ -6028,6 +6045,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T07:41:57.867805+00:00"
+    },
+    {
+      "topic": "The Jugular Tense: How an Unseen Neck Tendon Micro-Contraction Betrays Total Subconscious Subjugation in the First Two Seconds",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #04 (Parte 4/5): El tendón que revela tu sumisión total",
+      "description": "El control mental no comienza con palabras, sino con micro-contracciones invisibles que el ojo humano suele ignorar. En esta cuarta entrega de nuestra serie, diseccionamos cómo la tensión del cuello actúa como un delator biológico de la subordinación instantánea ante figuras de poder.\n\nAprenderás a identificar el 'punto de quiebre' donde la voluntad se doblega antes de emitir una sola respuesta verbal. Descubre por qué tu biología te traiciona en los primeros dos segundos de cualquier interacción social de alto impacto.\n\n#PsicologiaOscura #LenguajeCorporal #TensionYugular #Shorts #Manipulacion",
+      "tags": [
+        "psicología oscura",
+        "lenguaje corporal",
+        "microexpresiones",
+        "persuasión"
+      ],
+      "duration_seconds": 41.21,
+      "youtube_video_id": "jSTyzI62yP8",
+      "youtube_url": "https://www.youtube.com/shorts/jSTyzI62yP8",
+      "facebook_video_id": "1020301461147633",
+      "facebook_url": "https://www.facebook.com/reel/1020301461147633",
+      "publish_at": "2026-12-19T12:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T07:52:10.047985+00:00"
     }
   ],
   "activity_logs": [],

@@ -10,17 +10,17 @@ from engine.config import CHANNELS, FORMAT_SPECS, logger, resolve_font_for_langu
 
 
 class VideoComposer:
-    def _ken_burns_expr(self, motion_idx: int, frames: int, w: int, h: int) -> str:
+    def _ken_burns_expr(self, motion_idx: int, frames: int, w: int, h: int, fps: int = 30) -> str:
         """4 distinct smooth Ken Burns motions to avoid static slides."""
         m = motion_idx % 4
         if m == 0:  # Slow zoom in center
-            return f"zoompan=z='min(zoom+0.0009,1.16)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps=30"
+            return f"zoompan=z='min(zoom+0.0009,1.16)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps={fps}"
         if m == 1:  # Slow zoom out
-            return f"zoompan=z='if(lte(zoom,1.0),1.15,max(1.001,zoom-0.0009))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps=30"
+            return f"zoompan=z='if(lte(zoom,1.0),1.15,max(1.001,zoom-0.0009))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps={fps}"
         if m == 2:  # Gentle pan left-to-right
-            return f"zoompan=z='1.12':x='(iw-iw/zoom)*on/{max(1, frames)}':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps=30"
+            return f"zoompan=z='1.12':x='(iw-iw/zoom)*on/{max(1, frames)}':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps={fps}"
         # Gentle pan right-to-left
-        return f"zoompan=z='1.12':x='(iw-iw/zoom)*(1-on/{max(1, frames)})':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps=30"
+        return f"zoompan=z='1.12':x='(iw-iw/zoom)*(1-on/{max(1, frames)})':y='ih/2-(ih/zoom/2)':d={frames}:s={w}x{h}:fps={fps}"
 
     def compose_video(
         self,
@@ -80,7 +80,7 @@ class VideoComposer:
                     check=True,
                 )
             else:
-                zp = self._ken_burns_expr(idx + lang_offset, frames_per_scene, spec.width, spec.height)
+                zp = self._ken_burns_expr(idx + lang_offset, frames_per_scene, spec.width, spec.height, fps=spec.fps)
                 subprocess.run(
                     [
                         "ffmpeg",
@@ -156,11 +156,27 @@ class VideoComposer:
             )
 
         prog_bar = f",drawbox=x=0:y=0:w='iw*min(1,t/{max(1.0, duration_s):.3f})':h=6:color=0xD4AF37@0.88:t=fill"
+        hud_x = "48" if spec.is_short else "36"
+        hud_y = "102" if spec.is_short else "36"
+        hud_timer = (
+            f",drawtext=text='REC  %{{pts\\:hms}}'{font_opt}:fontsize=20:fontcolor=0xD4AF37@0.72:"
+            f"x={hud_x}:y={hud_y}:shadowcolor=0x000000@0.7:shadowx=1:shadowy=1"
+        )
         vf_chain = (
             f"ass='{ass_escaped}',"
             f"drawtext=text='{watermark}'{font_opt}:fontsize=22:fontcolor=0xD4AF37@0.48:"
             f"x={wm_x}:y={wm_y}:shadowcolor=0x000000@0.6:shadowx=1:shadowy=1"
-            f"{hook_filter}{prog_bar}"
+            f"{hook_filter}{prog_bar}{hud_timer}"
+        )
+
+        wave_w, wave_h = (440, 52) if spec.is_short else (360, 42)
+        wave_x = "(W-w)/2" if spec.is_short else "W-w-36"
+        wave_y = "H-340" if spec.is_short else "H-88"
+        filter_complex = (
+            f"[1:a]asplit=2[aout][awave];"
+            f"[awave]showwaves=s={wave_w}x{wave_h}:mode=cline:colors=0xD4AF37@0.72:rate={spec.fps},format=rgba[wave];"
+            f"[0:v]{vf_chain}[vbase];"
+            f"[vbase][wave]overlay={wave_x}:{wave_y}:shortest=1[vout]"
         )
 
         subprocess.run(
@@ -171,12 +187,12 @@ class VideoComposer:
                 str(raw_video),
                 "-i",
                 str(audio_path),
-                "-vf",
-                vf_chain,
+                "-filter_complex",
+                filter_complex,
                 "-map",
-                "0:v:0",
+                "[vout]",
                 "-map",
-                "1:a:0",
+                "[aout]",
                 "-c:v",
                 "libx264",
                 "-preset",

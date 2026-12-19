@@ -792,6 +792,12 @@
       "normalized_topic": "the alchemical pivot how weaponized invalidation and calculated realityshifting rewire a targets subconscious memory architecture",
       "mode": "medium",
       "created_at": "2026-12-19T07:26:06.190959+00:00"
+    },
+    {
+      "topic": "The Palpebral Flutter: How an Involuntary Eyelid Contraction Betrays Complete Strategic Surrender in the First Two Seconds",
+      "normalized_topic": "the palpebral flutter how an involuntary eyelid contraction betrays complete strategic surrender in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-19T07:27:54.451391+00:00"
     }
   ],
   "used_media_ids": [
@@ -2177,7 +2183,17 @@
     "1042087",
     "pixabay_vid_198256",
     "8722596",
-    "pixabay_vid_141457"
+    "pixabay_vid_141457",
+    "7704147",
+    "pixabay_vid_76479",
+    "2543247",
+    "pixabay_vid_202560",
+    "707069",
+    "pixabay_vid_19368",
+    "2448432",
+    "pixabay_vid_84530",
+    "6778953",
+    "pixabay_vid_170591"
   ],
   "videos": [
     {
@@ -5952,6 +5968,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T07:26:07.223314+00:00"
+    },
+    {
+      "topic": "The Palpebral Flutter: How an Involuntary Eyelid Contraction Betrays Complete Strategic Surrender in the First Two Seconds",
+      "language": "de",
+      "mode": "short",
+      "title": "Gesetz #04 (Teil 4/5): Der 2-Sekunden-Zuckler",
+      "description": "Erfahre in Teil 4 unserer exklusiven Reihe über dunkle Psychologie, wie ein winziger, völlig unwillkürlicher Lidreflex die totale strategische Kapitulation in Sekundenschnelle offenbart. Dieses kaum wahrnehmbare mikromimische Signal bricht jede antrainierte Maske und entlarvt verborgene mentale Erschöpfung sofort.\n\nAnalysiere subtile körperliche Reaktionen, die das Unterbewusstsein ohne Vorwarnung preisgibt. Verstehe die Mechanismen hinter unkontrollierten Muskelkontraktionen und erweitere dein Wissen über menschliche Verhaltensmuster im kritischen Moment.\n\n#LidZucken #Mikromimik #KörperspracheGeheimnisse #Shorts #DunklePsychologie",
+      "tags": [
+        "Palpebral Flutter",
+        "Körpersprache Analyse",
+        "Mikromimik",
+        "Unbewusste Reaktionen"
+      ],
+      "duration_seconds": 43.18,
+      "youtube_video_id": "PtL_7PonySk",
+      "youtube_url": "https://www.youtube.com/shorts/PtL_7PonySk",
+      "facebook_video_id": "1909701473360711",
+      "facebook_url": "https://www.facebook.com/reel/1909701473360711",
+      "publish_at": "2026-12-19T12:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T07:27:55.427798+00:00"
     }
   ],
   "activity_logs": [],

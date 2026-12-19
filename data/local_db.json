@@ -822,6 +822,12 @@
       "normalized_topic": "the nullvector pivot how weaponized radical concession overloads a manipulators subconscious expectation matrix and instantly reverses power dynamics",
       "mode": "short",
       "created_at": "2026-12-19T08:44:20.033510+00:00"
+    },
+    {
+      "topic": "The Zygomatic Flicker: How a Nanosecond Lip-Corner Tremor Betrays Subconscious Strategic Collapse in the First Two Seconds",
+      "normalized_topic": "the zygomatic flicker how a nanosecond lipcorner tremor betrays subconscious strategic collapse in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-19T10:13:06.866172+00:00"
     }
   ],
   "used_media_ids": [
@@ -2260,7 +2266,18 @@
     "5374568",
     "pixabay_vid_341638",
     "10012591",
-    "pixabay_vid_6436"
+    "pixabay_vid_6436",
+    "pixabay_vid_170470",
+    "7743384",
+    "pixabay_vid_32742",
+    "2708738",
+    "pixabay_vid_237971",
+    "6807689",
+    "pixabay_vid_5175",
+    "1109421",
+    "pixabay_vid_27669",
+    "6492677",
+    "pixabay_vid_135956"
   ],
   "videos": [
     {
@@ -6145,6 +6162,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T08:44:21.304578+00:00"
+    },
+    {
+      "topic": "The Zygomatic Flicker: How a Nanosecond Lip-Corner Tremor Betrays Subconscious Strategic Collapse in the First Two Seconds",
+      "language": "pt",
+      "mode": "short",
+      "title": "Lei #03 (Parte 3/5): O tremor que expõe sua mentira em 2 segundos",
+      "description": "Nesta terceira parte da série, exploramos o 'Zygomatic Flicker', um fenômeno biológico que atua como um sistema de alarme involuntário. Quando um indivíduo tenta sustentar uma fachada estratégica, a dissonância interna gera uma contração muscular de nanossegundos. Aprender a identificar essa falha estrutural permite antecipar o colapso lógico do seu interlocutor nos primeiros dois segundos de interação.\n\nA precisão do olhar não está no que é dito, mas na micro-falha que ocorre antes da palavra ser formulada. Entender essa mecânica é dominar a arte de ler as rachaduras na armadura da autoconfiança alheia, preparando o terreno para o que revelaremos na Parte 4.\n\n#MicroExpressoes #LeituraCorporal #PsicologiaSombria #Shorts #ComportamentoHumano",
+      "tags": [
+        "microexpressões",
+        "linguagem corporal",
+        "psicologia sombria",
+        "comportamento subconsciente"
+      ],
+      "duration_seconds": 55.13,
+      "youtube_video_id": "EUMrUT353DQ",
+      "youtube_url": "https://www.youtube.com/shorts/EUMrUT353DQ",
+      "facebook_video_id": "1507235671475288",
+      "facebook_url": "https://www.facebook.com/reel/1507235671475288",
+      "publish_at": "2026-12-19T15:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T10:13:08.402964+00:00"
     }
   ],
   "activity_logs": [],

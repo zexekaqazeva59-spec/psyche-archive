@@ -870,6 +870,12 @@
       "normalized_topic": "the hyperagreement paradox how weaponized hypercompliance forces a manipulator into instant cognitive paralysis",
       "mode": "short",
       "created_at": "2026-12-19T15:55:27.389997+00:00"
+    },
+    {
+      "topic": "The Compliance Sieve: How Hyper-Exaggerating an Interrogator's Hidden Premise Instantly Weaponizes Their Own Logic Against Them",
+      "normalized_topic": "the compliance sieve how hyperexaggerating an interrogators hidden premise instantly weaponizes their own logic against them",
+      "mode": "short",
+      "created_at": "2026-12-19T16:17:15.713194+00:00"
     }
   ],
   "used_media_ids": [
@@ -2420,7 +2426,16 @@
     "7855265",
     "pixabay_vid_53788",
     "8378041",
-    "pixabay_vid_216606"
+    "pixabay_vid_216606",
+    "4818894",
+    "pixabay_vid_3593",
+    "7722649",
+    "pixabay_vid_198890",
+    "6968434",
+    "pixabay_vid_107140",
+    "pixabay_vid_147278",
+    "1819154",
+    "pixabay_vid_132378"
   ],
   "videos": [
     {
@@ -6484,6 +6499,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T15:55:28.815721+00:00"
+    },
+    {
+      "topic": "The Compliance Sieve: How Hyper-Exaggerating an Interrogator's Hidden Premise Instantly Weaponizes Their Own Logic Against Them",
+      "language": "fr",
+      "mode": "short",
+      "title": "Et si vous acceptiez leur piège pour mieux les détruire ?",
+      "description": "Regardez l'analyse psychologique complète ici : https://youtu.be/kJYaRLoCM3g\n\nLorsque la pression monte et qu'un interlocuteur tente de vous imposer un cadre rigide, l'art de la sur-conformité radicale devient une arme redoutable. En poussant sa prémisse cachée vers l'absurde, vous provoquez un court-circuit logique instantané dans son propre système de défense. \n\nCette technique de manipulation inversée désarme l'agresseur sans qu'il puisse se défendre, car il se retrouve piégé par sa propre rigueur. Plongez dans l'analyse complète de ce mécanisme comportemental et découvrez comment reprendre le contrôle absolu de la situation dès aujourd'hui dans notre épisode intégral.\n\n#SurConformite #ContreManipulation #LogiqueInversee #Shorts #PsychologieSombre",
+      "tags": [
+        "sur conformité",
+        "contre manipulation",
+        "logique inversée",
+        "défense psychologique"
+      ],
+      "duration_seconds": 28.06,
+      "youtube_video_id": "F_vHaycAKdo",
+      "youtube_url": "https://www.youtube.com/shorts/F_vHaycAKdo",
+      "facebook_video_id": "2047633425910702",
+      "facebook_url": "https://www.facebook.com/reel/2047633425910702",
+      "publish_at": "2026-12-19T21:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T16:17:17.043048+00:00"
     }
   ],
   "activity_logs": [],

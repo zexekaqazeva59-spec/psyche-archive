@@ -828,6 +828,12 @@
       "normalized_topic": "the zygomatic flicker how a nanosecond lipcorner tremor betrays subconscious strategic collapse in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-19T10:13:06.866172+00:00"
+    },
+    {
+      "topic": "The Stasis Horizon: How Weaponized Stillness and Absolute Ocular Fixedness Freeze a Competitor's Cognitive Defenses",
+      "normalized_topic": "the stasis horizon how weaponized stillness and absolute ocular fixedness freeze a competitors cognitive defenses",
+      "mode": "short",
+      "created_at": "2026-12-19T12:15:36.427907+00:00"
     }
   ],
   "used_media_ids": [
@@ -2277,7 +2283,17 @@
     "1109421",
     "pixabay_vid_27669",
     "6492677",
-    "pixabay_vid_135956"
+    "pixabay_vid_135956",
+    "pixabay_vid_136083",
+    "1411178",
+    "pixabay_vid_53358",
+    "3729796",
+    "pixabay_vid_27594",
+    "2541564",
+    "pixabay_vid_217981",
+    "6683451",
+    "pixabay_vid_9010",
+    "8258856"
   ],
   "videos": [
     {
@@ -6184,6 +6200,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T10:13:08.402964+00:00"
+    },
+    {
+      "topic": "The Stasis Horizon: How Weaponized Stillness and Absolute Ocular Fixedness Freeze a Competitor's Cognitive Defenses",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #01 (Partie 1/5) : Pourquoi l'immobilité paralyse votre adversaire",
+      "description": "Explorez la mécanique terrifiante de l'horizon de stase, une tactique d'influence où l'absence totale de mouvement et la fixation oculaire absolue s'emparent des défenses cognitives d'un concurrent. En plongeant dans la psychologie sombre, cette analyse décrypte comment le gel comportemental perturbe le traitement de l'information et installe une domination subtile sans prononcer un seul mot.\n\nCette première partie de notre mini-série expose les rouages subconscients de la neutralisation par le silence visuel. Apprenez comment le cerveau humain interprète instinctivement l'immobilité absolue comme une menace prédatrice, figeant ainsi toute velléité de réplique et redéfinissant les rapports de force sociaux.\n\n#ImmobilitéStratégique #PersuasionSombre #DéfensesCognitives #Shorts #PsychologieSombre",
+      "tags": [
+        "stasis horizon",
+        "weaponized stillness",
+        "persuasion sombre",
+        "psychologie comportementale"
+      ],
+      "duration_seconds": 32.74,
+      "youtube_video_id": "OC_93JMCtK0",
+      "youtube_url": "https://www.youtube.com/shorts/OC_93JMCtK0",
+      "facebook_video_id": "1456935263095171",
+      "facebook_url": "https://www.facebook.com/reel/1456935263095171",
+      "publish_at": "2026-12-19T17:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T12:15:37.854143+00:00"
     }
   ],
   "activity_logs": [],

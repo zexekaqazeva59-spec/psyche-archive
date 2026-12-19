@@ -924,6 +924,12 @@
       "normalized_topic": "the inversion pivot how absolute acquiescence weaponizes a narcissists own expectation to trigger instant strategic paralysis",
       "mode": "short",
       "created_at": "2026-12-19T21:27:54.735776+00:00"
+    },
+    {
+      "topic": "The Masseter Lock: How an Invisible Mandibular Tension Surge Betrays Absolute Strategic Capitulation in the First Two Seconds",
+      "normalized_topic": "the masseter lock how an invisible mandibular tension surge betrays absolute strategic capitulation in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-19T22:11:01.329131+00:00"
     }
   ],
   "used_media_ids": [
@@ -2685,7 +2691,12 @@
     "pixabay_vid_187792",
     "pixabay_vid_198473",
     "pixabay_vid_67032",
-    "pixabay_vid_45340"
+    "pixabay_vid_45340",
+    "pixabay_vid_235065",
+    "pixabay_vid_385632",
+    "pixabay_vid_236633",
+    "pixabay_vid_364249",
+    "pixabay_vid_55405"
   ],
   "videos": [
     {
@@ -6955,6 +6966,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T21:27:55.540573+00:00"
+    },
+    {
+      "topic": "The Masseter Lock: How an Invisible Mandibular Tension Surge Betrays Absolute Strategic Capitulation in the First Two Seconds",
+      "language": "ja",
+      "mode": "short",
+      "title": "法則#02 (第2/5話): 顎の微細な硬直が暴く、完全降伏の瞬間",
+      "description": "会話の最初のわずか2秒間に現れる「咬筋の微細な硬直」は、相手の完全な戦略的降伏を示す逃れられないサインです。言葉では強がりを口にしていても、無意識の身体反応はすでに主導権の喪失を告げています。\n\n本エピソードでは、人間の深層心理に隠された微細な身体の緊張パターンを解き明かし、交渉や対話で相手の本当の心理状態を瞬時に看破するダークサイエンスの極意に迫ります。静かなる主導権の奪取を見逃すな。\n\n#咬筋の硬直 #非言語の真実 #戦略的降伏 #Shorts #ダーク心理学",
+      "tags": [
+        "咬筋の硬直",
+        "非言語の真実",
+        "戦略的降伏",
+        "深層心理学"
+      ],
+      "duration_seconds": 41.38,
+      "youtube_video_id": "0EkokSzP9Gw",
+      "youtube_url": "https://www.youtube.com/shorts/0EkokSzP9Gw",
+      "facebook_video_id": "2724038791439123",
+      "facebook_url": "https://www.facebook.com/reel/2724038791439123",
+      "publish_at": "2026-12-20T03:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T22:11:02.915408+00:00"
     }
   ],
   "activity_logs": [],

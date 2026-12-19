@@ -906,6 +906,12 @@
       "normalized_topic": "the inversion pivot how forcing an aggressor to defend your position instantly traps them in their own behavioral architecture",
       "mode": "short",
       "created_at": "2026-12-19T19:15:53.839244+00:00"
+    },
+    {
+      "topic": "The Null-Yield Counter: How Weaponized Radical Under-Reaction Subconsciously Reverses Psychological Domination",
+      "normalized_topic": "the nullyield counter how weaponized radical underreaction subconsciously reverses psychological domination",
+      "mode": "short",
+      "created_at": "2026-12-19T20:04:50.057272+00:00"
     }
   ],
   "used_media_ids": [
@@ -2608,7 +2614,16 @@
     "4892237",
     "pixabay_vid_66383",
     "7346959",
-    "pixabay_vid_99477"
+    "pixabay_vid_99477",
+    "9370129",
+    "pixabay_vid_244970",
+    "pixabay_vid_353912",
+    "7558761",
+    "pixabay_vid_276047",
+    "1069101",
+    "pixabay_vid_210481",
+    "7715406",
+    "pixabay_vid_161060"
   ],
   "videos": [
     {
@@ -6811,6 +6826,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T19:15:55.430713+00:00"
+    },
+    {
+      "topic": "The Null-Yield Counter: How Weaponized Radical Under-Reaction Subconsciously Reverses Psychological Domination",
+      "language": "pt",
+      "mode": "short",
+      "title": "O Silêncio que Anula o Manipulador Instantaneamente",
+      "description": "Assista à análise psicológica completa aqui: https://youtu.be/WxpWqDBj5VU\n\nDescubra o mecanismo oculto da sub-reação radical, uma tática de contagem nula que desarma predadores sociais ao eliminar o combustível emocional que eles exigem. Quando você suspende toda validação e contra-ataque, o dominador colapsa na própria armadilha.\n\nAprofunde-se nesta dinâmica invisível e aprenda a protocolo de defesa definitivo assistindo ao vídeo completo de hoje em nosso canal.\n\n#SubReacaoRadical #ControleInvertido #PsicologiaSombria #Shorts #Manipulacao",
+      "tags": [
+        "sub-reação radical",
+        "controle invertido",
+        "psicologia sombria",
+        "defesa contra manipuladores"
+      ],
+      "duration_seconds": 45.41,
+      "youtube_video_id": "KOxNw7zrHe4",
+      "youtube_url": "https://www.youtube.com/shorts/KOxNw7zrHe4",
+      "facebook_video_id": "1176477581977336",
+      "facebook_url": "https://www.facebook.com/reel/1176477581977336",
+      "publish_at": "2026-12-20T01:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T20:04:51.637904+00:00"
     }
   ],
   "activity_logs": [],

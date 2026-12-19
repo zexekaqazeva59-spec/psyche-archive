@@ -858,6 +858,18 @@
       "normalized_topic": "the synaptic decay how manufactured temporal anhedonia erases longterm risk assessment in isolated environments",
       "mode": "deep_dive",
       "created_at": "2026-12-19T14:57:35.386679+00:00"
+    },
+    {
+      "topic": "The Zenith Null: How Absolute Acoustic Stillness and Calculated Gaze Stasis Paralyze a Rival's Decision Matrix",
+      "normalized_topic": "the zenith null how absolute acoustic stillness and calculated gaze stasis paralyze a rivals decision matrix",
+      "mode": "short",
+      "created_at": "2026-12-19T16:10:33.862696+00:00"
+    },
+    {
+      "topic": "The Hyper-Agreement Paradox: How Weaponized Hyper-Compliance Forces a Manipulator Into Instant Cognitive Paralysis",
+      "normalized_topic": "the hyperagreement paradox how weaponized hypercompliance forces a manipulator into instant cognitive paralysis",
+      "mode": "short",
+      "created_at": "2026-12-19T15:55:27.389997+00:00"
     }
   ],
   "used_media_ids": [
@@ -2388,7 +2400,27 @@
     "pixabay_vid_98064",
     "pixabay_vid_32384",
     "234641",
-    "pixabay_vid_89269"
+    "pixabay_vid_89269",
+    "7476274",
+    "pixabay_vid_33241",
+    "21907",
+    "pixabay_vid_17847",
+    "11183",
+    "pixabay_vid_45914",
+    "4799868",
+    "pixabay_vid_30089",
+    "pixabay_vid_48671",
+    "pixabay_vid_136345",
+    "8003723",
+    "pixabay_vid_213804",
+    "4769061",
+    "pixabay_vid_83880",
+    "6881730",
+    "pixabay_vid_26452",
+    "7855265",
+    "pixabay_vid_53788",
+    "8378041",
+    "pixabay_vid_216606"
   ],
   "videos": [
     {
@@ -6408,6 +6440,50 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T14:57:37.008678+00:00"
+    },
+    {
+      "topic": "The Zenith Null: How Absolute Acoustic Stillness and Calculated Gaze Stasis Paralyze a Rival's Decision Matrix",
+      "language": "pt",
+      "mode": "short",
+      "title": "Lei #04 (Parte 4/5): O Vácuo Acústico que Congela o Oponente",
+      "description": "Descubra o mecanismo oculto da Lei #04 na nossa série exclusiva de psicologia sombria. Quando você elimina todo o ruído acústico e fixa o olhar sem piscar, o córtex do seu rival entra em colapso, buscando desesperadamente por padrões que você suprimiu.\n\nAprenda a dominar o vácuo estratégico e a paralisar a matriz de decisão de qualquer oponente através do controle absoluto do ambiente e da atenção. Uma aula magistral sobre subtexto comportamental e influência silenciosa.\n\n#SilencioAbsoluto #PsicologiaSombria #InfluenciaSocial #Shorts #ComportamentoHumano",
+      "tags": [
+        "silencio absoluto",
+        "psicologia sombria",
+        "influencia social",
+        "comportamento humano"
+      ],
+      "duration_seconds": 41.14,
+      "youtube_video_id": "BtLOjuV54Vw",
+      "youtube_url": "https://www.youtube.com/shorts/BtLOjuV54Vw",
+      "facebook_video_id": "1181761831485895",
+      "facebook_url": "https://www.facebook.com/reel/1181761831485895",
+      "publish_at": "2026-12-19T21:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T16:10:35.290306+00:00"
+    },
+    {
+      "topic": "The Hyper-Agreement Paradox: How Weaponized Hyper-Compliance Forces a Manipulator Into Instant Cognitive Paralysis",
+      "language": "de",
+      "mode": "short",
+      "title": "Der absolute Gehorsam: Wie du Manipulatoren sofort lähmst",
+      "description": "Die vollständige psychologische Analyse hier ansehen: https://youtu.be/m-pRRT_AV8o\n\nWenn ein Manipulator auf Widerstand trifft, ist er in seinem Element. Doch was passiert, wenn du jeden seiner Gedanken mit einer beängstigenden, fast schon klinischen Übereinstimmung spiegelst? Die Hyper-Compliance ist kein Akt der Unterwerfung, sondern eine strategische Falle, die das kognitive System des Gegners überlastet. Wenn das Gegenüber keine Reibung mehr erfährt, verliert es die Kontrolle über sein eigenes Narrativ.\n\nDiese Technik entzieht dem manipulativen Prozess das notwendige Fundament des Konflikts. Ohne Widerstand bricht die Strategie in sich zusammen und führt zur sofortigen kognitiven Paralyse. Entdecke in diesem Video, wie du die Dynamik der Macht durch radikale Zustimmung umkehrst und den Aggressor in seinem eigenen Netz aus Erwartungen gefangen hältst.\n\n#HyperCompliance #KognitiveParalyse #Manipulationsabwehr #Shorts #DunklePsychologie",
+      "tags": [
+        "Psychologie",
+        "Manipulation",
+        "Gehorsam",
+        "Verhaltensforschung"
+      ],
+      "duration_seconds": 41.04,
+      "youtube_video_id": "_RH3ETtGtX8",
+      "youtube_url": "https://www.youtube.com/shorts/_RH3ETtGtX8",
+      "facebook_video_id": "1518401300393323",
+      "facebook_url": "https://www.facebook.com/reel/1518401300393323",
+      "publish_at": "2026-12-19T21:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T15:55:28.815721+00:00"
     }
   ],
   "activity_logs": [],

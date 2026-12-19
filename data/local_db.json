@@ -774,6 +774,12 @@
       "normalized_topic": "the quiet meridian how measured exhalation timing and spatial inertia weaponize absolute silence to command complete subconscious subjugation",
       "mode": "short",
       "created_at": "2026-12-19T04:16:03.384366+00:00"
+    },
+    {
+      "topic": "The Latency Axis: How Weaponized Temporal Drift and Calculated Ocular Anchoring Disarm Subconscious Resistance",
+      "normalized_topic": "the latency axis how weaponized temporal drift and calculated ocular anchoring disarm subconscious resistance",
+      "mode": "short",
+      "created_at": "2026-12-19T04:41:35.716698+00:00"
     }
   ],
   "used_media_ids": [
@@ -2067,7 +2073,16 @@
     "3385624",
     "4954626",
     "4779953",
-    "2642382"
+    "2642382",
+    "2990398",
+    "6829818",
+    "10601978",
+    "300890",
+    "2591748",
+    "7105626",
+    "7476828",
+    "7493253",
+    "6760249"
   ],
   "videos": [
     {
@@ -5770,6 +5785,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T04:16:04.937834+00:00"
+    },
+    {
+      "topic": "The Latency Axis: How Weaponized Temporal Drift and Calculated Ocular Anchoring Disarm Subconscious Resistance",
+      "language": "ko",
+      "mode": "short",
+      "title": "법칙 #02 (2/5부): 당신의 뇌를 마비시키는 0.5초의 시간 왜곡과 시선 고정",
+      "description": "대화 속에서 의도적으로 삽입된 0.5초의 간극은 단순한 휴식이 아닙니다. 이는 상대의 인지 체계를 뒤흔들고 무의식적인 복종을 이끌어내는 치밀한 심리적 무기화 과정입니다. 본 영상에서는 시간 왜곡과 시선 고정을 통해 상대의 방어 기제를 무력화하는 심리 지배의 기술을 파헤칩니다.\n\n상대가 당신의 논리를 반박하지 못하게 만드는 침묵의 역설을 이해하십시오. 눈에 보이지 않는 인지적 축을 흔들어 대화의 주도권을 완전히 장악하는 법을 다룹니다. 다음 3부에서는 이 지배력을 더욱 공고히 하는 심리적 함정에 대해 이어가겠습니다.\n\n#시간왜곡심리 #시선고정전술 #무의식복종기제 #인지적주도권 #침묵의심리학",
+      "tags": [
+        "심리 지배",
+        "대화 기술",
+        "인지 조작",
+        "다크 심리학"
+      ],
+      "duration_seconds": 54.31,
+      "youtube_video_id": "VQu6iMQS6Iw",
+      "youtube_url": "https://www.youtube.com/shorts/VQu6iMQS6Iw",
+      "facebook_video_id": "1545238634323064",
+      "facebook_url": "https://www.facebook.com/reel/1545238634323064",
+      "publish_at": "2026-12-19T09:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T04:41:37.149950+00:00"
     }
   ],
   "activity_logs": [],

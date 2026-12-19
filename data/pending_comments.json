@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "36d9a8f43d",
-      "platform": "facebook",
-      "lang": "de",
-      "video_id": "1518401300393323",
-      "publish_at_utc": "2026-12-19T21:20:00+00:00",
-      "comment_text": "Hast du schon mal erlebt, wie jemand, der dich manipulieren will, komplett die Kontrolle verliert, wenn du ihm einfach in absolutem, übertriebenem Maße recht gibst? Schreib es uns in die Kommentare und folge Psyche Archive Deutsch unbedingt für den nächsten Teil!",
-      "retry_count": 0
-    },
-    {
       "id": "52a3e933d4",
       "platform": "facebook",
       "lang": "pt",
@@ -26,24 +17,6 @@
       "video_id": "2047633425910702",
       "publish_at_utc": "2026-12-19T21:35:00+00:00",
       "comment_text": "Avez-vous déjà essayé d'utiliser l'argument exagéré de quelqu'un contre lui-même en plein désaccord ? Dites-nous en commentaire comment vous auriez réagi face à cette situation, et abonnez-vous pour ne pas rater la suite !",
-      "retry_count": 0
-    },
-    {
-      "id": "ab274989cd",
-      "platform": "youtube",
-      "lang": "es",
-      "video_id": "jNdiM1nhlO0",
-      "publish_at_utc": "2026-12-19T21:20:00+00:00",
-      "comment_text": "¿Alguna vez sentiste que los espacios por los que caminas moldean tus pensamientos más allá de tu voluntad? Cuéntanos en los comentarios cuál de estas señales psicológicas te sorprendió más.\n\nhttps://www.youtube.com/playlist?list=PLaT14PzBNEp8",
-      "retry_count": 0
-    },
-    {
-      "id": "9dfd4bcd8e",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1482075290059604",
-      "publish_at_utc": "2026-12-19T21:20:00+00:00",
-      "comment_text": "¿En qué lugar de tu ciudad sientes esa extraña claustrofobia o una inexplicable necesidad de escapar de inmediato? Síguenos para descubrir la segunda parte de esta investigación sobre cómo los espacios manipulan tu mente sin que te des cuenta.",
       "retry_count": 0
     },
     {

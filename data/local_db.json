@@ -846,6 +846,12 @@
       "normalized_topic": "the nullgaze paradox how weaponized ocular invalidation and delayed response loops induce instant subconscious capitulation",
       "mode": "short",
       "created_at": "2026-12-19T12:07:58.840823+00:00"
+    },
+    {
+      "topic": "The Chrono-Stasis Anchor: How Absolute Stillness and Strategic Gaze-Fixation Weaponize Time to Collapse a Rival's Executive Will",
+      "normalized_topic": "the chronostasis anchor how absolute stillness and strategic gazefixation weaponize time to collapse a rivals executive will",
+      "mode": "short",
+      "created_at": "2026-12-19T14:07:24.220811+00:00"
     }
   ],
   "used_media_ids": [
@@ -2325,7 +2331,16 @@
     "7438331",
     "pixabay_vid_19259",
     "4807321",
-    "pixabay_vid_14696"
+    "pixabay_vid_14696",
+    "pixabay_vid_146084",
+    "7200851",
+    "pixabay_vid_287838",
+    "1202981",
+    "pixabay_vid_11721",
+    "pixabay_vid_78244",
+    "1576098",
+    "pixabay_vid_55550",
+    "4168698"
   ],
   "videos": [
     {
@@ -6299,6 +6314,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T12:08:00.111927+00:00"
+    },
+    {
+      "topic": "The Chrono-Stasis Anchor: How Absolute Stillness and Strategic Gaze-Fixation Weaponize Time to Collapse a Rival's Executive Will",
+      "language": "es",
+      "mode": "short",
+      "title": "Ley #05 (Parte 5/5): Imagina congelar el tiempo para doblar mentes",
+      "description": "Explora los mecanismos más profundos de la influencia silenciosa en la última entrega de nuestra serie sobre persuasión oscura. Descubre cómo el anclaje crono-estático manipula la percepción temporal y debilita la corteza prefrontal de un oponente mediante la ausencia total de movimiento.\n\nEste análisis de psicología subconsciente desvela las dinámicas ocultas detrás de la inmovilidad táctica y la fijación visual. Aprende a descifrar los patrones conductuales que dominan las interacciones de alto nivel sin recurrir a la confrontación directa.\n\n#InmovilidadTactica #ControlTemporal #PsicologiaOscura #Shorts #Persuasion",
+      "tags": [
+        "anclaje crono estatico",
+        "inmovilidad absoluta",
+        "control ejecutivo",
+        "persuasion oscura"
+      ],
+      "duration_seconds": 49.3,
+      "youtube_video_id": "bar54IRXD2U",
+      "youtube_url": "https://www.youtube.com/shorts/bar54IRXD2U",
+      "facebook_video_id": "1903329344154306",
+      "facebook_url": "https://www.facebook.com/reel/1903329344154306",
+      "publish_at": "2026-12-19T19:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T14:07:25.436243+00:00"
     }
   ],
   "activity_logs": [],

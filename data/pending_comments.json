@@ -1,15 +1,5 @@
 {
   "brand": "Psyche Archive",
-  "pending": [
-    {
-      "id": "9d5e0f0d60",
-      "platform": "facebook",
-      "lang": "ko",
-      "video_id": "1824432722748668",
-      "publish_at_utc": "2026-12-19T03:50:00+00:00",
-      "comment_text": "여러분은 평소에 대화할 때 상대방의 미세한 버릇을 눈치챈 적이 있으신가요? 단 2초 만에 상대의 진짜 속마음을 파악할 수 있는 다음 5부작 시리즈가 기다리고 있으니, 팔로우하고 놓치지 마세요!",
-      "retry_count": 0
-    }
-  ],
+  "pending": [],
   "perm_alerted_at": {}
 }

@@ -150,6 +150,16 @@ class TestCommentsQueue(unittest.TestCase):
         self.assertIn("#DunklePsychologie", yt_long)
         self.assertIn("#Psychologie", yt_long)
 
+    def test_script_generator_normalizes_list_json_response(self) -> None:
+        from engine.script_generator import ScriptGenerator
+
+        sg = ScriptGenerator.__new__(ScriptGenerator)
+        scenes_arr = [{"scene_number": 1, "narration": "Bonjour"}]
+        self.assertEqual(sg._normalize_json_dict(scenes_arr), {"scenes": scenes_arr})
+        meta_arr = [{"title": "Test Title"}]
+        self.assertEqual(sg._normalize_json_dict(meta_arr), {"title": "Test Title"})
+        self.assertEqual(sg._normalize_json_dict([]), {})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

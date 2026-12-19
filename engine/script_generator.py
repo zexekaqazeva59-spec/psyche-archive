@@ -51,6 +51,19 @@ class ScriptGenerator:
         self.cf_account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
         self.cf_api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
 
+    def _normalize_json_dict(self, parsed: Any) -> Dict[str, Any]:
+        """Ensure LLM JSON output is always a dict, even if the model returns a JSON array."""
+        if isinstance(parsed, dict):
+            return parsed
+        if isinstance(parsed, list):
+            dict_items = [x for x in parsed if isinstance(x, dict)]
+            if not dict_items:
+                return {}
+            if any("scene_number" in x or "narration" in x for x in dict_items):
+                return {"scenes": dict_items}
+            return dict_items[0]
+        return {}
+
     def _call_cloudflare_llm_fallback(self, prompt: str) -> Optional[Dict[str, Any]]:
         if not (self.cf_account_id and self.cf_api_token):
             return None
@@ -72,7 +85,7 @@ class ScriptGenerator:
             raw = ((r.json().get("result") or {}).get("response") or "").strip()
             if raw.startswith("```"):
                 raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL)
-            return json.loads(raw)
+            return self._normalize_json_dict(json.loads(raw))
         except Exception as exc:
             logger.warning("Cloudflare LLM fallback failed: %s", str(exc)[:120])
             return None
@@ -101,7 +114,7 @@ class ScriptGenerator:
                     text = (resp.text or "").strip()
                     if text.startswith("```"):
                         text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.DOTALL)
-                    return json.loads(text)
+                    return self._normalize_json_dict(json.loads(text))
                 except Exception as exc:
                     last_err = exc
                     msg = str(exc)
@@ -499,7 +512,12 @@ Return ONLY valid JSON:
 {{"scenes": [{{"scene_number": 1, "narration": "Full native adaptation..."}}]}}
 """
             loc_batch = self._call_json(batch_prompt, temperature=0.6)
-            by_num = {int(s["scene_number"]): s["narration"] for s in loc_batch.get("scenes", []) if "scene_number" in s}
+            scenes_list = loc_batch if isinstance(loc_batch, list) else (loc_batch.get("scenes", []) if isinstance(loc_batch, dict) else [])
+            by_num = {
+                int(s["scene_number"]): s["narration"]
+                for s in scenes_list
+                if isinstance(s, dict) and "scene_number" in s and "narration" in s
+            }
             for orig in batch:
                 copied = dict(orig)
                 copied["narration"] = by_num.get(int(orig["scene_number"]), orig["narration"])

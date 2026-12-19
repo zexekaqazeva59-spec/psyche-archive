@@ -894,6 +894,12 @@
       "normalized_topic": "the aethelgard vector how absolute ocular fixedness and calculated deadair exploitation paralyze subconscious decisionmaking",
       "mode": "short",
       "created_at": "2026-12-19T17:18:33.413717+00:00"
+    },
+    {
+      "topic": "The Panoptic Threshold: How Non-Euclidean Architectural Geometry and Subconscious Acoustic Dampening Erase Autonomous Decision-Making",
+      "normalized_topic": "the panoptic threshold how noneuclidean architectural geometry and subconscious acoustic dampening erase autonomous decisionmaking",
+      "mode": "deep_dive",
+      "created_at": "2026-12-19T18:45:45.903778+00:00"
     }
   ],
   "used_media_ids": [
@@ -2548,7 +2554,46 @@
     "pixabay_vid_5497",
     "967749",
     "pixabay_vid_63747",
-    "1753493"
+    "1753493",
+    "pixabay_vid_191401",
+    "pixabay_vid_91087",
+    "10371670",
+    "pixabay_vid_88492",
+    "1629448",
+    "pixabay_vid_159688",
+    "pixabay_vid_71834",
+    "2389228",
+    "pixabay_vid_125257",
+    "pixabay_vid_17399",
+    "pixabay_vid_1372",
+    "pixabay_vid_85590",
+    "pixabay_vid_26039",
+    "9505449",
+    "pixabay_vid_354855",
+    "2844705",
+    "pixabay_vid_121885",
+    "pixabay_vid_20901",
+    "4335076",
+    "pixabay_vid_159049",
+    "1851493",
+    "pixabay_vid_10853",
+    "7921891",
+    "pixabay_vid_199558",
+    "pixabay_vid_79764",
+    "pixabay_vid_146516",
+    "6123746",
+    "pixabay_vid_145114",
+    "pixabay_vid_28237",
+    "4781577",
+    "pixabay_vid_23730",
+    "3345215",
+    "pixabay_vid_72488",
+    "3187445",
+    "pixabay_vid_220941",
+    "209466",
+    "pixabay_vid_110877",
+    "3199541",
+    "pixabay_vid_9011"
   ],
   "videos": [
     {
@@ -6705,6 +6750,30 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T17:18:34.900167+00:00"
+    },
+    {
+      "topic": "The Panoptic Threshold: How Non-Euclidean Architectural Geometry and Subconscious Acoustic Dampening Erase Autonomous Decision-Making",
+      "language": "pt",
+      "mode": "deep_dive",
+      "title": "Sua Casa Está Controlando Sua Mente Sem Sua Permissão",
+      "description": "Imagine caminhar por um corredor que altera sutilmente sua percepção da realidade enquanto materiais acústicos silenciam seu diálogo interno. Bem-vindo ao mundo oculto da manipulação arquitetônica, onde espaços físicos são projetados para dissolver silenciosamente suas decisões autônomas e guiar cada escolha.\n\nNeste documentário psicológico profundo, expomos a mecânica de limiares espaciais ocultos, revelando como distorções sutis e engenharia de ambientes exploram vulnerabilidades cognitivas profundas. Assista até o fim para descobrir os sinais comportamentais exatos que revelam quando o seu ambiente sequestrou o seu livre-arbítrio.\n\n#PsicologiaAmbiental #ManipulacaoEspacial #ViesCognitivo #PsicologiaSombria #Psicologia",
+      "tags": [
+        "psicologia sombria",
+        "comportamento humano",
+        "mente subconsciente",
+        "vies cognitivo",
+        "influencia social",
+        "manipulacao mental"
+      ],
+      "duration_seconds": 2278.39,
+      "youtube_video_id": "WxpWqDBj5VU",
+      "youtube_url": "https://youtu.be/WxpWqDBj5VU",
+      "facebook_video_id": "1460963666199989",
+      "facebook_url": "https://www.facebook.com/1481139475084928/videos/1460963666199989",
+      "publish_at": "2026-12-19T23:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T18:45:47.608020+00:00"
     }
   ],
   "activity_logs": [],

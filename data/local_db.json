@@ -888,6 +888,12 @@
       "normalized_topic": "the panoptic drift how architectural asymmetry and subconscious spatial compression hijack independent free will",
       "mode": "deep_dive",
       "created_at": "2026-12-19T16:27:06.818610+00:00"
+    },
+    {
+      "topic": "The Aethelgard Vector: How Absolute Ocular Fixedness and Calculated Dead-Air Exploitation Paralyze Subconscious Decision-Making",
+      "normalized_topic": "the aethelgard vector how absolute ocular fixedness and calculated deadair exploitation paralyze subconscious decisionmaking",
+      "mode": "short",
+      "created_at": "2026-12-19T17:18:33.413717+00:00"
     }
   ],
   "used_media_ids": [
@@ -2531,7 +2537,18 @@
     "pixabay_vid_165202",
     "pixabay_vid_176024",
     "1645399",
-    "pixabay_vid_535"
+    "pixabay_vid_535",
+    "4523481",
+    "pixabay_vid_6498",
+    "8504392",
+    "pixabay_vid_106039",
+    "193525",
+    "pixabay_vid_112643",
+    "7467871",
+    "pixabay_vid_5497",
+    "967749",
+    "pixabay_vid_63747",
+    "1753493"
   ],
   "videos": [
     {
@@ -6666,6 +6683,28 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T16:27:07.913859+00:00"
+    },
+    {
+      "topic": "The Aethelgard Vector: How Absolute Ocular Fixedness and Calculated Dead-Air Exploitation Paralyze Subconscious Decision-Making",
+      "language": "en",
+      "mode": "short",
+      "title": "The Aethelgard Vector: How Silence Hijacks Your Will | Law #01 (Part…",
+      "description": "The Aethelgard Vector is a subtle, lethal psychological trap that weaponizes absolute ocular stillness and dead-air to overwhelm the target's cognitive defenses. By removing the predictability of social feedback, this technique forces the subconscious into a state of hyper-vigilance, effectively paralyzing the subject's ability to process rational information.\n\nMastering these silent maneuvers is the first step in understanding the architecture of dark persuasion. In this series, we explore how ancient behavioral mechanics are applied in modern social dynamics to shift power without saying a single word. Watch closely as we dissect the mechanics of cognitive submission.\n\n#DarkPsychology #StrategicSilence #CognitiveManipulation #Shorts #SocialInfluence",
+      "tags": [
+        "Dark Psychology",
+        "Aethelgard Vector",
+        "Cognitive Biases",
+        "Subconscious Influence"
+      ],
+      "duration_seconds": 41.21,
+      "youtube_video_id": "mZ8y8_n5j8o",
+      "youtube_url": "https://www.youtube.com/shorts/mZ8y8_n5j8o",
+      "facebook_video_id": "2450314989037859",
+      "facebook_url": "https://www.facebook.com/reel/2450314989037859",
+      "publish_at": "2026-12-19T22:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T17:18:34.900167+00:00"
     }
   ],
   "activity_logs": [],

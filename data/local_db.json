@@ -882,6 +882,12 @@
       "normalized_topic": "the stasis lattice how asymmetrical acoustic dampening and infinite corridor loops subconsciously erase independent free will",
       "mode": "deep_dive",
       "created_at": "2026-12-19T16:25:04.885094+00:00"
+    },
+    {
+      "topic": "The Panoptic Drift: How Architectural Asymmetry and Subconscious Spatial Compression Hijack Independent Free Will",
+      "normalized_topic": "the panoptic drift how architectural asymmetry and subconscious spatial compression hijack independent free will",
+      "mode": "deep_dive",
+      "created_at": "2026-12-19T16:27:06.818610+00:00"
     }
   ],
   "used_media_ids": [
@@ -2485,7 +2491,47 @@
     "pixabay_vid_149934",
     "pixabay_vid_201735",
     "2696234",
-    "pixabay_vid_304"
+    "pixabay_vid_304",
+    "7593203",
+    "pixabay_vid_338252",
+    "2596781",
+    "pixabay_vid_1191",
+    "3941579",
+    "pixabay_vid_135226",
+    "3859695",
+    "pixabay_vid_23411",
+    "pixabay_vid_24243",
+    "4225636",
+    "pixabay_vid_3967",
+    "7133491",
+    "pixabay_vid_130293",
+    "pixabay_vid_133841",
+    "3108642",
+    "pixabay_vid_7093",
+    "3495156",
+    "pixabay_vid_190281",
+    "3114374",
+    "pixabay_vid_3741",
+    "pixabay_vid_1152",
+    "pixabay_vid_20773",
+    "1472056",
+    "pixabay_vid_125256",
+    "5166302",
+    "pixabay_vid_13498",
+    "pixabay_vid_94980",
+    "pixabay_vid_272572",
+    "1130731",
+    "pixabay_vid_7476",
+    "pixabay_vid_261898",
+    "pixabay_vid_206846",
+    "1839357",
+    "pixabay_vid_28175",
+    "2362266",
+    "pixabay_vid_6782",
+    "pixabay_vid_165202",
+    "pixabay_vid_176024",
+    "1645399",
+    "pixabay_vid_535"
   ],
   "videos": [
     {
@@ -6595,6 +6641,31 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-19T16:25:06.292495+00:00"
+    },
+    {
+      "topic": "The Panoptic Drift: How Architectural Asymmetry and Subconscious Spatial Compression Hijack Independent Free Will",
+      "language": "es",
+      "mode": "deep_dive",
+      "title": "La arquitectura secreta que controla tus decisiones sin que lo notes",
+      "description": "Imagina caminar por un edificio donde cada pasillo, muro y altura está calculado para disolver tu libre albedrío sin que percibas el menor cambio. La mayoría cree que sus decisiones son propias, pero las asimetrías invisibles y la compresión espacial secuestran la autonomía cognitiva a diario en silencio.\n\nEn este documental revelamos las tácticas ocultas de diseño ambiental que explotan sesgos humanos profundos para manipular la conducta. Aprende a detectar las señales de estrés espacial y descubre cómo blindar tu mente frente al control invisible de los lugares que habitas.\n\n#DiseñoAmbiental #SesgosCognitivos #ManipulacionMental #PsicologiaOscura #Psicologia",
+      "tags": [
+        "psicologia oscura",
+        "conducta humana",
+        "sesgos cognitivos",
+        "influencia social",
+        "subconsciente",
+        "manipulacion mental",
+        "psicologia aplicada"
+      ],
+      "duration_seconds": 2334.36,
+      "youtube_video_id": "jNdiM1nhlO0",
+      "youtube_url": "https://youtu.be/jNdiM1nhlO0",
+      "facebook_video_id": "1482075290059604",
+      "facebook_url": "https://www.facebook.com/1425273207345109/videos/1482075290059604",
+      "publish_at": "2026-12-19T21:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-19T16:27:07.913859+00:00"
     }
   ],
   "activity_logs": [],

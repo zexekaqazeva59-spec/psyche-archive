@@ -99,6 +99,24 @@
       "publish_at_utc": "2026-12-19T19:35:00+00:00",
       "comment_text": "Avez-vous déjà eu l'impression que l'architecture de votre propre maison vous poussait à faire des choix contre votre gré ? Abonnez-vous pour ne pas rater la suite de notre enquête sur l'emprise psychologique des espaces.",
       "retry_count": 0
+    },
+    {
+      "id": "ab274989cd",
+      "platform": "youtube",
+      "lang": "es",
+      "video_id": "jNdiM1nhlO0",
+      "publish_at_utc": "2026-12-19T21:20:00+00:00",
+      "comment_text": "¿Alguna vez sentiste que los espacios por los que caminas moldean tus pensamientos más allá de tu voluntad? Cuéntanos en los comentarios cuál de estas señales psicológicas te sorprendió más.\n\nhttps://www.youtube.com/playlist?list=PLaT14PzBNEp8",
+      "retry_count": 0
+    },
+    {
+      "id": "9dfd4bcd8e",
+      "platform": "facebook",
+      "lang": "es",
+      "video_id": "1482075290059604",
+      "publish_at_utc": "2026-12-19T21:20:00+00:00",
+      "comment_text": "¿En qué lugar de tu ciudad sientes esa extraña claustrofobia o una inexplicable necesidad de escapar de inmediato? Síguenos para descubrir la segunda parte de esta investigación sobre cómo los espacios manipulan tu mente sin que te des cuenta.",
+      "retry_count": 0
     }
   ],
   "perm_alerted_at": {}

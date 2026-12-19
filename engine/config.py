@@ -237,6 +237,51 @@ def compute_publish_at_utc(
     return now + timedelta(hours=6)
 
 
+CORE_VIRAL_HASHTAGS: Dict[str, List[str]] = {
+    "en": ["#DarkPsychology", "#Psychology"],
+    "es": ["#PsicologiaOscura", "#Psicologia"],
+    "de": ["#DunklePsychologie", "#Psychologie"],
+    "fr": ["#PsychologieSombre", "#Psychologie"],
+    "pt": ["#PsicologiaSombria", "#Psicologia"],
+    "ja": ["#ダーク心理学", "#心理学"],
+    "ko": ["#다크심리학", "#심리학"],
+}
+
+
+def build_viral_hashtags(raw_tags: List[str], lang: str, mode: str, platform: str) -> List[str]:
+    """Build 5 clean, high-discovery hashtags: 3 fresh topic tags + 2 high-volume core/format tags."""
+    cleaned: List[str] = []
+    seen: set[str] = set()
+    for t in raw_tags or []:
+        s = str(t).strip().replace("#", "").replace(" ", "")
+        if not s:
+            continue
+        low = s.lower()
+        if low in seen or low in ("shorts", "reels", "fyp", "viral"):
+            continue
+        seen.add(low)
+        cleaned.append(f"#{s}")
+
+    final_tags = cleaned[:3]
+    core_pool = list(CORE_VIRAL_HASHTAGS.get(lang, CORE_VIRAL_HASHTAGS["en"]))
+    if mode == "short":
+        fmt_tag = "#Shorts" if platform == "youtube" else "#Reels"
+        mandatory = [fmt_tag, core_pool[0]]
+    else:
+        mandatory = core_pool[:2]
+
+    for mtag in mandatory:
+        if mtag.lower().lstrip("#") not in {x.lower().lstrip("#") for x in final_tags}:
+            final_tags.append(mtag)
+
+    for extra in cleaned[3:] + core_pool:
+        if len(final_tags) >= 5:
+            break
+        if extra.lower().lstrip("#") not in {x.lower().lstrip("#") for x in final_tags}:
+            final_tags.append(extra)
+    return final_tags[:5]
+
+
 def _fc_match(pattern: str) -> Optional[str]:
     if not shutil.which("fc-match"):
         return None

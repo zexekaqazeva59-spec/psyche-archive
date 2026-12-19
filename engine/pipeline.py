@@ -19,6 +19,7 @@ from engine.config import (
     CHANNELS,
     OUTPUT_DIR,
     TEMP_DIR,
+    build_viral_hashtags,
     compute_exact_publish_utc,
     compute_publish_at_utc,
     determine_auto_mode_and_region,
@@ -141,8 +142,12 @@ def process_language_slot(
         )
 
         hashtags_list = localized.get("hashtags", [])
-        hashtags_str = " ".join(hashtags_list)
-        base_desc = f"{localized.get('description', '')}\n\n{hashtags_str}".strip()
+        yt_hashtags = build_viral_hashtags(hashtags_list, lang, mode, "youtube")
+        fb_hashtags = build_viral_hashtags(hashtags_list, lang, mode, "facebook")
+        yt_hashtags_str = " ".join(yt_hashtags)
+        fb_hashtags_str = " ".join(fb_hashtags)
+        raw_desc_text = str(localized.get("description", "")).strip()
+        base_desc = f"{raw_desc_text}\n\n{yt_hashtags_str}".strip()
 
         # YouTube description: prepend today's Long Video URL ONLY for Short #3 (no chapters/timestamps)
         yt_desc = base_desc
@@ -150,15 +155,24 @@ def process_language_slot(
             prefix = CHANNELS[lang].get("funnel_cta_prefix", "Watch the full breakdown:")
             yt_desc = f"{prefix} {long_info['youtube_url']}\n\n{base_desc}"
 
-        # Facebook Reels caption: strictly ZERO URLs/links, only clean 2-line native hook
+        # Merge sanitized hashtags (without #) into YouTube Studio keyword tags (up to 25)
+        yt_tags: List[str] = list(localized.get("tags", []))
+        seen_kw = {t.lower().strip() for t in yt_tags}
+        for ht in yt_hashtags:
+            kw = ht.lstrip("#").strip()
+            if kw and kw.lower() not in seen_kw:
+                yt_tags.append(kw)
+                seen_kw.add(kw.lower())
+
+        # Facebook Reels caption: strictly ZERO URLs/links, 2-line native hook + 5 clean viral hashtags
         if mode == "short":
             fb_hook = str(localized.get("fb_reel_caption") or "").strip()
             if not fb_hook:
-                desc_lines = [ln.strip() for ln in localized.get("description", "").splitlines() if ln.strip()]
+                desc_lines = [ln.strip() for ln in raw_desc_text.splitlines() if ln.strip()]
                 fb_hook = "\n".join(desc_lines[:2]) if desc_lines else localized["title"]
-            fb_desc = fb_hook
+            fb_desc = f"{fb_hook}\n\n{fb_hashtags_str}".strip()
         else:
-            fb_desc = base_desc
+            fb_desc = f"{raw_desc_text}\n\n{fb_hashtags_str}".strip()
 
         yt_res = publisher.publish_youtube(
             lang=lang,
@@ -167,7 +181,7 @@ def process_language_slot(
             thumbnail_path=thumb_path,
             title=localized["title"],
             description=yt_desc,
-            tags=localized.get("tags", []),
+            tags=yt_tags[:25],
             publish_at_utc=publish_at_utc,
             stagger_index=stagger_idx,
         )

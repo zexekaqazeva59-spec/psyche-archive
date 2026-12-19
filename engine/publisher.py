@@ -80,8 +80,11 @@ class Publisher:
             spec = FORMAT_SPECS[mode]
             base_title = re.sub(r"https?://\S+|www\.\S+", "", title or "", flags=re.IGNORECASE)
             base_title = re.sub(r"\s+", " ", base_title).strip(" -|:")
-            if spec.is_short and len(base_title) <= 62 and "#shorts" not in base_title.lower():
-                clean_title = f"{base_title} #Shorts"
+            if spec.is_short and "#shorts" not in base_title.lower():
+                if len(base_title) <= 62:
+                    clean_title = f"{base_title} #Shorts"
+                else:
+                    clean_title = f"{base_title[:61].rstrip(' ,;:-')}… #Shorts"
             else:
                 clean_title = base_title[:70]
             staggered_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
@@ -173,7 +176,7 @@ class Publisher:
             if spec.is_short:
                 # Never include any URL or link in Facebook Reels captions
                 clean_reel_caption = re.sub(r"https?://\S+|www\.\S+", "", description or title, flags=re.IGNORECASE)
-                clean_reel_caption = "\n".join(line.strip() for line in clean_reel_caption.splitlines() if line.strip())[:500]
+                clean_reel_caption = "\n".join(line.strip() for line in clean_reel_caption.splitlines() if line.strip())[:1000]
                 res = self._upload_fb_reel(page_id, page_token, video_path, clean_reel_caption, sched_ts)
             else:
                 res = self._upload_fb_resumable_video(

@@ -182,8 +182,9 @@ Return ONLY valid JSON:
     def _build_dynamic_hashtags_rule(self, used_sets: List[List[str]], lang_name: str) -> str:
         banned_examples = ", ".join(" ".join(s[:4]) for s in used_sets[:8]) or "none"
         return (
-            f"Generate 5 fresh, video-specific hashtags in {lang_name} tied directly to this exact topic/bias/law. "
-            f"NEVER reuse static generic sets or copy these recent sets: [{banned_examples}]."
+            f"Generate 5 fresh, searchable hashtags in {lang_name}: 3 tied directly to this exact topic/bias/law "
+            f"(using real words viewers search, NOT awkward invented compounds) plus 2 broad psychology/behavior hashtags. "
+            f"NEVER copy these recent sets: [{banned_examples}]."
         )
 
     def _generate_short_script(

@@ -134,6 +134,22 @@ class TestCommentsQueue(unittest.TestCase):
         ang1, _ = hm.get_next_hook_angle("en")
         self.assertIn(ang1, ("A", "B", "C", "D"))
 
+    def test_build_viral_hashtags_yt_and_fb(self) -> None:
+        from engine.config import build_viral_hashtags
+
+        raw = ["MirrorParadox", "#EchoTrap", "SilentPower", "ExtraTag1", "ExtraTag2"]
+        yt_short = build_viral_hashtags(raw, "en", "short", "youtube")
+        fb_short = build_viral_hashtags(raw, "es", "short", "facebook")
+        yt_long = build_viral_hashtags([], "de", "medium", "youtube")
+        self.assertEqual(len(yt_short), 5)
+        self.assertIn("#Shorts", yt_short)
+        self.assertIn("#DarkPsychology", yt_short)
+        self.assertEqual(len(fb_short), 5)
+        self.assertIn("#Reels", fb_short)
+        self.assertIn("#PsicologiaOscura", fb_short)
+        self.assertIn("#DunklePsychologie", yt_long)
+        self.assertIn("#Psychologie", yt_long)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

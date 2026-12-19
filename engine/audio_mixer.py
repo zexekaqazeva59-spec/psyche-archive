@@ -23,7 +23,7 @@ class AudioMixer:
         return files
 
     def _synthesize_ambient_fallback(self, duration_s: float, out_wav: Path) -> Path:
-        """Generate pure atmospheric brown/pink wind noise (zero musical instruments)."""
+        """Generate pure atmospheric brown/pink wind noise + subtle low-frequency hook pulse (zero music)."""
         dur = max(10.0, duration_s + 2.0)
         subprocess.run(
             [
@@ -33,9 +33,14 @@ class AudioMixer:
                 "lavfi",
                 "-i",
                 f"anoisesrc=d={dur:.2f}:c=brown:r=44100:a=0.18",
-                "-af",
-                "lowpass=f=420,highpass=f=45,afade=t=in:st=0:d=2,afade=t=out:st="
-                f"{max(0.5, dur - 2.0):.2f}:d=2",
+                "-f",
+                "lavfi",
+                "-i",
+                f"sine=f=58:d={dur:.2f}:r=44100",
+                "-filter_complex",
+                "[0:a]lowpass=f=420,highpass=f=45[n];"
+                "[1:a]volume='0.06*max(0,sin(2*PI*t/8.0))*exp(-2.5*mod(t,8.0))'[p];"
+                f"[n][p]amix=inputs=2:duration=first,afade=t=in:st=0:d=1.2,afade=t=out:st={max(0.5, dur - 2.0):.2f}:d=2",
                 str(out_wav),
             ],
             capture_output=True,

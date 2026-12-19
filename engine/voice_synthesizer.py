@@ -257,7 +257,7 @@ class VoiceSynthesizer:
         voice = ch["voice"]
         fallback = ch["voice_fallback"]
 
-        rate_pct = 0
+        rate_pct = 6 if mode == "short" else 0
         audio_path, words, duration_s = asyncio.run(
             self._synthesize_all_chunks(
                 chunks, voice, fallback, _format_rate(rate_pct), work_dir, f"{lang}_{mode}"
@@ -356,13 +356,32 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             badge_clean = series_badge.replace("{", "(").replace("}", ")").strip()
             events.append(f"Dialogue: 1,0:00:00.00,0:00:03.60,Badge,,0,0,0,,{badge_clean}")
 
+        def _highlight_impact_word(text_block: str) -> str:
+            """Highlight the strongest keyword in Psyche Gold for Shorts retention."""
+            if not spec.is_short or is_cjk:
+                return text_block
+            # Split by \N lines, find longest clean alpha word >= 5 chars
+            parts = text_block.split(r"\N")
+            best_word = ""
+            for p in parts:
+                for tok in p.split(" "):
+                    alpha = re.sub(r"[^\w]", "", tok)
+                    if len(alpha) > len(best_word) and len(alpha) >= 5:
+                        best_word = tok
+            if not best_word:
+                return text_block
+            return text_block.replace(best_word, f"{{\\c&H0037AFD4&}}{best_word}{{\\c&H00FFFFFF&}}", 1)
+
         def _emit_dialogue(start_ms: float, end_ms: float, raw_txt: str) -> None:
             wrapped, scaled_sz = _fit_text_and_scale(raw_txt, base_font_size, safe_width_px, is_cjk)
             if not wrapped:
                 return
-            prefix = f"{{\\fs{scaled_sz}}}" if scaled_sz else ""
+            styled = _highlight_impact_word(wrapped)
+            pop_anim = r"\fscx92\fscy92\t(0,85,\fscx100\fscy100)" if spec.is_short else ""
+            sz_tag = f"\\fs{scaled_sz}" if scaled_sz else ""
+            prefix = f"{{{pop_anim}{sz_tag}}}" if (pop_anim or sz_tag) else ""
             events.append(
-                f"Dialogue: 0,{_ass_timestamp(start_ms)},{_ass_timestamp(end_ms)},Default,,0,0,0,,{prefix}{wrapped}"
+                f"Dialogue: 0,{_ass_timestamp(start_ms)},{_ass_timestamp(end_ms)},Default,,0,0,0,,{prefix}{styled}"
             )
 
         if words:

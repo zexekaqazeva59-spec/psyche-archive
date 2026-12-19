@@ -276,6 +276,88 @@ class MediaFetcher:
                 logger.warning("Pexels fetch error (%s): %s", q, exc)
         return False
 
+    def _fetch_pexels_video(self, query: str, width: int, height: int, out_path: Path, index: int = 0) -> bool:
+        if not self.pexels_key:
+            return False
+        orientation = "portrait" if height > width else "landscape"
+        base_q = sanitize_stock_query(query, index)
+        for q in (base_q, SAFE_INANIMATE_QUERIES[index % len(SAFE_INANIMATE_QUERIES)]):
+            try:
+                resp = requests.get(
+                    "https://api.pexels.com/videos/search",
+                    headers={"Authorization": self.pexels_key},
+                    params={"query": q[:90], "orientation": orientation, "per_page": 15},
+                    timeout=20,
+                )
+                if resp.status_code != 200:
+                    continue
+                for vid in resp.json().get("videos", []):
+                    mid = f"pexels_vid_{vid.get('id', '')}"
+                    if not vid.get("id") or self.db.is_media_id_used(mid):
+                        continue
+                    meta_blob = " ".join(
+                        [str(vid.get("url", "")), str((vid.get("user") or {}).get("name", ""))]
+                    )
+                    if contains_banned_human_term(meta_blob):
+                        continue
+                    vfiles = [
+                        f for f in (vid.get("video_files") or [])
+                        if f.get("file_type") == "video/mp4" and int(f.get("width") or 0) >= 720
+                    ]
+                    if not vfiles:
+                        continue
+                    vfiles.sort(key=lambda f: abs(int(f.get("width") or 0) - width))
+                    dl_url = vfiles[0].get("link")
+                    if not dl_url:
+                        continue
+                    vr = requests.get(dl_url, timeout=45)
+                    if vr.status_code == 200 and len(vr.content) > 50_000:
+                        out_path.write_bytes(vr.content)
+                        self.db.record_used_media_id(mid, source="pexels_video", query=q)
+                        return True
+            except Exception as exc:
+                logger.warning("Pexels video fetch error (%s): %s", q, exc)
+        return False
+
+    def _fetch_pixabay_video(self, query: str, width: int, height: int, out_path: Path, index: int = 0) -> bool:
+        if not self.pixabay_key:
+            return False
+        base_q = sanitize_stock_query(query, index)
+        for q in (base_q, SAFE_INANIMATE_QUERIES[index % len(SAFE_INANIMATE_QUERIES)]):
+            try:
+                resp = requests.get(
+                    "https://pixabay.com/api/videos/",
+                    params={
+                        "key": self.pixabay_key,
+                        "q": q[:90],
+                        "safesearch": "true",
+                        "per_page": 15,
+                    },
+                    timeout=20,
+                )
+                if resp.status_code != 200:
+                    continue
+                for hit in resp.json().get("hits", []):
+                    mid = f"pixabay_vid_{hit.get('id', '')}"
+                    if not hit.get("id") or self.db.is_media_id_used(mid):
+                        continue
+                    meta_blob = " ".join(str(hit.get(k, "")) for k in ("tags", "pageURL", "user"))
+                    if contains_banned_human_term(meta_blob):
+                        continue
+                    vids = hit.get("videos") or {}
+                    cand = vids.get("medium") or vids.get("large") or vids.get("small") or {}
+                    dl_url = cand.get("url")
+                    if not dl_url:
+                        continue
+                    vr = requests.get(dl_url, timeout=45)
+                    if vr.status_code == 200 and len(vr.content) > 50_000:
+                        out_path.write_bytes(vr.content)
+                        self.db.record_used_media_id(mid, source="pixabay_video", query=q)
+                        return True
+            except Exception as exc:
+                logger.warning("Pixabay video fetch error (%s): %s", q, exc)
+        return False
+
     def _create_fallback_plate(self, width: int, height: int, out_path: Path, index: int) -> None:
         img = Image.new("RGB", (width, height), (7, 8, 11))
         draw = ImageDraw.Draw(img)
@@ -315,9 +397,13 @@ class MediaFetcher:
         used_queries: set[str] = set()
 
         for idx, scene in enumerate(scenes):
-            out_path = visuals_dir / f"scene_{idx:03d}.jpg"
-            if out_path.exists() and out_path.stat().st_size > 10000:
-                paths.append(out_path)
+            out_img = visuals_dir / f"scene_{idx:03d}.jpg"
+            out_vid = visuals_dir / f"scene_{idx:03d}.mp4"
+            if out_vid.exists() and out_vid.stat().st_size > 50000:
+                paths.append(out_vid)
+                continue
+            if out_img.exists() and out_img.stat().st_size > 10000:
+                paths.append(out_img)
                 continue
 
             prompt = scene.get("visual_prompt", "ancient obsidian monolith in golden fog")
@@ -326,14 +412,24 @@ class MediaFetcher:
                 query = SAFE_INANIMATE_QUERIES[(idx + len(used_queries)) % len(SAFE_INANIMATE_QUERIES)]
             used_queries.add(query.lower().strip())
 
-            ok = self._generate_flux_image(prompt, spec.width, spec.height, out_path)
+            # Hybrid visual strategy: keep scene 0 as bespoke Flux/JPG (for thumbnail fallback),
+            # and interleave real HD MP4 motion clips on odd scenes for viral kinetic energy.
+            if idx > 0 and idx % 2 == 1:
+                ok_vid = self._fetch_pexels_video(query, spec.width, spec.height, out_vid, index=idx)
+                if not ok_vid:
+                    ok_vid = self._fetch_pixabay_video(query, spec.width, spec.height, out_vid, index=idx)
+                if ok_vid:
+                    paths.append(out_vid)
+                    continue
+
+            ok = self._generate_flux_image(prompt, spec.width, spec.height, out_img)
             if not ok:
-                ok = self._fetch_pixabay_photo(query, spec.width, spec.height, out_path, index=idx)
+                ok = self._fetch_pixabay_photo(query, spec.width, spec.height, out_img, index=idx)
             if not ok:
-                ok = self._fetch_pexels_photo(query, spec.width, spec.height, out_path, index=idx)
+                ok = self._fetch_pexels_photo(query, spec.width, spec.height, out_img, index=idx)
             if not ok:
                 logger.warning("Using emergency dark-gold fallback plate for scene %d", idx)
-                self._create_fallback_plate(spec.width, spec.height, out_path, idx)
-            paths.append(out_path)
+                self._create_fallback_plate(spec.width, spec.height, out_img, idx)
+            paths.append(out_img)
 
         return paths

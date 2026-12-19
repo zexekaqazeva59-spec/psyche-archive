@@ -46,38 +46,70 @@ class VideoComposer:
 
         clip_files: List[Path] = []
         # NO fade-from-black at 0.0s or between scenes so frame 1 is immediately bright and high-contrast
-        for idx, img in enumerate(image_paths):
+        for idx, media in enumerate(image_paths):
             clip_out = clip_dir / f"clip_{idx:03d}.mp4"
-            zp = self._ken_burns_expr(idx + lang_offset, frames_per_scene, spec.width, spec.height)
-            subprocess.run(
-                [
-                    "ffmpeg",
-                    "-y",
-                    "-loop",
-                    "1",
-                    "-i",
-                    str(img),
-                    "-vf",
-                    f"scale={spec.width}:{spec.height}:force_original_aspect_ratio=increase,"
-                    f"crop={spec.width}:{spec.height},{zp},"
-                    f"eq=contrast=1.08:brightness=0.01:saturation=1.08,"
-                    f"vignette=PI/5,"
-                    f"setsar=1",
-                    "-t",
-                    f"{scene_dur:.3f}",
-                    "-r",
-                    str(spec.fps),
-                    "-c:v",
-                    "libx264",
-                    "-preset",
-                    "ultrafast",
-                    "-pix_fmt",
-                    "yuv420p",
-                    str(clip_out),
-                ],
-                capture_output=True,
-                check=True,
-            )
+            if media.suffix.lower() == ".mp4":
+                subprocess.run(
+                    [
+                        "ffmpeg",
+                        "-y",
+                        "-stream_loop",
+                        "-1",
+                        "-i",
+                        str(media),
+                        "-vf",
+                        f"scale={spec.width}:{spec.height}:force_original_aspect_ratio=increase,"
+                        f"crop={spec.width}:{spec.height},"
+                        f"eq=contrast=1.08:brightness=0.01:saturation=1.10,"
+                        f"vignette=PI/5,"
+                        f"setsar=1",
+                        "-t",
+                        f"{scene_dur:.3f}",
+                        "-r",
+                        str(spec.fps),
+                        "-an",
+                        "-c:v",
+                        "libx264",
+                        "-preset",
+                        "ultrafast",
+                        "-pix_fmt",
+                        "yuv420p",
+                        str(clip_out),
+                    ],
+                    capture_output=True,
+                    check=True,
+                )
+            else:
+                zp = self._ken_burns_expr(idx + lang_offset, frames_per_scene, spec.width, spec.height)
+                subprocess.run(
+                    [
+                        "ffmpeg",
+                        "-y",
+                        "-loop",
+                        "1",
+                        "-i",
+                        str(media),
+                        "-vf",
+                        f"scale={spec.width}:{spec.height}:force_original_aspect_ratio=increase,"
+                        f"crop={spec.width}:{spec.height},{zp},"
+                        f"eq=contrast=1.08:brightness=0.01:saturation=1.08,"
+                        f"vignette=PI/5,"
+                        f"setsar=1",
+                        "-t",
+                        f"{scene_dur:.3f}",
+                        "-r",
+                        str(spec.fps),
+                        "-c:v",
+                        "libx264",
+                        "-preset",
+                        "ultrafast",
+                        "-pix_fmt",
+                        "yuv420p",
+                        str(clip_out),
+                    ],
+                    capture_output=True,
+                    check=True,
+                )
             clip_files.append(clip_out)
 
         concat_txt = work_dir / f"concat_{lang}.txt"
@@ -123,11 +155,12 @@ class VideoComposer:
                 f"x=(w-text_w)/2:y={hook_y}:enable='between(t,0,1.5)'"
             )
 
+        prog_bar = f",drawbox=x=0:y=0:w='iw*min(1,t/{max(1.0, duration_s):.3f})':h=6:color=0xD4AF37@0.88:t=fill"
         vf_chain = (
             f"ass='{ass_escaped}',"
             f"drawtext=text='{watermark}'{font_opt}:fontsize=22:fontcolor=0xD4AF37@0.48:"
             f"x={wm_x}:y={wm_y}:shadowcolor=0x000000@0.6:shadowx=1:shadowy=1"
-            f"{hook_filter}"
+            f"{hook_filter}{prog_bar}"
         )
 
         subprocess.run(

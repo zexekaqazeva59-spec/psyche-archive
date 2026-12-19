@@ -23,30 +23,52 @@ class AudioMixer:
         return files
 
     def _synthesize_ambient_fallback(self, duration_s: float, out_wav: Path) -> Path:
-        """Generate pure atmospheric brown/pink wind noise + subtle low-frequency hook pulse (zero music)."""
+        """Generate pure atmospheric brown noise + smooth 8s sub-bass pulse (zero music, FFmpeg 8 safe)."""
         dur = max(10.0, duration_s + 2.0)
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-f",
-                "lavfi",
-                "-i",
-                f"anoisesrc=d={dur:.2f}:c=brown:r=44100:a=0.18",
-                "-f",
-                "lavfi",
-                "-i",
-                f"sine=f=58:d={dur:.2f}:r=44100",
-                "-filter_complex",
-                "[0:a]lowpass=f=420,highpass=f=45[n];"
-                "[1:a]volume='0.06*max(0,sin(2*PI*t/8.0))*exp(-2.5*mod(t,8.0))'[p];"
-                f"[n][p]amix=inputs=2:duration=first,afade=t=in:st=0:d=1.2,afade=t=out:st={max(0.5, dur - 2.0):.2f}:d=2",
-                str(out_wav),
-            ],
-            capture_output=True,
-            check=True,
-        )
-        return out_wav
+        fade_out_st = max(0.5, dur - 2.0)
+        pulse_cmd = [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"anoisesrc=d={dur:.2f}:c=brown:r=44100:a=0.18",
+            "-f",
+            "lavfi",
+            "-i",
+            f"sine=f=58:d={dur:.2f}:r=44100",
+            "-filter_complex",
+            "[0:a]lowpass=f=420,highpass=f=45[n];"
+            "[1:a]volume=0.05,tremolo=f=0.125:d=0.92[p];"
+            f"[n][p]amix=inputs=2:duration=first,afade=t=in:st=0:d=1.2,afade=t=out:st={fade_out_st:.2f}:d=2",
+            str(out_wav),
+        ]
+        try:
+            subprocess.run(pulse_cmd, capture_output=True, text=True, check=True)
+            return out_wav
+        except subprocess.CalledProcessError as exc:
+            logger.warning(
+                "Sub-bass pulse synth failed (exit %s): %s; falling back to pure brown noise.",
+                exc.returncode,
+                (exc.stderr or "")[-240:].strip(),
+            )
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    f"anoisesrc=d={dur:.2f}:c=brown:r=44100:a=0.18",
+                    "-af",
+                    f"lowpass=f=420,highpass=f=45,afade=t=in:st=0:d=1.5,afade=t=out:st={fade_out_st:.2f}:d=2",
+                    str(out_wav),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            return out_wav
 
     def mix_voice_and_ambient(
         self,
@@ -124,5 +146,9 @@ class AudioMixer:
                 str(out_audio),
             ]
 
-        subprocess.run(cmd, capture_output=True, check=True)
+        try:
+            subprocess.run(cmd, capture_output=True, text=True, check=True)
+        except subprocess.CalledProcessError as exc:
+            logger.error("Audio mix failed (exit %s): %s", exc.returncode, (exc.stderr or "")[-300:].strip())
+            raise
         return out_audio

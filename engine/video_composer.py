@@ -145,7 +145,11 @@ class VideoComposer:
         wm_x = "w-tw-48" if spec.is_short else "w-tw-36"
 
         hook_filter = ""
-        clean_hook = " ".join((hook_text or "").replace("'", "").replace(":", " ").split())[:34]
+        clean_hook = "".join(
+            ch if ch not in "'\":;%,[]{}()\\" else " "
+            for ch in (hook_text or "")
+        )
+        clean_hook = " ".join(clean_hook.split())[:34]
         if clean_hook:
             hook_fs = 52 if spec.is_short else 58
             hook_y = "240" if spec.is_short else "95"
@@ -155,64 +159,106 @@ class VideoComposer:
                 f"x=(w-text_w)/2:y={hook_y}:enable='between(t,0,1.5)'"
             )
 
-        prog_bar = f",drawbox=x=0:y=0:w='iw*min(1,t/{max(1.0, duration_s):.3f})':h=6:color=0xD4AF37@0.88:t=fill"
+        safe_dur = max(1.0, duration_s)
         hud_x = "48" if spec.is_short else "36"
         hud_y = "102" if spec.is_short else "36"
         hud_timer = (
             f",drawtext=text='REC  %{{pts\\:hms}}'{font_opt}:fontsize=20:fontcolor=0xD4AF37@0.72:"
             f"x={hud_x}:y={hud_y}:shadowcolor=0x000000@0.7:shadowx=1:shadowy=1"
         )
-        vf_chain = (
+        base_vf_chain = (
             f"ass='{ass_escaped}',"
             f"drawtext=text='{watermark}'{font_opt}:fontsize=22:fontcolor=0xD4AF37@0.48:"
             f"x={wm_x}:y={wm_y}:shadowcolor=0x000000@0.6:shadowx=1:shadowy=1"
-            f"{hook_filter}{prog_bar}{hud_timer}"
+            f"{hook_filter}"
         )
 
         wave_w, wave_h = (440, 52) if spec.is_short else (360, 42)
         wave_x = "(W-w)/2" if spec.is_short else "W-w-36"
         wave_y = "H-340" if spec.is_short else "H-88"
         filter_complex = (
+            f"color=c=0xD4AF37@0.88:s={spec.width}x6:r={spec.fps}[pbar];"
             f"[1:a]asplit=2[aout][awave];"
             f"[awave]showwaves=s={wave_w}x{wave_h}:mode=cline:colors=0xD4AF37@0.72:rate={spec.fps},format=rgba[wave];"
-            f"[0:v]{vf_chain}[vbase];"
-            f"[vbase][wave]overlay={wave_x}:{wave_y}:shortest=1[vout]"
+            f"[0:v]{base_vf_chain}{hud_timer}[vbase];"
+            f"[vbase][pbar]overlay=x='-W+W*t/{safe_dur:.3f}':y=0:shortest=1[vbar];"
+            f"[vbar][wave]overlay={wave_x}:{wave_y}:shortest=1[vout]"
         )
 
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-i",
-                str(raw_video),
-                "-i",
-                str(audio_path),
-                "-filter_complex",
-                filter_complex,
-                "-map",
-                "[vout]",
-                "-map",
-                "[aout]",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-crf",
-                "21",
-                "-pix_fmt",
-                "yuv420p",
-                "-c:a",
-                "aac",
-                "-b:a",
-                "192k",
-                "-movflags",
-                "+faststart",
-                "-shortest",
-                str(out_mp4),
-            ],
-            capture_output=True,
-            check=True,
-        )
+        render_cmd = [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(raw_video),
+            "-i",
+            str(audio_path),
+            "-filter_complex",
+            filter_complex,
+            "-map",
+            "[vout]",
+            "-map",
+            "[aout]",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-movflags",
+            "+faststart",
+            "-shortest",
+            str(out_mp4),
+        ]
+        try:
+            subprocess.run(render_cmd, capture_output=True, text=True, check=True)
+        except subprocess.CalledProcessError as exc:
+            logger.warning(
+                "[%s] HUD filter_complex failed (exit %s): %s; retrying with safe core render.",
+                lang,
+                exc.returncode,
+                (exc.stderr or "")[-260:].strip(),
+            )
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    str(raw_video),
+                    "-i",
+                    str(audio_path),
+                    "-vf",
+                    base_vf_chain,
+                    "-map",
+                    "0:v:0",
+                    "-map",
+                    "1:a:0",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "veryfast",
+                    "-crf",
+                    "21",
+                    "-pix_fmt",
+                    "yuv420p",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "192k",
+                    "-movflags",
+                    "+faststart",
+                    "-shortest",
+                    str(out_mp4),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
 
         for cf in clip_files:
             cf.unlink(missing_ok=True)

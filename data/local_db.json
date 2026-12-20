@@ -978,6 +978,12 @@
       "normalized_topic": "the clavicular dip how an unseen collarbone microdrop betrays absolute psychological submission in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-20T07:57:24.036272+00:00"
+    },
+    {
+      "topic": "The Janus Backlash: How Exaggerating a Coercive Demand Past Its Logical Limit Instantly Weaponizes Absurdity to Paralyze a Manipulator",
+      "normalized_topic": "the janus backlash how exaggerating a coercive demand past its logical limit instantly weaponizes absurdity to paralyze a manipulator",
+      "mode": "short",
+      "created_at": "2026-12-20T08:20:50.406376+00:00"
     }
   ],
   "used_media_ids": [
@@ -2844,7 +2850,18 @@
     "9937087",
     "pixabay_vid_201528",
     "9433801",
-    "pixabay_vid_95174"
+    "pixabay_vid_95174",
+    "4859330",
+    "pixabay_vid_18392",
+    "pixabay_vid_385636",
+    "406910",
+    "pixabay_vid_93004",
+    "8083484",
+    "pixabay_vid_32248",
+    "6769948",
+    "pixabay_vid_4968",
+    "5174879",
+    "pixabay_vid_152222"
   ],
   "videos": [
     {
@@ -7367,6 +7384,39 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-20T07:57:25.327062+00:00"
+    },
+    {
+      "topic": "The Janus Backlash: How Exaggerating a Coercive Demand Past Its Logical Limit Instantly Weaponizes Absurdity to Paralyze a Manipulator",
+      "language": "ja",
+      "mode": "short",
+      "title": "もし理不尽な要求を極限まで肥大化させたら、支配者の脳内はどうエラーを起こすのか？",
+      "description": "本編の完全解説はこちら： https://youtu.be/DihZhxGM1C4\n\n巧妙な心理的プレッシャーや強要を仕掛けられた際、あえて相手の要求を論理の極限を超えて過剰に肯定・肥大化させることで、相手の認知システムを一時的に麻痺させる「ヤヌスの反動」のメカニズムを解き明かします。支配欲が暴走する瞬間に、あえて不条理の壁を最大化させることで、主導権を完全に取り戻す逆転の心理トリックに迫ります。\n\n本編では、人間関係のパワーバランスを覆す高度な防衛戦術と、マニピュレーターの行動原理を根底から無力化する具体的な思考の切り替え方を詳しく解説しています。無意識の領域で優位に立ち、巧妙な誘導から身を守るための実践的な深層心理アプローチをぜひ今日のエピソードでお確かめください。\n\n#ヤヌスの反動 #要求の過剰適応 #不条理の防衛 #Shorts #ダーク心理学",
+      "tags": [
+        "ヤヌスの反動",
+        "過剰適応の罠",
+        "心理的強制の無効化",
+        "マニピュレーター対策",
+        "逆転の心理術",
+        "認知の麻痺",
+        "論理の崩壊",
+        "行動心理学",
+        "無意識の防衛",
+        "対人支配の打破",
+        "不条理の武器化",
+        "主導権の掌握",
+        "心理的バウンダリー",
+        "ダークサイコロジー",
+        "人間関係の主導権"
+      ],
+      "duration_seconds": 28.75,
+      "youtube_video_id": "PVsagvVWE5U",
+      "youtube_url": "https://www.youtube.com/shorts/PVsagvVWE5U",
+      "facebook_video_id": "1145431998491267",
+      "facebook_url": "https://www.facebook.com/reel/1145431998491267",
+      "publish_at": "2026-12-20T13:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-20T08:20:51.775722+00:00"
     }
   ],
   "activity_logs": [],

@@ -960,6 +960,12 @@
       "normalized_topic": "the sieve lattice how layered acoustic interference and geometric repetition weaponize subconscious fatigue to rewrite independent choice",
       "mode": "deep_dive",
       "created_at": "2026-12-20T07:15:47.097785+00:00"
+    },
+    {
+      "topic": "The Tragus Twitch: How an Invisible Ear-Cartilage Micro-Spasm Betrays Absolute Strategic Surrender in the First Two Seconds",
+      "normalized_topic": "the tragus twitch how an invisible earcartilage microspasm betrays absolute strategic surrender in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-20T07:31:42.194384+00:00"
     }
   ],
   "used_media_ids": [
@@ -2800,7 +2806,16 @@
     "5167943",
     "pixabay_vid_207982",
     "1818066",
-    "pixabay_vid_171184"
+    "pixabay_vid_171184",
+    "484707",
+    "pixabay_vid_2381",
+    "8341706",
+    "pixabay_vid_1565",
+    "3485548",
+    "pixabay_vid_138113",
+    "2001912",
+    "pixabay_vid_40054",
+    "8907389"
   ],
   "videos": [
     {
@@ -7224,6 +7239,39 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-20T07:15:48.283924+00:00"
+    },
+    {
+      "topic": "The Tragus Twitch: How an Invisible Ear-Cartilage Micro-Spasm Betrays Absolute Strategic Surrender in the First Two Seconds",
+      "language": "de",
+      "mode": "short",
+      "title": "Gesetz #01 (Teil 1/5): Wenn das Ohr verrät, wer kapituliert",
+      "description": "Entdecke das erste Gesetz der dunklen Überzeugung und enthülle die verborgene Physiologie der strategischen Kapitulation. Wenn das Knorpelgewebe im Ohr unbewusst kontrahiert, bricht die mentale Barriere, lange bevor das erste Wort gesprochen wird.\n\nTauche ein in die Tiefen der unbewussten Körpersprache und lerne, die Mikro-Signale zu entschlüsseln, die das menschliche Unterbewusstsein gnadenlos preisgibt. Erlebe die 5-teilige Miniserie 'Die 5 stillen Gesetze der dunklen Überzeugung' und meistere die Kunst der absoluten Verhaltenskontrolle.\n\n#TragusZucken #KnorpelReflex #StrategischeKapitulation #Shorts #DunklePsychologie",
+      "tags": [
+        "Tragus Zucken",
+        "Dunkle Psychologie",
+        "Körpersprache Geheimnisse",
+        "Mikro Expressionen",
+        "Unbewusste Signale",
+        "Verhandlung Taktik",
+        "Mentale Kontrolle",
+        "Subkostante Verhaltensweisen",
+        "Ohrmuschel Reflex",
+        "Psychologische Kriegsführung",
+        "Kognitive Biases",
+        "Täuschende Mimik",
+        "Unbewusster Verrat",
+        "Strategische Dominanz",
+        "Psyche Archive Deutsch"
+      ],
+      "duration_seconds": 39.5,
+      "youtube_video_id": "M_5tTKz5Rjo",
+      "youtube_url": "https://www.youtube.com/shorts/M_5tTKz5Rjo",
+      "facebook_video_id": "1839345990672454",
+      "facebook_url": "https://www.facebook.com/reel/1839345990672454",
+      "publish_at": "2026-12-20T12:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-20T07:31:42.974969+00:00"
     }
   ],
   "activity_logs": [],

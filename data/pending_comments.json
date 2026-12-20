@@ -1,15 +1,5 @@
 {
   "brand": "Psyche Archive",
-  "pending": [
-    {
-      "id": "7059f2a815",
-      "platform": "facebook",
-      "lang": "ko",
-      "video_id": "2051518698848210",
-      "publish_at_utc": "2026-12-20T03:50:00+00:00",
-      "comment_text": "대화 중 무의식적으로 팔자주름에 힘이 들어갔던 순간이 기억나시나요? 다음 파트에서는 이 미세한 균열을 완벽하게 차단하는 구체적인 실전 대화법을 공개하니, 팔로우하고 놓치지 마세요!",
-      "retry_count": 0
-    }
-  ],
+  "pending": [],
   "perm_alerted_at": {}
 }

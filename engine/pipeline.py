@@ -17,6 +17,7 @@ from engine.comments_queue import enqueue_comment, process_pending_comments
 from engine.config import (
     BDT_TZ,
     CHANNELS,
+    COUNTRY_SCHEDULE,
     OUTPUT_DIR,
     TEMP_DIR,
     build_viral_hashtags,
@@ -167,6 +168,11 @@ def process_language_slot(
         # Facebook Reels caption: strictly ZERO URLs/links, title + hook + 5 localized viral hashtags at top
         if mode == "short":
             fb_hook = str(localized.get("fb_reel_caption") or "").strip()
+            fb_hook = "\n".join(
+                re.sub(r"^\s*(?:Line\s*\d+|Hook\s*\d*)\s*:\s*", "", ln, flags=re.IGNORECASE).strip()
+                for ln in fb_hook.splitlines()
+                if ln.strip()
+            )
             if not fb_hook:
                 desc_lines = [ln.strip() for ln in raw_desc_text.splitlines() if ln.strip()]
                 fb_hook = "\n".join(desc_lines[:2]) if desc_lines else ""
@@ -412,25 +418,24 @@ def run_pipeline(
     if not results:
         return
 
-    # Build Horizon-matched Telegram notification (NO pin alerts)
+    # Build single batch Telegram notification (4/day, 14 links + Local & BST publish times)
+    from zoneinfo import ZoneInfo
+
     lines: List[str] = []
     ok_results = [r for r in results if r["status"] == "ok"]
     if ok_results:
         first = ok_results[0]
-        pub_utc = first["publish_utc"]
-        bst_dt = pub_utc.astimezone(BDT_TZ)
         mode_label = {
             "short": "SHORT",
             "medium": "MEDIUM 8-12m",
             "deep_dive": "DEEP-DIVE 30-40m",
         }.get(first["mode"], first["mode"].upper())
-        scope_label = first["slot_type"].upper() if len(ok_results) == 1 else f"ALL | {mode_label}"
+        scope_label = f"{first['slot_type'].upper()} | {mode_label}" if len(ok_results) > 1 else first["slot_type"].upper()
 
         lines.extend(
             [
-                f"⏰ <b>PRE-SCHEDULED ({scope_label}) READY!</b>",
-                f"🎯 Launch: {bst_dt.strftime('%I:%M %p BST')} ({pub_utc.strftime('%H:%M UTC')})",
-                f"✨ {len(ok_results)} Channel{'s' if len(ok_results) > 1 else ''} Locked & Subtitled!",
+                f"⏰ <b>BATCH ({scope_label}) SCHEDULED!</b>",
+                f"✨ {len(ok_results)}/{len(results)} Channels Ready (Auto-DST Native Times)",
                 "",
                 f"📌 Title: {first['title']}",
                 f"⏱️ Duration: {_format_duration_display(first['duration'])}",
@@ -441,15 +446,21 @@ def run_pipeline(
 
     for r in results:
         if r["status"] == "ok":
+            lang_code = r["language"]
+            pub_u = r["publish_utc"]
+            bst_dt = pub_u.astimezone(BDT_TZ)
+            tz_name = (COUNTRY_SCHEDULE.get((lang_code, r["slot_type"])) or {}).get("iana_tz", "UTC")
+            loc_dt = pub_u.astimezone(ZoneInfo(tz_name))
+            time_line = f"{loc_dt.strftime('%I:%M %p %Z')} | {bst_dt.strftime('%I:%M %p BST')}"
             yt_val = r["youtube"].get("url") or r["youtube"].get("reason", "-")
             fb_val = r["facebook"].get("url") or r["facebook"].get("reason", "-")
             lines.append(
-                f"🌐 <b>[{r['language'].upper()}]:</b>\n"
-                f"   🔴 YouTube: {yt_val}\n"
-                f"   🔵 Facebook: {fb_val}"
+                f"🌐 <b>[{lang_code.upper()}]</b> ({time_line}):\n"
+                f"   🔴 YT: {yt_val}\n"
+                f"   🔵 FB: {fb_val}"
             )
             if r.get("long_link"):
-                lines.append(f"   🔗 Long Video: {r['long_link']}")
+                lines.append(f"   🔗 Long: {r['long_link']}")
             lines.append("")
         else:
             lines.append(f"❌ <b>[{r['language'].upper()} | {r['slot_type'].upper()}]:</b> {r.get('error', 'unknown')}\n")

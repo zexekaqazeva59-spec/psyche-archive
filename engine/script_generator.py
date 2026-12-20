@@ -308,6 +308,12 @@ Return ONLY valid JSON:
         if not data.get("scenes"):
             raise ValueError(f"Short script for {lang}/{slot_type} returned zero scenes.")
         data["title"] = clean_no_url_title(data.get("title", topic), max_len=70)
+        if data.get("fb_reel_caption"):
+            data["fb_reel_caption"] = "\n".join(
+                re.sub(r"^\s*(?:Line\s*\d+|Hook\s*\d*)\s*:\s*", "", ln, flags=re.IGNORECASE).strip()
+                for ln in str(data["fb_reel_caption"]).splitlines()
+                if ln.strip()
+            )
         data.setdefault("series_badge", series_badge)
         data.setdefault("series_part", part)
         return data

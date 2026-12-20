@@ -11,7 +11,9 @@ from typing import Any, Dict, List
 
 import requests
 
-from engine.config import PENDING_COMMENTS_PATH, get_env_for_channel, logger
+from engine.config import BASE_DIR, PENDING_COMMENTS_PATH, get_env_for_channel, logger
+
+LOCAL_DB_PATH = BASE_DIR / "data" / "local_db.json"
 
 FB_GRAPH_BASE = "https://graph.facebook.com/v21.0"
 YT_API_BASE = "https://www.googleapis.com/youtube/v3"
@@ -42,6 +44,32 @@ def _write_queue(data: Dict[str, Any]) -> None:
     with _LOCK:
         PENDING_COMMENTS_PATH.parent.mkdir(parents=True, exist_ok=True)
         PENDING_COMMENTS_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _load_commented_ids() -> set[str]:
+    if not LOCAL_DB_PATH.exists():
+        return set()
+    try:
+        db = json.loads(LOCAL_DB_PATH.read_text(encoding="utf-8"))
+        return {str(x) for x in (db.get("commented_ids") or [])}
+    except Exception:
+        return set()
+
+
+def _record_commented_id(platform: str, vid: str) -> None:
+    if not LOCAL_DB_PATH.exists():
+        return
+    try:
+        with _LOCK:
+            db = json.loads(LOCAL_DB_PATH.read_text(encoding="utf-8"))
+            cids = db.setdefault("commented_ids", [])
+            sig = f"{platform}:{vid}"
+            if sig not in cids:
+                cids.insert(0, sig)
+                db["commented_ids"] = cids[:1000]
+                LOCAL_DB_PATH.write_text(json.dumps(db, indent=2, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
 
 
 def _send_telegram_alert(text: str) -> None:
@@ -257,6 +285,7 @@ def process_pending_comments() -> Dict[str, int]:
         now = datetime.now(timezone.utc)
         kept: List[Dict[str, Any]] = []
         alerted_map: Dict[str, str] = data.setdefault("perm_alerted_at", {})
+        commented_ids = _load_commented_ids()
 
         def _maybe_perm_alert(platform: str, lang: str, vid: str, err_detail: str) -> None:
             key = f"{platform}:{lang}"
@@ -299,6 +328,11 @@ def process_pending_comments() -> Dict[str, int]:
                 kept.append(item)
                 continue
 
+            if f"{platform}:{vid}" in commented_ids:
+                logger.info("[%s] Zero-duplicate DB lock skipped %s %s (already commented)", lang, platform, vid)
+                stats["removed"] += 1
+                continue
+
             try:
                 if platform == "youtube":
                     outcome = _post_youtube_comment(lang, vid, text)
@@ -313,6 +347,8 @@ def process_pending_comments() -> Dict[str, int]:
                         logger.info("[%s] Posted first comment on %s %s", lang, platform, vid)
                     else:
                         logger.info("[%s] Comment already exists on %s %s; marking posted", lang, platform, vid)
+                    _record_commented_id(platform, vid)
+                    commented_ids.add(f"{platform}:{vid}")
                     alerted_map.pop(f"{platform}:{lang}", None)
                     stats["posted"] += 1
                     continue

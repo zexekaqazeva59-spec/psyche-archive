@@ -33,8 +33,8 @@ class Publisher:
     def _apply_jitter(self, label: str) -> None:
         if self.skip_jitter:
             return
-        delay_s = random.randint(180, 720)  # 3 to 12 minutes randomized jitter
-        logger.info("[%s] Applying randomized API jitter delay: %ds (%.1fm)", label, delay_s, delay_s / 60.0)
+        delay_s = random.randint(20, 45)  # Lightweight anti-burst API jitter for 7-language batches
+        logger.info("[%s] Applying API jitter delay: %ds", label, delay_s)
         time.sleep(delay_s)
 
     def should_publish_youtube(self) -> bool:
@@ -85,7 +85,7 @@ class Publisher:
                 clean_title = format_yt_shorts_title(title, hashtags or [], max_len=100)
             else:
                 clean_title = base_title[:70]
-            staggered_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
+            staggered_dt = publish_at_utc
 
             body = {
                 "snippet": {
@@ -165,10 +165,10 @@ class Publisher:
         self._apply_jitter(f"FB:{lang}")
 
         spec = FORMAT_SPECS[mode]
-        scheduled_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
+        scheduled_dt = publish_at_utc
         min_allowed = datetime.now(timezone.utc) + timedelta(minutes=16)
         if scheduled_dt < min_allowed:
-            scheduled_dt = min_allowed + timedelta(minutes=5 * stagger_index)
+            scheduled_dt = min_allowed
 
         sched_ts = int(scheduled_dt.timestamp())
 

@@ -2,26 +2,10 @@ name: Psyche Archive - Shorts & Reels Factory
 
 on:
   schedule:
-    # 6-hour early pre-rendering for all 21 daily Shorts/Reels slots (UTC = BDT - 6h)
-    - cron: '20 21 * * *' # JA Short #1 (Render 03:20 BDT -> Publish 09:20 BDT)
-    - cron: '50 21 * * *' # KO Short #1 (Render 03:50 BDT -> Publish 09:50 BDT)
-    - cron: '20 3 * * *'  # JA Short #2 (Render 09:20 BDT -> Publish 15:20 BDT)
-    - cron: '50 3 * * *'  # KO Short #2 (Render 09:50 BDT -> Publish 15:50 BDT)
-    - cron: '20 6 * * *'  # DE Short #1 (Render 12:20 BDT -> Publish 18:20 BDT)
-    - cron: '35 6 * * *'  # FR Short #1 (Render 12:35 BDT -> Publish 18:35 BDT)
-    - cron: '50 6 * * *'  # ES Short #1 (Render 12:50 BDT -> Publish 18:50 BDT)
-    - cron: '20 7 * * *'  # JA Short #3 (Render 13:20 BDT -> Publish 19:20 BDT)
-    - cron: '50 7 * * *'  # KO Short #3 (Render 13:50 BDT -> Publish 19:50 BDT)
-    - cron: '20 9 * * *'  # PT Short #1 (Render 15:20 BDT -> Publish 21:20 BDT)
-    - cron: '20 11 * * *' # DE Short #2 & EN Short #1 (Render 17:20 BDT -> Publish 23:20 BDT)
-    - cron: '35 11 * * *' # FR Short #2 (Render 17:35 BDT -> Publish 23:35 BDT)
-    - cron: '20 13 * * *' # ES Short #2 (Render 19:20 BDT -> Publish 01:20 BDT)
-    - cron: '20 15 * * *' # DE Short #3 & PT Short #2 (Render 21:20 BDT -> Publish 03:20 BDT)
-    - cron: '35 15 * * *' # FR Short #3 (Render 21:35 BDT -> Publish 03:35 BDT)
-    - cron: '20 16 * * *' # EN Short #2 (Render 22:20 BDT -> Publish 04:20 BDT)
-    - cron: '20 18 * * *' # ES Short #3 (Render 00:20 BDT -> Publish 06:20 BDT)
-    - cron: '20 19 * * *' # PT Short #3 (Render 01:20 BDT -> Publish 07:20 BDT)
-    - cron: '50 20 * * *' # EN Short #3 (Render 02:50 BDT -> Publish 08:50 BDT)
+    # 3 Daily Shorts/Reels Batches (all 7 languages per batch; BDT = UTC+6)
+    - cron: '0 17 * * *'   # Batch 1 — Short #1 (Render 11:00 PM BDT)
+    - cron: '30 1 * * *'   # Batch 2 — Short #2 (Render 07:30 AM BDT)
+    - cron: '30 11 * * *'  # Batch 4 — Short #3 (Render 05:30 PM BDT)
   workflow_dispatch:
     inputs:
       language:

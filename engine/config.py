@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
 
@@ -120,68 +121,64 @@ CHANNELS_CONFIG = load_channels_config()
 CHANNELS: Dict[str, Dict[str, Any]] = CHANNELS_CONFIG["channels"]
 
 
-# Exact Country Prime-Time Schedule (BDT = UTC+6, Render 6h early, +20m offset from Horizon Archive)
-# Format: (lang, slot_type): {"publish_bdt": (HH, MM), "render_utc": (HH, MM), "publish_utc": (HH, MM)}
-COUNTRY_SCHEDULE: Dict[Tuple[str, str], Dict[str, Tuple[int, int]]] = {
-    # Japanese (Tokyo)
-    ("ja", "short_1"): {"publish_bdt": (9, 20), "render_utc": (21, 20), "publish_utc": (3, 20)},
-    ("ja", "short_2"): {"publish_bdt": (15, 20), "render_utc": (3, 20), "publish_utc": (9, 20)},
-    ("ja", "long"): {"publish_bdt": (17, 20), "render_utc": (5, 20), "publish_utc": (11, 20)},
-    ("ja", "short_3"): {"publish_bdt": (19, 20), "render_utc": (7, 20), "publish_utc": (13, 20)},
-    # Korean (Seoul)
-    ("ko", "short_1"): {"publish_bdt": (9, 50), "render_utc": (21, 50), "publish_utc": (3, 50)},
-    ("ko", "short_2"): {"publish_bdt": (15, 50), "render_utc": (3, 50), "publish_utc": (9, 50)},
-    ("ko", "long"): {"publish_bdt": (17, 50), "render_utc": (5, 50), "publish_utc": (11, 50)},
-    ("ko", "short_3"): {"publish_bdt": (19, 50), "render_utc": (7, 50), "publish_utc": (13, 50)},
-    # German (Berlin)
-    ("de", "short_1"): {"publish_bdt": (18, 20), "render_utc": (6, 20), "publish_utc": (12, 20)},
-    ("de", "short_2"): {"publish_bdt": (23, 20), "render_utc": (11, 20), "publish_utc": (17, 20)},
-    ("de", "long"): {"publish_bdt": (1, 20), "render_utc": (13, 20), "publish_utc": (19, 20)},
-    ("de", "short_3"): {"publish_bdt": (3, 20), "render_utc": (15, 20), "publish_utc": (21, 20)},
-    # French (Paris)
-    ("fr", "short_1"): {"publish_bdt": (18, 35), "render_utc": (6, 35), "publish_utc": (12, 35)},
-    ("fr", "short_2"): {"publish_bdt": (23, 35), "render_utc": (11, 35), "publish_utc": (17, 35)},
-    ("fr", "long"): {"publish_bdt": (1, 35), "render_utc": (13, 35), "publish_utc": (19, 35)},
-    ("fr", "short_3"): {"publish_bdt": (3, 35), "render_utc": (15, 35), "publish_utc": (21, 35)},
-    # Spanish (Spain / LatAm)
-    ("es", "short_1"): {"publish_bdt": (18, 50), "render_utc": (6, 50), "publish_utc": (12, 50)},
-    ("es", "short_2"): {"publish_bdt": (1, 20), "render_utc": (13, 20), "publish_utc": (19, 20)},
-    ("es", "long"): {"publish_bdt": (3, 20), "render_utc": (15, 20), "publish_utc": (21, 20)},
-    ("es", "short_3"): {"publish_bdt": (6, 20), "render_utc": (18, 20), "publish_utc": (0, 20)},
-    # Portuguese (Brazil)
-    ("pt", "short_1"): {"publish_bdt": (21, 20), "render_utc": (9, 20), "publish_utc": (15, 20)},
-    ("pt", "short_2"): {"publish_bdt": (3, 20), "render_utc": (15, 20), "publish_utc": (21, 20)},
-    ("pt", "long"): {"publish_bdt": (5, 20), "render_utc": (17, 20), "publish_utc": (23, 20)},
-    ("pt", "short_3"): {"publish_bdt": (7, 20), "render_utc": (19, 20), "publish_utc": (1, 20)},
-    # English (US / UK)
-    ("en", "short_1"): {"publish_bdt": (23, 20), "render_utc": (11, 20), "publish_utc": (17, 20)},
-    ("en", "short_2"): {"publish_bdt": (4, 20), "render_utc": (16, 20), "publish_utc": (22, 20)},
-    ("en", "long"): {"publish_bdt": (6, 50), "render_utc": (18, 50), "publish_utc": (0, 50)},
-    ("en", "short_3"): {"publish_bdt": (8, 50), "render_utc": (20, 50), "publish_utc": (2, 50)},
+# Auto-DST IANA Native Country Schedule + 4 Daily Render Batches (BDT = UTC+6)
+BATCH_LANG_ORDER: List[str] = ["ja", "ko", "de", "fr", "es", "pt", "en"]
+
+BATCH_CRONS: Dict[str, Tuple[str, str]] = {
+    "0 17 * * *": ("shorts", "short_1"),   # Batch 1: 11:00 PM BDT
+    "30 1 * * *": ("shorts", "short_2"),   # Batch 2: 07:30 AM BDT
+    "30 6 * * *": ("long", "long"),        # Batch 3: 12:30 PM BDT
+    "30 11 * * *": ("shorts", "short_3"),  # Batch 4: 05:30 PM BDT
+}
+
+COUNTRY_SCHEDULE: Dict[Tuple[str, str], Dict[str, Any]] = {
+    # Japanese (Asia/Tokyo)
+    ("ja", "short_1"): {"iana_tz": "Asia/Tokyo", "local_hm": (8, 0), "publish_bdt": (5, 0), "publish_utc": (23, 0)},
+    ("ja", "short_2"): {"iana_tz": "Asia/Tokyo", "local_hm": (12, 30), "publish_bdt": (9, 30), "publish_utc": (3, 30)},
+    ("ja", "long"): {"iana_tz": "Asia/Tokyo", "local_hm": (18, 0), "publish_bdt": (15, 0), "publish_utc": (9, 0)},
+    ("ja", "short_3"): {"iana_tz": "Asia/Tokyo", "local_hm": (21, 0), "publish_bdt": (18, 0), "publish_utc": (12, 0)},
+    # Korean (Asia/Seoul)
+    ("ko", "short_1"): {"iana_tz": "Asia/Seoul", "local_hm": (8, 30), "publish_bdt": (5, 30), "publish_utc": (23, 30)},
+    ("ko", "short_2"): {"iana_tz": "Asia/Seoul", "local_hm": (13, 0), "publish_bdt": (10, 0), "publish_utc": (4, 0)},
+    ("ko", "long"): {"iana_tz": "Asia/Seoul", "local_hm": (18, 30), "publish_bdt": (15, 30), "publish_utc": (9, 30)},
+    ("ko", "short_3"): {"iana_tz": "Asia/Seoul", "local_hm": (21, 30), "publish_bdt": (18, 30), "publish_utc": (12, 30)},
+    # German (Europe/Berlin)
+    ("de", "short_1"): {"iana_tz": "Europe/Berlin", "local_hm": (9, 0), "publish_bdt": (14, 0), "publish_utc": (8, 0)},
+    ("de", "short_2"): {"iana_tz": "Europe/Berlin", "local_hm": (13, 0), "publish_bdt": (18, 0), "publish_utc": (12, 0)},
+    ("de", "long"): {"iana_tz": "Europe/Berlin", "local_hm": (17, 0), "publish_bdt": (22, 0), "publish_utc": (16, 0)},
+    ("de", "short_3"): {"iana_tz": "Europe/Berlin", "local_hm": (21, 0), "publish_bdt": (2, 0), "publish_utc": (20, 0)},
+    # French (Europe/Paris)
+    ("fr", "short_1"): {"iana_tz": "Europe/Paris", "local_hm": (9, 30), "publish_bdt": (14, 30), "publish_utc": (8, 30)},
+    ("fr", "short_2"): {"iana_tz": "Europe/Paris", "local_hm": (13, 30), "publish_bdt": (18, 30), "publish_utc": (12, 30)},
+    ("fr", "long"): {"iana_tz": "Europe/Paris", "local_hm": (17, 30), "publish_bdt": (22, 30), "publish_utc": (16, 30)},
+    ("fr", "short_3"): {"iana_tz": "Europe/Paris", "local_hm": (21, 30), "publish_bdt": (2, 30), "publish_utc": (20, 30)},
+    # Spanish (America/Mexico_City — LatAm + Spain overlap)
+    ("es", "short_1"): {"iana_tz": "America/Mexico_City", "local_hm": (6, 30), "publish_bdt": (18, 30), "publish_utc": (12, 30)},
+    ("es", "short_2"): {"iana_tz": "America/Mexico_City", "local_hm": (11, 30), "publish_bdt": (23, 30), "publish_utc": (17, 30)},
+    ("es", "long"): {"iana_tz": "America/Mexico_City", "local_hm": (14, 30), "publish_bdt": (2, 30), "publish_utc": (20, 30)},
+    ("es", "short_3"): {"iana_tz": "America/Mexico_City", "local_hm": (18, 30), "publish_bdt": (6, 30), "publish_utc": (0, 30)},
+    # Portuguese (America/Sao_Paulo — Brazil + Portugal overlap)
+    ("pt", "short_1"): {"iana_tz": "America/Sao_Paulo", "local_hm": (10, 0), "publish_bdt": (19, 0), "publish_utc": (13, 0)},
+    ("pt", "short_2"): {"iana_tz": "America/Sao_Paulo", "local_hm": (15, 0), "publish_bdt": (0, 0), "publish_utc": (18, 0)},
+    ("pt", "long"): {"iana_tz": "America/Sao_Paulo", "local_hm": (18, 0), "publish_bdt": (3, 0), "publish_utc": (21, 0)},
+    ("pt", "short_3"): {"iana_tz": "America/Sao_Paulo", "local_hm": (21, 30), "publish_bdt": (6, 30), "publish_utc": (0, 30)},
+    # English (America/New_York)
+    ("en", "short_1"): {"iana_tz": "America/New_York", "local_hm": (9, 0), "publish_bdt": (20, 0), "publish_utc": (14, 0)},
+    ("en", "short_2"): {"iana_tz": "America/New_York", "local_hm": (14, 0), "publish_bdt": (1, 0), "publish_utc": (19, 0)},
+    ("en", "long"): {"iana_tz": "America/New_York", "local_hm": (18, 0), "publish_bdt": (5, 0), "publish_utc": (23, 0)},
+    ("en", "short_3"): {"iana_tz": "America/New_York", "local_hm": (21, 0), "publish_bdt": (8, 0), "publish_utc": (2, 0)},
 }
 
 
 def resolve_cron_tasks(cron_expr: str, pipeline_kind: str = "all") -> List[Tuple[str, str]]:
-    """Map exact GitHub Actions cron expression (e.g. '20 11 * * *') to (lang, slot_type) list."""
-    parts = (cron_expr or "").strip().split()
-    if len(parts) < 2:
-        return []
-    try:
-        minute = int(parts[0])
-        hour = int(parts[1])
-    except ValueError:
-        return []
-
-    matches: List[Tuple[str, str]] = []
-    for (lang, slot_type), times in COUNTRY_SCHEDULE.items():
-        if pipeline_kind == "shorts" and not slot_type.startswith("short_"):
-            continue
-        if pipeline_kind == "long" and slot_type != "long":
-            continue
-        r_h, r_m = times["render_utc"]
-        if r_h == hour and r_m == minute:
-            matches.append((lang, slot_type))
-    return sorted(matches)
+    """Map exact 4-batch GitHub Actions cron expression to all 7 languages in priority order."""
+    norm = " ".join((cron_expr or "").strip().split())
+    batch = BATCH_CRONS.get(norm)
+    if batch:
+        b_kind, slot_type = batch
+        if pipeline_kind in ("all", b_kind):
+            return [(lang, slot_type) for lang in BATCH_LANG_ORDER]
+    return []
 
 
 def compute_exact_publish_utc(
@@ -189,17 +186,19 @@ def compute_exact_publish_utc(
     slot_type: str,
     now_utc: Optional[datetime] = None,
 ) -> datetime:
-    """Compute exact target UTC publish datetime (~6h after render, always >= 20m in the future)."""
+    """Compute exact auto-DST target UTC publish datetime from the country's IANA timezone (>= 20m in future)."""
     now = now_utc or datetime.now(timezone.utc)
     entry = COUNTRY_SCHEDULE.get((lang, slot_type))
     if not entry:
         return now + timedelta(hours=6)
 
-    p_h, p_m = entry["publish_utc"]
-    candidate = now.replace(hour=p_h, minute=p_m, second=0, microsecond=0)
-    if candidate <= now + timedelta(minutes=20):
-        candidate = candidate + timedelta(days=1)
-    return candidate
+    tz = ZoneInfo(entry["iana_tz"])
+    l_h, l_m = entry["local_hm"]
+    local_now = now.astimezone(tz)
+    candidate_local = local_now.replace(hour=l_h, minute=l_m, second=0, microsecond=0)
+    if candidate_local.astimezone(timezone.utc) <= now + timedelta(minutes=20):
+        candidate_local = (local_now + timedelta(days=1)).replace(hour=l_h, minute=l_m, second=0, microsecond=0)
+    return candidate_local.astimezone(timezone.utc)
 
 
 def get_alternating_long_mode(publish_utc: datetime) -> str:

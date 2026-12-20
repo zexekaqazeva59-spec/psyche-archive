@@ -128,6 +128,13 @@ def sync_state(mode: str, commit_msg: str) -> None:
                 merged_db = _merge_dict_deep(remote_db, local_db)
                 LOCAL_DB_PATH.write_text(json.dumps(merged_db, indent=2, ensure_ascii=False), encoding="utf-8")
                 files_to_add.append("data/local_db.json")
+        elif mode == "process" and local_db is not None:
+            remote_db = _read_json(LOCAL_DB_PATH, {})
+            if local_db.get("commented_ids"):
+                merged_cids = list(dict.fromkeys(list(local_db.get("commented_ids", [])) + list(remote_db.get("commented_ids", []))))[:1000]
+                remote_db["commented_ids"] = merged_cids
+                LOCAL_DB_PATH.write_text(json.dumps(remote_db, indent=2, ensure_ascii=False), encoding="utf-8")
+                files_to_add.append("data/local_db.json")
 
         _run(["git", "add", *files_to_add], check=True)
         diff = _run(["git", "diff", "--staged", "--quiet"], check=False)

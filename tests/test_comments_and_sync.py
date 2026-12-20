@@ -172,6 +172,23 @@ class TestCommentsQueue(unittest.TestCase):
         self.assertIn("#Shorts", t)
         self.assertGreaterEqual(t.count("#"), 4)
 
+    def test_4_batch_crons_and_iana_auto_dst(self) -> None:
+        from zoneinfo import ZoneInfo
+        from engine.config import resolve_cron_tasks, compute_exact_publish_utc
+
+        s1 = resolve_cron_tasks("0 17 * * *", "shorts")
+        self.assertEqual(len(s1), 7)
+        self.assertEqual(s1[0], ("ja", "short_1"))
+        self.assertEqual(len(resolve_cron_tasks("30 1 * * *", "shorts")), 7)
+        self.assertEqual(len(resolve_cron_tasks("30 6 * * *", "long")), 7)
+        self.assertEqual(len(resolve_cron_tasks("30 11 * * *", "shorts")), 7)
+
+        # Verify America/New_York stays 09:00 local in both Winter (EST) and Summer (EDT)
+        w_pub = compute_exact_publish_utc("en", "short_1", datetime(2026, 12, 20, 17, 0, tzinfo=timezone.utc))
+        s_pub = compute_exact_publish_utc("en", "short_1", datetime(2026, 7, 20, 17, 0, tzinfo=timezone.utc))
+        self.assertEqual(w_pub.astimezone(ZoneInfo("America/New_York")).hour, 9)
+        self.assertEqual(s_pub.astimezone(ZoneInfo("America/New_York")).hour, 9)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

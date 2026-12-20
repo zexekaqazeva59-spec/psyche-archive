@@ -2,14 +2,8 @@ name: Psyche Archive - Long Videos Factory
 
 on:
   schedule:
-    # 6-hour early pre-rendering for all 7 daily Long Video slots (alternates 8-12m & 30-40m by publish day)
-    - cron: '20 5 * * *'  # JA Long (Render 11:20 BDT -> Publish 17:20 BDT)
-    - cron: '50 5 * * *'  # KO Long (Render 11:50 BDT -> Publish 17:50 BDT)
-    - cron: '20 13 * * *' # DE Long (Render 19:20 BDT -> Publish 01:20 BDT)
-    - cron: '35 13 * * *' # FR Long (Render 19:35 BDT -> Publish 01:35 BDT)
-    - cron: '20 15 * * *' # ES Long (Render 21:20 BDT -> Publish 03:20 BDT)
-    - cron: '20 17 * * *' # PT Long (Render 23:20 BDT -> Publish 05:20 BDT)
-    - cron: '50 18 * * *' # EN Long (Render 00:50 BDT -> Publish 06:50 BDT)
+    # Batch 3 — Daily Long Video Batch (all 7 languages; Render 12:30 PM BDT = 06:30 UTC; alternates 8-12m & 30-40m)
+    - cron: '30 6 * * *'
   workflow_dispatch:
     inputs:
       language:

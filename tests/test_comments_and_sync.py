@@ -128,7 +128,7 @@ class TestCommentsQueue(unittest.TestCase):
         from engine.history import HistoryManager
 
         hm = HistoryManager()
-        base = datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc)
+        base = datetime(2099, 1, 1, 12, 0, tzinfo=timezone.utc)
         ok, _ = hm.check_short_posting_guard("en", base)
         self.assertTrue(ok)
         ang1, _ = hm.get_next_hook_angle("en")

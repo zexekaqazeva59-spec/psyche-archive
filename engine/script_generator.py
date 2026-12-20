@@ -13,7 +13,7 @@ from google.genai import types
 import requests
 
 from engine.config import CHANNELS, FORMAT_SPECS, logger
-from engine.history import HistoryManager, hash_script
+from engine.history import HistoryManager, compute_text_similarity, hash_script
 
 SHORT_ANGLES = [
     "micro-expression & body-language tell in the first 2 seconds",
@@ -48,6 +48,7 @@ class ScriptGenerator:
             "gemini-3.5-flash",
         ]
         self.disabled_models: set[str] = set()
+        self._recent_comments: Dict[str, List[str]] = {}
         self.cf_account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
         self.cf_api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
 
@@ -544,10 +545,16 @@ Return ONLY valid JSON:
     ) -> str:
         """Generate a natural, curiosity-sparking native first comment without external cross-platform links."""
         ch = CHANNELS[lang]
+        recent = self._recent_comments.setdefault(lang, [])
+        avoid_block = (
+            f"\nDO NOT repeat or closely imitate these recent comments: {json.dumps(recent[-4:], ensure_ascii=False)}"
+            if recent
+            else ""
+        )
         if platform == "youtube":
             rule = (
                 "Write a 2-sentence natural, thought-provoking first comment in native "
-                f"{ch['name']} inviting viewers to share which psychological sign surprised them most. "
+                f"{ch['name']} referencing the exact psychological insight of '{title}' and inviting viewers to share their reflection. "
                 "Do NOT include any external links."
             )
         else:
@@ -556,36 +563,50 @@ Return ONLY valid JSON:
                 f"{ch['name']} asking viewers a specific question about '{title}' and gently inviting them to follow the page for the next part. "
                 "NEVER include YouTube or any external URLs."
             )
-        try:
-            lang_guard = (
-                f"\nCRITICAL: Write 100% in natural {ch['name']}. Do NOT leave any English topic name or English words untranslated; "
-                f"translate and adapt the topic concept naturally into {ch['name']}."
-                if lang != "en"
-                else ""
-            )
-            data = self._call_json(
-                f"""Write a high-engagement pinned/first comment for "{ch['brand_name']}" in {ch['name']}.
+
+        text = ""
+        for attempt in range(2):
+            try:
+                lang_guard = (
+                    f"\nCRITICAL: Write 100% in natural {ch['name']}. Do NOT leave any English topic name or English words untranslated; "
+                    f"translate and adapt the topic concept naturally into {ch['name']}."
+                    if lang != "en"
+                    else ""
+                )
+                extra_guard = "\nUse a completely different opening phrase and question angle from attempt 1." if attempt > 0 else ""
+                data = self._call_json(
+                    f"""Write a unique, respectful, high-engagement pinned/first comment for "{ch['brand_name']}" in {ch['name']}.
 Topic concept (adapt into {ch['name']}): "{topic}"
 Localized Title: "{title}"
-{rule}{lang_guard}
+{rule}{lang_guard}{avoid_block}{extra_guard}
 Return ONLY JSON: {{"comment": "Your native comment text"}}""",
-                temperature=0.8,
-            )
-            text = re.sub(r"https?://\S+", "", str(data.get("comment", ""))).strip()
-        except Exception:
-            text = ""
+                    temperature=0.88 if attempt > 0 else 0.80,
+                )
+                cand = re.sub(r"https?://\S+", "", str(data.get("comment", ""))).strip()
+                if cand and all(compute_text_similarity(cand, prev) < 0.65 for prev in recent[-5:]):
+                    text = cand
+                    break
+                if cand and not text:
+                    text = cand
+            except Exception:
+                pass
 
         if not text:
+            clean_t = clean_no_url_title(title, max_len=55)
             fallbacks = {
-                "en": "Which hidden psychological pattern caught you off guard the most? Share your experience below and follow along for the next chapter.",
-                "es": "¿Qué patrón psicológico oculto te sorprendió más en este análisis? Cuéntanos abajo y sigue la página para no perderte la próxima entrega.",
-                "de": "Welches verborgene psychologische Muster hat dich am meisten überrascht? Schreib deine Beobachtung unten und folge uns für Teil 2.",
-                "fr": "Quel mécanisme psychologique caché vous a le plus surpris ? Partagez votre avis ci-dessous et abonnez-vous pour la suite.",
-                "pt": "Qual padrão psicológico oculto mais chamou sua atenção? Conte sua experiência nos comentários e siga para o próximo capítulo.",
-                "ja": "この解説の中で最も意外だった心理パターンはどれでしたか？ぜひコメントで教えてください。",
-                "ko": "이 분석에서 가장 의외였던 심리 패턴은 무엇이었나요? 댓글로 생각을 나누고 다음 편도 기대해 주세요.",
+                "en": f"What stood out to you most about \"{clean_t}\"? Share your perspective below and stay tuned for the next analysis.",
+                "es": f"¿Qué detalle te llamó más la atención sobre \"{clean_t}\"? Comparte tu opinión abajo y síguenos para el próximo análisis.",
+                "de": f"Welcher Punkt bei \"{clean_t}\" hat dich am meisten überrascht? Schreib deine Gedanken unten und folge uns für den nächsten Teil.",
+                "fr": f"Quel aspect de \"{clean_t}\" vous a le plus marqué ? Partagez votre réflexion ci-dessous et abonnez-vous pour la suite.",
+                "pt": f"O que mais chamou sua atenção em \"{clean_t}\"? Conte sua visão nos comentários e siga a página para o próximo capítulo.",
+                "ja": f"「{clean_t}」の中で最も印象に残ったポイントは何ですか？ぜひコメントでご意見をお聞かせください。",
+                "ko": f"「{clean_t}」에서 가장 인상 깊었던 부분은 무엇인가요? 댓글로 생각을 나누고 다음 편도 기대해 주세요.",
             }
             text = fallbacks.get(lang, fallbacks["en"])
+
+        recent.append(text)
+        if len(recent) > 8:
+            del recent[0]
 
         if platform == "youtube" and playlist_url:
             text = f"{text}\n\n{playlist_url}"

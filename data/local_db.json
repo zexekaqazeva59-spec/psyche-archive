@@ -996,6 +996,18 @@
       "normalized_topic": "the trigeminal twitch how a millisecond nasolabial contraction betrays total strategic capitulation in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-20T10:07:53.894635+00:00"
+    },
+    {
+      "topic": "The Jugular Recoil: How an Imperceptible Carotid Throb Betrays Absolute Strategic Capitulation in the First Two Seconds",
+      "normalized_topic": "the jugular recoil how an imperceptible carotid throb betrays absolute strategic capitulation in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-20T12:11:31.740301+00:00"
+    },
+    {
+      "topic": "The Null-Cadence Trap: How Weaponized Delay Loops and Ocular Stasis Fracture a Rival's Subconscious Autonomy",
+      "normalized_topic": "the nullcadence trap how weaponized delay loops and ocular stasis fracture a rivals subconscious autonomy",
+      "mode": "short",
+      "created_at": "2026-12-20T12:03:55.734628+00:00"
     }
   ],
   "used_media_ids": [
@@ -2893,7 +2905,24 @@
     "2700713",
     "653937",
     "pixabay_vid_37858",
-    "775297"
+    "775297",
+    "6607232",
+    "4139679",
+    "pixabay_vid_208673",
+    "5207179",
+    "4840084",
+    "pixabay_vid_2311",
+    "1869661",
+    "pixabay_vid_8389",
+    "6183301",
+    "4401017",
+    "pixabay_vid_326631",
+    "2119808",
+    "pixabay_vid_784",
+    "5547415",
+    "pixabay_vid_152204",
+    "8582016",
+    "pixabay_vid_108292"
   ],
   "videos": [
     {
@@ -7515,6 +7544,72 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-20T10:07:55.537590+00:00"
+    },
+    {
+      "topic": "The Jugular Recoil: How an Imperceptible Carotid Throb Betrays Absolute Strategic Capitulation in the First Two Seconds",
+      "language": "en",
+      "mode": "short",
+      "title": "Law #02 (Part 2/5): The 2-Second Carotid Betrayal",
+      "description": "Unlock the hidden vulnerabilities of subconscious human behavior by examining the micro-indicators of absolute surrender. Law #02 exposes how subtle autonomic shifts reveal deep strategic collapse long before verbal defenses can be mounted.\n\nDive deep into the silent architecture of dark psychology and subtextual cues. Master the art of reading the unwritten signals that dictate power dynamics in high-stakes environments without uttering a single sound.\n\n#CarotidRecoil #StrategicCapitulation #AutonomicArousal #Shorts #DarkPsychology",
+      "tags": [
+        "dark psychology",
+        "subconscious behavior",
+        "cognitive biases",
+        "body language secrets",
+        "social influence",
+        "strategic capitulation",
+        "carotid pulse",
+        "micro expressions",
+        "power dynamics",
+        "behavioral analysis",
+        "silent persuasion",
+        "autonomic talls",
+        "psychological dominance",
+        "tactical observation",
+        "mental resilience"
+      ],
+      "duration_seconds": 32.71,
+      "youtube_video_id": "NsYr3M5M7iY",
+      "youtube_url": "https://www.youtube.com/shorts/NsYr3M5M7iY",
+      "facebook_video_id": "1117593727982729",
+      "facebook_url": "https://www.facebook.com/reel/1117593727982729",
+      "publish_at": "2026-12-20T17:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-20T12:11:32.961614+00:00"
+    },
+    {
+      "topic": "The Null-Cadence Trap: How Weaponized Delay Loops and Ocular Stasis Fracture a Rival's Subconscious Autonomy",
+      "language": "de",
+      "mode": "short",
+      "title": "Genau 4,2 Sekunden Verzögerung: Gesetz #02 (Teil 2/5)",
+      "description": "Entdecke die unsichtbare Mechanik hinter der Null-Cadence-Falle, bei der gezielte Verzögerungsschleifen und starre Geometrien das Unterbewusstsein eines Kontrahenten destabilisieren. In diesem zweiten Teil der exklusiven Miniserie analysieren wir die kalte Psychologie der taktischen Leere und wie präzise Intervalle die Kontrolle im Raum verschieben.\n\nTauche ein in das Archiv der dunklen Verhaltenspsychologie und erkenne, wie subtile Muster die Entscheidungsfreiheit ohne ein einziges gesprochenes Wort komplett neutralisieren. Beobachte die Mechanismen, die hinter den Kulissen wirken, um soziale Dynamiken lautlos zu dominieren.\n\n#NullCadenceFalle #VerzögerungsSchleife #StilleTaktik #Shorts #DunklePsychologie",
+      "tags": [
+        "dunkle psychologie",
+        "subbewusstes verhalten",
+        "soziale einflussnahme",
+        "taktische stille",
+        "mentale kontrolle",
+        "kognitive verzerrung",
+        "psychologische kriegsführung",
+        "körpersprache geheimnisse",
+        "machtdynamik",
+        "manipulation erkennen",
+        "verhaltensanalyse",
+        "psyche archive deutsch",
+        "strategisches schweigen",
+        "unterbewusste steuerung",
+        "mentale autonomie"
+      ],
+      "duration_seconds": 41.28,
+      "youtube_video_id": "v4M9M-9nq98",
+      "youtube_url": "https://www.youtube.com/shorts/v4M9M-9nq98",
+      "facebook_video_id": "879396195268318",
+      "facebook_url": "https://www.facebook.com/reel/879396195268318",
+      "publish_at": "2026-12-20T17:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-20T12:03:55.987995+00:00"
     }
   ],
   "activity_logs": [],

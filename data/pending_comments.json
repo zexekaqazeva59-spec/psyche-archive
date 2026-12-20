@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "8c8db31504",
-      "platform": "facebook",
-      "lang": "de",
-      "video_id": "879396195268318",
-      "publish_at_utc": "2026-12-20T17:20:00+00:00",
-      "comment_text": "Hast du bemerkt, wie diese unnatürliche Pause von genau 4,2 Sekunden deine Gedanken im entscheidenden Moment komplett blockiert hat? Folge jetzt der Psyche Archive Deutsch, um das nächste Gesetz dieser Reihe nicht zu verpassen.",
-      "retry_count": 0
-    },
-    {
-      "id": "70b9061537",
-      "platform": "facebook",
-      "lang": "en",
-      "video_id": "1117593727982729",
-      "publish_at_utc": "2026-12-20T17:25:00+00:00",
-      "comment_text": "Have you ever caught someone's pulse visibly spike right before they agreed to a bad deal? Follow Psyche Archive to master Law #03 in the next installment.",
-      "retry_count": 0
-    },
-    {
       "id": "bbd6a2d076",
       "platform": "facebook",
       "lang": "fr",

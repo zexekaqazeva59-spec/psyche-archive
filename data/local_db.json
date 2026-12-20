@@ -984,6 +984,12 @@
       "normalized_topic": "the janus backlash how exaggerating a coercive demand past its logical limit instantly weaponizes absurdity to paralyze a manipulator",
       "mode": "short",
       "created_at": "2026-12-20T08:20:50.406376+00:00"
+    },
+    {
+      "topic": "The Counter-Weight Gambit: How Exaggerating a Manipulator's Demand Past Their Own Threshold Weaponizes Their Subconscious Fear of Success Against Them",
+      "normalized_topic": "the counterweight gambit how exaggerating a manipulators demand past their own threshold weaponizes their subconscious fear of success against them",
+      "mode": "short",
+      "created_at": "2026-12-20T08:43:32.227695+00:00"
     }
   ],
   "used_media_ids": [
@@ -2861,7 +2867,17 @@
     "6769948",
     "pixabay_vid_4968",
     "5174879",
-    "pixabay_vid_152222"
+    "pixabay_vid_152222",
+    "pixabay_vid_141606",
+    "7274783",
+    "pixabay_vid_161448",
+    "7568000",
+    "pixabay_vid_164394",
+    "9181557",
+    "pixabay_vid_182035",
+    "3647834",
+    "pixabay_vid_113483",
+    "4663701"
   ],
   "videos": [
     {
@@ -7417,6 +7433,39 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-20T08:20:51.775722+00:00"
+    },
+    {
+      "topic": "The Counter-Weight Gambit: How Exaggerating a Manipulator's Demand Past Their Own Threshold Weaponizes Their Subconscious Fear of Success Against Them",
+      "language": "ko",
+      "mode": "short",
+      "title": "상대의 터무니없는 요구를 두 배로 키워 그대로 돌려주면 벌어지는 소름 돋는 반전",
+      "description": "전체 심층 심리 분석 영상 보기: https://youtu.be/Z5iGXZmjdTg\n\n상대가 당신의 한계를 시험하며 무리한 요구를 밀어붙일 때, 오히려 그 요구의 수치를 한계점 이상으로 과장해 던져보세요. 상대의 무의식 속에 숨겨진 성공 공포와 방어 기제를 정확히 타격하여 스스로 주도권을 포기하게 만드는 치명적인 심리 역습의 전말을 공개합니다.\n\n단 한 번의 완벽한 카운터웨이트 전략으로 상대를 완전히 침묵시키고 주도권을 되찾는 심층 메커니즘을 지금 바로 본편 영상에서 확인해 보세요.\n\n#과잉요구역습 #카운터웨이트 #심리적반격 #Shorts #다크심리학",
+      "tags": [
+        "심리역습",
+        "조종자대응",
+        "가스라이팅방어",
+        "역심리학",
+        "행동경제학",
+        "무의식지배",
+        "협상전술",
+        "심리방어술",
+        "관계역전",
+        "인지부조화",
+        "멘탈방어",
+        "숨겨진심리",
+        "사회적영향력",
+        "행동패턴",
+        "심리큐"
+      ],
+      "duration_seconds": 40.82,
+      "youtube_video_id": "rEZWpaa4-XU",
+      "youtube_url": "https://www.youtube.com/shorts/rEZWpaa4-XU",
+      "facebook_video_id": "1696260428314494",
+      "facebook_url": "https://www.facebook.com/reel/1696260428314494",
+      "publish_at": "2026-12-20T13:50:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-20T08:43:33.452720+00:00"
     }
   ],
   "activity_logs": [],

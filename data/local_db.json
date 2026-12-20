@@ -990,6 +990,12 @@
       "normalized_topic": "the counterweight gambit how exaggerating a manipulators demand past their own threshold weaponizes their subconscious fear of success against them",
       "mode": "short",
       "created_at": "2026-12-20T08:43:32.227695+00:00"
+    },
+    {
+      "topic": "The Trigeminal Twitch: How a Millisecond Nasolabial Contraction Betrays Total Strategic Capitulation in the First Two Seconds",
+      "normalized_topic": "the trigeminal twitch how a millisecond nasolabial contraction betrays total strategic capitulation in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-20T10:07:53.894635+00:00"
     }
   ],
   "used_media_ids": [
@@ -2877,7 +2883,17 @@
     "pixabay_vid_182035",
     "3647834",
     "pixabay_vid_113483",
-    "4663701"
+    "4663701",
+    "4358577",
+    "pixabay_vid_227152",
+    "7976786",
+    "pixabay_vid_26557",
+    "6153752",
+    "pixabay_vid_43731",
+    "2700713",
+    "653937",
+    "pixabay_vid_37858",
+    "775297"
   ],
   "videos": [
     {
@@ -7466,6 +7482,39 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-20T08:43:33.452720+00:00"
+    },
+    {
+      "topic": "The Trigeminal Twitch: How a Millisecond Nasolabial Contraction Betrays Total Strategic Capitulation in the First Two Seconds",
+      "language": "pt",
+      "mode": "short",
+      "title": "Lei #04 (Parte 4/5): O Espasmo que Revela sua Rendição Imediata",
+      "description": "Nesta quarta parte da nossa série, exploramos o fenômeno do espasmo trigeminal, uma micro-contração involuntária que expõe sua capitulação estratégica nos primeiros dois segundos de uma interação. O subconsciente possui uma linguagem própria que ignora o controle consciente, revelando intenções ocultas através de geometria facial mínima.\n\nAprender a decodificar esses sinais é a fronteira final da proteção contra a influência alheia. Entenda a mecânica por trás dessa falha biológica que entrega o poder de barganha e como essa micro-expressão atua como uma confissão silenciosa em qualquer negociação de alto risco.\n\n#EspasmoTrigeminal #MicroExpressoes #PoderDeNegociacao #Shorts #PsicologiaSombria",
+      "tags": [
+        "Psicologia Sombria",
+        "Linguagem Corporal",
+        "Micro Expressões",
+        "Negociação",
+        "Persuasão",
+        "Inteligência Emocional",
+        "Comportamento Subconsciente",
+        "Manipulação",
+        "Ciência do Comportamento",
+        "Análise Facial",
+        "Defesa Cognitiva",
+        "Estratégia Social",
+        "Neurociência",
+        "Poder",
+        "Controle"
+      ],
+      "duration_seconds": 41.4,
+      "youtube_video_id": "qvi__6iHYyo",
+      "youtube_url": "https://www.youtube.com/shorts/qvi__6iHYyo",
+      "facebook_video_id": "1917152572609776",
+      "facebook_url": "https://www.facebook.com/reel/1917152572609776",
+      "publish_at": "2026-12-20T15:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-20T10:07:55.537590+00:00"
     }
   ],
   "activity_logs": [],

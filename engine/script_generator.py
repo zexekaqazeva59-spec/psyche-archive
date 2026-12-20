@@ -195,8 +195,9 @@ Return ONLY valid JSON:
     def _build_dynamic_hashtags_rule(self, used_sets: List[List[str]], lang_name: str) -> str:
         banned_examples = ", ".join(" ".join(s[:4]) for s in used_sets[:8]) or "none"
         return (
-            f"Generate 5 fresh, searchable hashtags in {lang_name}: 3 tied directly to this exact topic/bias/law "
-            f"(using real words viewers search, NOT awkward invented compounds) plus 2 broad psychology/behavior hashtags. "
+            f"Generate 5 fresh, high-volume searchable hashtags 100% in native {lang_name} script/language "
+            f"(NEVER English words for non-English channels): 3 tied directly to this exact topic/bias/law "
+            f"plus 2 broad psychology/behavior hashtags viewers in that country actually search. "
             f"NEVER copy these recent sets: [{banned_examples}]."
         )
 
@@ -290,7 +291,7 @@ Return ONLY valid JSON:
   "fb_reel_caption": "Line 1 shocking hook\nLine 2 unresolved curiosity question",
   "description": "Unique 2-paragraph native description...",
   "hashtags": ["#SpecificTag1", "#SpecificTag2", "#SpecificTag3", "#SpecificTag4", "#SpecificTag5"],
-  "tags": ["native keyword 1", "native keyword 2", "native keyword 3", "native keyword 4"],
+  "tags": ["15 native trending SEO search keywords in {ch['name']} ONLY (no English if non-English)"],
   "scenes": [
     {{
       "scene_number": 1,
@@ -485,7 +486,7 @@ Localize the following YouTube/Facebook documentary metadata into natural, high-
 - thumbnail_hook (strictly 2-4 punchy uppercase words in {ch['name']})
 - description (2 unique engaging paragraphs in {ch['name']}; STRICTLY NO timestamps or video chapters)
 - hashtags ({hashtag_rule})
-- tags (array of 5-8 SEO tags in {ch['name']})
+- tags (array of 15 trending local SEO search keywords strictly in native {ch['name']} script/language — NO English words so local algorithms boost reach)
 
 Source metadata:
 {json.dumps({k: master[k] for k in ("title", "thumbnail_hook", "description", "hashtags", "tags")}, ensure_ascii=False)}

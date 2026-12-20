@@ -160,6 +160,18 @@ class TestCommentsQueue(unittest.TestCase):
         self.assertEqual(sg._normalize_json_dict(meta_arr), {"title": "Test Title"})
         self.assertEqual(sg._normalize_json_dict([]), {})
 
+    def test_format_yt_shorts_title_fits_100_chars(self) -> None:
+        from engine.config import format_yt_shorts_title
+
+        t = format_yt_shorts_title(
+            "Why Silence Breaks Manipulators Instantly in High-Stakes Rooms",
+            ["#DarkPsychology", "#MindGames", "#BodyLanguage", "#Shorts", "#Psychology"],
+            max_len=100,
+        )
+        self.assertLessEqual(len(t), 100)
+        self.assertIn("#Shorts", t)
+        self.assertGreaterEqual(t.count("#"), 4)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import platform
+import re
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -280,6 +281,37 @@ def build_viral_hashtags(raw_tags: List[str], lang: str, mode: str, platform: st
         if extra.lower().lstrip("#") not in {x.lower().lstrip("#") for x in final_tags}:
             final_tags.append(extra)
     return final_tags[:5]
+
+
+def format_yt_shorts_title(base_title: str, hashtags: List[str], max_len: int = 100) -> str:
+    """Fit <Hook Title> #Shorts #<Tag1> ... #<Tag4> cleanly inside 100 chars without cutting words."""
+    clean = re.sub(r"https?://\S+|www\.\S+", "", base_title or "", flags=re.IGNORECASE)
+    clean = re.sub(r"\s+", " ", clean).strip(" -|:")
+    # Strip any trailing hashtags already in title to rebuild cleanly
+    clean = re.sub(r"(?:\s+#\S+)+$", "", clean).strip()
+
+    ordered_tags: List[str] = ["#Shorts"]
+    for ht in hashtags or []:
+        h = ht if str(ht).startswith("#") else f"#{ht}"
+        h = re.sub(r"\s+", "", h)
+        if h and h.lower() != "#shorts" and h.lower() not in {x.lower() for x in ordered_tags}:
+            ordered_tags.append(h)
+        if len(ordered_tags) >= 5:
+            break
+
+    # Reserve room for #Shorts + at least 3 tags if title is long, smart-trimming at word boundary
+    min_tag_block = " " + " ".join(ordered_tags[:4])
+    max_title_budget = max(30, max_len - len(min_tag_block))
+    if len(clean) > max_title_budget:
+        trimmed = clean[:max_title_budget].rsplit(" ", 1)[0].rstrip(" ,;:-")
+        clean = trimmed if len(trimmed) >= 18 else clean[:max_title_budget].rstrip(" ,;:-")
+
+    result = f"{clean} #Shorts"
+    for ht in ordered_tags[1:]:
+        cand = f"{result} {ht}"
+        if len(cand) <= max_len:
+            result = cand
+    return result[:max_len]
 
 
 def _fc_match(pattern: str) -> Optional[str]:

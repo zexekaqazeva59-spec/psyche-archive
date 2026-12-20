@@ -164,13 +164,17 @@ def process_language_slot(
                 yt_tags.append(kw)
                 seen_kw.add(kw.lower())
 
-        # Facebook Reels caption: strictly ZERO URLs/links, 2-line native hook + 5 clean viral hashtags
+        # Facebook Reels caption: strictly ZERO URLs/links, title + hook + 5 localized viral hashtags at top
         if mode == "short":
             fb_hook = str(localized.get("fb_reel_caption") or "").strip()
             if not fb_hook:
                 desc_lines = [ln.strip() for ln in raw_desc_text.splitlines() if ln.strip()]
-                fb_hook = "\n".join(desc_lines[:2]) if desc_lines else localized["title"]
-            fb_desc = f"{fb_hook}\n\n{fb_hashtags_str}".strip()
+                fb_hook = "\n".join(desc_lines[:2]) if desc_lines else ""
+            title_clean = str(localized.get("title") or "").strip()
+            if title_clean and title_clean.lower() not in fb_hook.lower():
+                fb_desc = f"{title_clean} {fb_hashtags_str}\n\n{fb_hook}".strip()
+            else:
+                fb_desc = f"{fb_hook}\n\n{fb_hashtags_str}".strip()
         else:
             fb_desc = f"{raw_desc_text}\n\n{fb_hashtags_str}".strip()
 
@@ -184,6 +188,7 @@ def process_language_slot(
             tags=yt_tags[:25],
             publish_at_utc=publish_at_utc,
             stagger_index=stagger_idx,
+            hashtags=yt_hashtags,
         )
 
         # Auto Master Playlist + Smart First Comment for YouTube Long Videos (never Shorts)

@@ -17,7 +17,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
-from engine.config import CHANNELS, FORMAT_SPECS, get_env_for_channel, logger
+from engine.config import CHANNELS, FORMAT_SPECS, format_yt_shorts_title, get_env_for_channel, logger
 
 FB_GRAPH_BASE = "https://graph.facebook.com/v21.0"
 FB_VIDEO_BASE = "https://graph-video.facebook.com/v21.0"
@@ -54,6 +54,7 @@ class Publisher:
         tags: list[str],
         publish_at_utc: datetime,
         stagger_index: int = 0,
+        hashtags: Optional[list[str]] = None,
     ) -> Dict[str, Any]:
         if not self.should_publish_youtube():
             return {"skipped": True, "reason": f"TARGET_PLATFORM={self.target_platform}"}
@@ -80,11 +81,8 @@ class Publisher:
             spec = FORMAT_SPECS[mode]
             base_title = re.sub(r"https?://\S+|www\.\S+", "", title or "", flags=re.IGNORECASE)
             base_title = re.sub(r"\s+", " ", base_title).strip(" -|:")
-            if spec.is_short and "#shorts" not in base_title.lower():
-                if len(base_title) <= 62:
-                    clean_title = f"{base_title} #Shorts"
-                else:
-                    clean_title = f"{base_title[:61].rstrip(' ,;:-')}… #Shorts"
+            if spec.is_short:
+                clean_title = format_yt_shorts_title(title, hashtags or [], max_len=100)
             else:
                 clean_title = base_title[:70]
             staggered_dt = publish_at_utc + timedelta(minutes=5 * stagger_index)
@@ -102,6 +100,8 @@ class Publisher:
                     "privacyStatus": "private",
                     "publishAt": staggered_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "selfDeclaredMadeForKids": False,
+                    "embeddable": True,
+                    "publicStatsViewable": True,
                 },
             }
 
@@ -151,6 +151,7 @@ class Publisher:
         description: str,
         publish_at_utc: datetime,
         stagger_index: int = 0,
+        hashtags: Optional[list[str]] = None,
     ) -> Dict[str, Any]:
         if not self.should_publish_facebook():
             return {"skipped": True, "reason": f"TARGET_PLATFORM={self.target_platform}"}

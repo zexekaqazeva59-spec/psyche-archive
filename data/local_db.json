@@ -948,6 +948,12 @@
       "normalized_topic": "the zeropulse index how calculated latency and fixed spatial stasis weaponize absolute silence to collapse a rivals cognitive shield",
       "mode": "short",
       "created_at": "2026-12-20T04:40:58.154963+00:00"
+    },
+    {
+      "topic": "The Siren Lattice: How Fractal Acoustic Geometry and Sub-Audible Resonance Weaponize Spatial Echoes to Command Subconscious Surrender",
+      "normalized_topic": "the siren lattice how fractal acoustic geometry and subaudible resonance weaponize spatial echoes to command subconscious surrender",
+      "mode": "deep_dive",
+      "created_at": "2026-12-20T06:56:14.386565+00:00"
     }
   ],
   "used_media_ids": [
@@ -2729,7 +2735,28 @@
     "pixabay_vid_171106",
     "pixabay_vid_184469",
     "pixabay_vid_39778",
-    "pixabay_vid_2176"
+    "pixabay_vid_2176",
+    "pixabay_vid_257777",
+    "pixabay_vid_199127",
+    "pixabay_vid_17460",
+    "pixabay_vid_215694",
+    "pixabay_vid_66792",
+    "pixabay_vid_172469",
+    "pixabay_vid_318795",
+    "pixabay_vid_20267",
+    "pixabay_vid_63970",
+    "pixabay_vid_33628",
+    "pixabay_vid_67294",
+    "pixabay_vid_26350",
+    "pixabay_vid_237451",
+    "pixabay_vid_14",
+    "pixabay_vid_272520",
+    "pixabay_vid_89627",
+    "pixabay_vid_67292",
+    "pixabay_vid_181583",
+    "pixabay_vid_278750",
+    "pixabay_vid_7415",
+    "pixabay_vid_2145"
   ],
   "videos": [
     {
@@ -7087,6 +7114,39 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-20T04:40:58.953408+00:00"
+    },
+    {
+      "topic": "The Siren Lattice: How Fractal Acoustic Geometry and Sub-Audible Resonance Weaponize Spatial Echoes to Command Subconscious Surrender",
+      "language": "ja",
+      "mode": "deep_dive",
+      "title": "無意識を乗っ取る建築の罠：空間の響きが自由意志を消し去る理由",
+      "description": "特定の部屋に入った瞬間、理由もなく思考が停止し、奇妙な従属感や無力感に襲われたことはありませんか？そこには、人間の知覚の盲点を突く恐るべき環境心理の罠が隠されています。目に見えない微細な空間共鳴や建築デザインが、あなたの防衛本能を巧みに迂回し、無意識レベルで行動をコントロールしている現実を解き明かします。\n\n本ドキュメンタリーでは、日常の空間に潜む巧妙な認知ハックの技術と、それに翻弄される人間の深層心理を徹底的に暴きます。環境がもたらす見えない支配から自身の精神領域を守り、自らの意志を取り戻すための決定的な防衛策を今すぐご確認ください。\n\n#空間共鳴の罠 #無意識の従属 #環境心理の闇 #ダーク心理学 #心理学",
+      "tags": [
+        "ダーク心理学",
+        "人間心理",
+        "無意識",
+        "認知バイアス",
+        "行動科学",
+        "心理的支配",
+        "マインドコントロール",
+        "人間観察",
+        "心理分析",
+        "深層心理",
+        "環境の罠",
+        "防衛本能",
+        "思考誘導",
+        "洗脳の仕組み",
+        "心理テクニック"
+      ],
+      "duration_seconds": 2329.3,
+      "youtube_video_id": "DihZhxGM1C4",
+      "youtube_url": "https://youtu.be/DihZhxGM1C4",
+      "facebook_video_id": "1215682624229825",
+      "facebook_url": "https://www.facebook.com/1512422405285526/videos/1215682624229825",
+      "publish_at": "2026-12-20T11:20:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-20T06:56:16.050109+00:00"
     }
   ],
   "activity_logs": [],

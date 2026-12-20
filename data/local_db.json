@@ -1008,6 +1008,12 @@
       "normalized_topic": "the nullcadence trap how weaponized delay loops and ocular stasis fracture a rivals subconscious autonomy",
       "mode": "short",
       "created_at": "2026-12-20T12:03:55.734628+00:00"
+    },
+    {
+      "topic": "The Monolith Index: How Calculated Spatial Immobility and Absolute Ocular Fixedness Hijack a Competitor's Subconscious Will",
+      "normalized_topic": "the monolith index how calculated spatial immobility and absolute ocular fixedness hijack a competitors subconscious will",
+      "mode": "short",
+      "created_at": "2026-12-20T12:17:49.536214+00:00"
     }
   ],
   "used_media_ids": [
@@ -2922,7 +2928,19 @@
     "5547415",
     "pixabay_vid_152204",
     "8582016",
-    "pixabay_vid_108292"
+    "pixabay_vid_108292",
+    "4268854",
+    "7758193",
+    "7989080",
+    "pixabay_vid_149928",
+    "4484113",
+    "pixabay_vid_37697",
+    "4050182",
+    "pixabay_vid_154509",
+    "10074583",
+    "pixabay_vid_135851",
+    "2764953",
+    "pixabay_vid_55527"
   ],
   "videos": [
     {
@@ -7610,6 +7628,39 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-20T12:03:55.987995+00:00"
+    },
+    {
+      "topic": "The Monolith Index: How Calculated Spatial Immobility and Absolute Ocular Fixedness Hijack a Competitor's Subconscious Will",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #01 (Partie 1/5) : Le Monolithe de Glace",
+      "description": "Plongez dans les mécanismes obscurs de la psychologie comportementale avec cette première loi de la persuasion sombre. Apprenez comment l'immobilité spatiale calculée et la fixité oculaire absolue court-circuitent le libre arbitre d'un concurrent sans dire un seul mot.\n\nExplorez les subtilités de l'influence inconsciente et de la domination silencieuse pour décoder les dynamiques cachées des rapports de force moderne.\n\n#MonolitheIndex #ImmobilitéStratégique #VolontéSubconsciente #Shorts #PsychologieSombre",
+      "tags": [
+        "psychologie sombre",
+        "biais cognitif",
+        "manipulation mentale",
+        "langage corporel",
+        "influence subliminale",
+        "stratégie silencieuse",
+        "pouvoir implicite",
+        "domination mentale",
+        "comportement humain",
+        "neurosciences",
+        "tactique d'influence",
+        "autorité inconsciente",
+        "analyse comportementale",
+        "soumission inconsciente",
+        "art de la guerre"
+      ],
+      "duration_seconds": 40.87,
+      "youtube_video_id": "tnhDwUlMaYw",
+      "youtube_url": "https://www.youtube.com/shorts/tnhDwUlMaYw",
+      "facebook_video_id": "1808357320270913",
+      "facebook_url": "https://www.facebook.com/reel/1808357320270913",
+      "publish_at": "2026-12-20T17:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-20T12:17:50.604703+00:00"
     }
   ],
   "activity_logs": [],

@@ -277,7 +277,7 @@
           "#BehavioralScience"
         ]
       ],
-      "series_counter": 3,
+      "series_counter": 2,
       "series_theme": "The 5 Silent Laws of Dark Persuasion",
       "daily_long_videos": {
         "2026-12-16": {
@@ -363,17 +363,17 @@
           "facebook_status": "scheduled"
         },
         "short_1": {
-          "date_bdt": "2026-12-20",
+          "date_bdt": "2026-12-19",
           "mode": "short",
-          "title": "Law #02 (Part 2/5): The 2-Second Carotid Betrayal",
-          "publish_utc": "2026-12-20T17:20:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/NsYr3M5M7iY",
+          "title": "Law #05 (Part 5/5): The Submandibular Pulse of Capitulation",
+          "publish_utc": "2026-12-19T17:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/_Lan78ZFd_0",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1117593727982729",
+          "facebook_url": "https://www.facebook.com/reel/1635633257837624",
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 3,
+      "hook_angle_idx": 2,
       "short_publish_history": [
         "2026-12-19T02:50:00+00:00",
         "2026-12-19T17:20:00+00:00",
@@ -961,7 +961,7 @@
           "#KognitiveBiase"
         ]
       ],
-      "series_counter": 3,
+      "series_counter": 2,
       "series_theme": "Die 5 stillen Gesetze der dunklen Überzeugung",
       "daily_long_videos": {
         "2026-12-18": {
@@ -1007,13 +1007,13 @@
           "facebook_status": "scheduled"
         },
         "short_2": {
-          "date_bdt": "2026-12-20",
+          "date_bdt": "2026-12-19",
           "mode": "short",
-          "title": "Genau 4,2 Sekunden Verzögerung: Gesetz #02 (Teil 2/5)",
-          "publish_utc": "2026-12-20T17:20:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/v4M9M-9nq98",
+          "title": "Gesetz #05 (Teil 5/5): Die Leere, die den Willen bricht",
+          "publish_utc": "2026-12-19T17:20:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/HSPnm4rHmzk",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/879396195268318",
+          "facebook_url": "https://www.facebook.com/reel/1532522918693993",
           "facebook_status": "scheduled"
         },
         "long": {
@@ -1037,7 +1037,7 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 1,
+      "hook_angle_idx": 0,
       "short_publish_history": [
         "2026-12-19T12:20:00+00:00",
         "2026-12-19T17:20:00+00:00",
@@ -1066,7 +1066,8 @@
         "The Stasis Horizon: How Weaponized Stillness and Absolute Ocular Fixedness Freeze a Competitor's Cognitive Defenses",
         "The Compliance Sieve: How Hyper-Exaggerating an Interrogator's Hidden Premise Instantly Weaponizes Their Own Logic Against Them",
         "The Stasis Lattice: How Asymmetrical Acoustic Dampening and Infinite Corridor Loops Subconsciously Erase Independent Free Will",
-        "The Commisural Snap: How an Imperceptible Lip-Corner Inversion Betrays Total Strategic Capitulation in the First Two Seconds"
+        "The Commisural Snap: How an Imperceptible Lip-Corner Inversion Betrays Total Strategic Capitulation in the First Two Seconds",
+        "The Monolith Index: How Calculated Spatial Immobility and Absolute Ocular Fixedness Hijack a Competitor's Subconscious Will"
       ],
       "script_hashes": [
         "0dfa3e06f729c23523407897ca5b5ce237f1f72a2363216b2aa3f0607a5e6b84",
@@ -1087,7 +1088,8 @@
         "2f0245032f1fa240d16ca561afb600adce98467660453f97a7a063f516aa8890",
         "b75cb0812744708083df96cd08242c04da2f1a0229e0d54759b8f63cca571a19",
         "2d5adff483c10ff0a49014c7eb1443c96343eeab722854fcd607c865ce0fdb65",
-        "ccd56039401231337132a561b2894c041c8f42d80416d45a7eefb36c50125539"
+        "ccd56039401231337132a561b2894c041c8f42d80416d45a7eefb36c50125539",
+        "3fc92d6a673420bb3112ce836dc7ab5fbfcb029434df3f5291423f34682ddfdb"
       ],
       "titles": [
         "Loi #05 (Partie 5/5) : Le Null Echo pour briser un manipulateur",
@@ -1108,7 +1110,8 @@
         "Loi #01 (Partie 1/5) : Pourquoi l'immobilité paralyse votre adversaire",
         "Et si vous acceptiez leur piège pour mieux les détruire ?",
         "Décidez-vous vraiment ou la pièce choisit-elle pour vous ?",
-        "Loi #01 (Partie 1/5) : Le pli labial qui détruit tout"
+        "Loi #01 (Partie 1/5) : Le pli labial qui détruit tout",
+        "Loi #01 (Partie 1/5) : Le Monolithe de Glace"
       ],
       "description_sigs": [
         "découvrez la puissance du null echo une technique de contre manipulation qui consiste à refléter exactement la cadence verbale d un agresseur pour saturer son système cognitif en mimant ses silences et ses accélérations avec précision vous provoquez une dissonance interne qui brise son assurance et le pousse à l erreur ce mécanisme de défense transforme votre passivité en une arme redoutable força",
@@ -1129,7 +1132,8 @@
         "explorez la mécanique terrifiante de l horizon de stase une tactique d influence où l absence totale de mouvement et la fixation oculaire absolue s emparent des défenses cognitives d un concurrent en plongeant dans la psychologie sombre cette analyse décrypte comment le gel comportemental perturbe le traitement de l information et installe une domination subtile sans prononcer un seul mot cette pr",
         "lorsque la pression monte et qu un interlocuteur tente de vous imposer un cadre rigide l art de la sur conformité radicale devient une arme redoutable en poussant sa prémisse cachée vers l absurde vous provoquez un court circuit logique instantané dans son propre système de défense cette technique de manipulation inversée désarme l agresseur sans qu il puisse se défendre car il se retrouve piégé p",
         "avez vous déjà ressenti une fatigue mentale soudaine et une étrange soumission en entrant dans certaines pièces vous subissez probablement l influence invisible d une architecture conçue pour court circuiter votre libre arbitre à votre insu cette enquête explore les méthodes de manipulation environnementale qui exploitent vos mécanismes cérébraux pour briser votre résistance intérieure découvrez c",
-        "plongez au cœur des mécanismes de la psychologie sombre avec cette première loi comportementale en seulement deux secondes un micro mouvement imperceptible des commissures labiales peut ruiner toute velléité de négociation ou de défense cette analyse exclusive de l archive psychologique décrypte les signaux corporels involontaires et la capitulation stratégique inconsciente apprenez à décoder ces "
+        "plongez au cœur des mécanismes de la psychologie sombre avec cette première loi comportementale en seulement deux secondes un micro mouvement imperceptible des commissures labiales peut ruiner toute velléité de négociation ou de défense cette analyse exclusive de l archive psychologique décrypte les signaux corporels involontaires et la capitulation stratégique inconsciente apprenez à décoder ces ",
+        "plongez dans les mécanismes obscurs de la psychologie comportementale avec cette première loi de la persuasion sombre apprenez comment l immobilité spatiale calculée et la fixité oculaire absolue court circuitent le libre arbitre d un concurrent sans dire un seul mot explorez les subtilités de l influence inconsciente et de la domination silencieuse pour décoder les dynamiques cachées des rapports"
       ],
       "hashtag_sets": [
         [
@@ -1264,9 +1268,16 @@
           "#MicroExpression",
           "#PsychologieSombre",
           "#LangageCorporel"
+        ],
+        [
+          "#MonolitheIndex",
+          "#ImmobilitéStratégique",
+          "#VolontéSubconsciente",
+          "#PsychologieSombre",
+          "#ManipulationMentale"
         ]
       ],
-      "series_counter": 1,
+      "series_counter": 2,
       "series_theme": "Les 5 lois silencieuses de la persuasion sombre",
       "daily_long_videos": {
         "2026-12-18": {
@@ -1302,13 +1313,13 @@
       },
       "slot_status": {
         "short_2": {
-          "date_bdt": "2026-12-17",
+          "date_bdt": "2026-12-20",
           "mode": "short",
-          "title": "Loi #05 (Partie 5/5) : Le piège mortel du silence calculé",
-          "publish_utc": "2026-12-17T17:35:00+00:00",
-          "youtube_url": "https://www.youtube.com/shorts/niC3SqwVZws",
+          "title": "Loi #01 (Partie 1/5) : Le Monolithe de Glace",
+          "publish_utc": "2026-12-20T17:35:00+00:00",
+          "youtube_url": "https://www.youtube.com/shorts/tnhDwUlMaYw",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/reel/1140494088791547",
+          "facebook_url": "https://www.facebook.com/reel/1808357320270913",
           "facebook_status": "scheduled"
         },
         "short_1": {
@@ -1342,12 +1353,13 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 1,
+      "hook_angle_idx": 2,
       "short_publish_history": [
         "2026-12-19T12:35:00+00:00",
         "2026-12-19T17:35:00+00:00",
         "2026-12-19T21:35:00+00:00",
-        "2026-12-20T12:35:00+00:00"
+        "2026-12-20T12:35:00+00:00",
+        "2026-12-20T17:35:00+00:00"
       ]
     },
     "pt": {

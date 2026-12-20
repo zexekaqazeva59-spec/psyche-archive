@@ -966,6 +966,12 @@
       "normalized_topic": "the tragus twitch how an invisible earcartilage microspasm betrays absolute strategic surrender in the first two seconds",
       "mode": "short",
       "created_at": "2026-12-20T07:31:42.194384+00:00"
+    },
+    {
+      "topic": "The Commisural Snap: How an Imperceptible Lip-Corner Inversion Betrays Total Strategic Capitulation in the First Two Seconds",
+      "normalized_topic": "the commisural snap how an imperceptible lipcorner inversion betrays total strategic capitulation in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-20T07:50:51.472809+00:00"
     }
   ],
   "used_media_ids": [
@@ -2815,7 +2821,15 @@
     "pixabay_vid_138113",
     "2001912",
     "pixabay_vid_40054",
-    "8907389"
+    "8907389",
+    "9246082",
+    "pixabay_vid_19044",
+    "2856963",
+    "pixabay_vid_144154",
+    "67787",
+    "pixabay_vid_315699",
+    "7532783",
+    "pixabay_vid_96056"
   ],
   "videos": [
     {
@@ -7272,6 +7286,39 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-20T07:31:42.974969+00:00"
+    },
+    {
+      "topic": "The Commisural Snap: How an Imperceptible Lip-Corner Inversion Betrays Total Strategic Capitulation in the First Two Seconds",
+      "language": "fr",
+      "mode": "short",
+      "title": "Loi #01 (Partie 1/5) : Le pli labial qui détruit tout",
+      "description": "Plongez au cœur des mécanismes de la psychologie sombre avec cette première loi comportementale. En seulement deux secondes, un micro-mouvement imperceptible des commissures labiales peut ruiner toute velléité de négociation ou de défense.\n\nCette analyse exclusive de l'archive psychologique décrypte les signaux corporels involontaires et la capitulation stratégique inconsciente. Apprenez à décoder ces indices imperceptibles pour reprendre le contrôle total de vos interactions sociales.\n\n#PliLabial #CapitulationStratégique #MicroExpression #Shorts #PsychologieSombre",
+      "tags": [
+        "psychologie sombre",
+        "biais cognitif",
+        "langage corporel",
+        "micro expression",
+        "manipulation mentale",
+        "influence sociale",
+        "comportement inconscient",
+        "stratégie",
+        "négociation",
+        "syndrome",
+        "archive psychologique",
+        "communication non verbale",
+        "maitrise",
+        "mental",
+        "analyse"
+      ],
+      "duration_seconds": 31.39,
+      "youtube_video_id": "z4Mh7YpxqIg",
+      "youtube_url": "https://www.youtube.com/shorts/z4Mh7YpxqIg",
+      "facebook_video_id": "4221837721280241",
+      "facebook_url": "https://www.facebook.com/reel/4221837721280241",
+      "publish_at": "2026-12-20T12:35:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-20T07:50:53.008322+00:00"
     }
   ],
   "activity_logs": [],

@@ -229,6 +229,7 @@ def process_language_slot(
             description=fb_desc,
             publish_at_utc=publish_at_utc,
             stagger_index=stagger_idx,
+            thumbnail_path=thumb_path if mode != "short" else None,
         )
 
         # Smart First Comment for Facebook Reels AND Long Videos (no external links)

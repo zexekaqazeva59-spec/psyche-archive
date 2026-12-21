@@ -176,6 +176,7 @@ class Publisher:
         publish_at_utc: datetime,
         stagger_index: int = 0,
         hashtags: Optional[list[str]] = None,
+        thumbnail_path: Optional[Path] = None,
     ) -> Dict[str, Any]:
         if not self.should_publish_facebook():
             return {"skipped": True, "reason": f"TARGET_PLATFORM={self.target_platform}"}
@@ -206,7 +207,7 @@ class Publisher:
                 res = self._upload_fb_reel(page_id, page_token, video_path, clean_reel_caption, sched_ts)
             else:
                 res = self._upload_fb_resumable_video(
-                    page_id, page_token, video_path, title, description, sched_ts
+                    page_id, page_token, video_path, title, description, sched_ts, thumbnail_path=thumbnail_path
                 )
             res.setdefault("scheduled_utc", scheduled_dt.astimezone(timezone.utc).isoformat())
             return res
@@ -296,6 +297,7 @@ class Publisher:
         title: str,
         description: str,
         scheduled_ts: int,
+        thumbnail_path: Optional[Path] = None,
     ) -> Dict[str, Any]:
         file_size = video_path.stat().st_size
         start_resp = requests.post(
@@ -351,5 +353,20 @@ class Publisher:
             timeout=60,
         )
         fin_resp.raise_for_status()
+        if thumbnail_path and thumbnail_path.exists():
+            try:
+                with open(thumbnail_path, "rb") as tfh:
+                    th_resp = requests.post(
+                        f"{FB_GRAPH_BASE}/{video_id}/thumbnails",
+                        data={"is_preferred": "true", "access_token": token},
+                        files={"source": (thumbnail_path.name, tfh, "image/jpeg")},
+                        timeout=60,
+                    )
+                if th_resp.status_code in (200, 201):
+                    logger.info("Uploaded custom Facebook Long thumbnail for %s", video_id)
+                else:
+                    logger.warning("Facebook thumbnail upload skipped (%s): %s", th_resp.status_code, th_resp.text[:140])
+            except Exception as th_exc:
+                logger.warning("Facebook thumbnail upload error (non-blocking): %s", th_exc)
         url = f"https://www.facebook.com/{page_id}/videos/{video_id}"
         return {"video_id": video_id, "url": url}

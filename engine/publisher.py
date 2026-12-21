@@ -23,6 +23,27 @@ FB_GRAPH_BASE = "https://graph.facebook.com/v21.0"
 FB_VIDEO_BASE = "https://graph-video.facebook.com/v21.0"
 
 
+def sanitize_youtube_tags(tags: list[str], max_total_chars: int = 450) -> list[str]:
+    """Strip invalid <> chars and enforce YouTube's 500-char total tags limit safely."""
+    out: list[str] = []
+    seen: set[str] = set()
+    total = 0
+    for raw in tags or []:
+        t = re.sub(r"[<>]", "", str(raw or "")).strip()
+        if not t:
+            continue
+        low = t.lower()
+        if low in seen:
+            continue
+        cost = len(t) + (1 if out else 0)
+        if total + cost > max_total_chars:
+            break
+        seen.add(low)
+        out.append(t)
+        total += cost
+    return out[:25]
+
+
 class Publisher:
     def __init__(self) -> None:
         self.yt_client_id = os.getenv("YOUTUBE_CLIENT_ID", "").strip()
@@ -80,18 +101,21 @@ class Publisher:
             yt_lang = CHANNELS[lang]["yt_language"]
             spec = FORMAT_SPECS[mode]
             base_title = re.sub(r"https?://\S+|www\.\S+", "", title or "", flags=re.IGNORECASE)
+            base_title = re.sub(r"[<>]", "", base_title)
             base_title = re.sub(r"\s+", " ", base_title).strip(" -|:")
             if spec.is_short:
-                clean_title = format_yt_shorts_title(title, hashtags or [], max_len=100)
+                clean_title = format_yt_shorts_title(base_title, hashtags or [], max_len=100)
             else:
                 clean_title = base_title[:70]
+            clean_desc = re.sub(r"[<>]", "", description or "")[:4900]
+            clean_tags = sanitize_youtube_tags(tags, max_total_chars=450)
             staggered_dt = publish_at_utc
 
             body = {
                 "snippet": {
                     "title": clean_title,
-                    "description": description[:4900],
-                    "tags": tags[:25],
+                    "description": clean_desc,
+                    "tags": clean_tags,
                     "categoryId": "27",  # Education / Psychology
                     "defaultLanguage": yt_lang,
                     "defaultAudioLanguage": yt_lang,

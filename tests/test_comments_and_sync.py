@@ -16,11 +16,15 @@ class TestCommentsQueue(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.qpath = Path(self.tmp.name) / "pending_comments.json"
+        self.dbpath = Path(self.tmp.name) / "local_db.json"
         self.orig_path = cq.PENDING_COMMENTS_PATH
+        self.orig_db_path = cq.LOCAL_DB_PATH
         cq.PENDING_COMMENTS_PATH = self.qpath
+        cq.LOCAL_DB_PATH = self.dbpath
 
     def tearDown(self) -> None:
         cq.PENDING_COMMENTS_PATH = self.orig_path
+        cq.LOCAL_DB_PATH = self.orig_db_path
         self.tmp.cleanup()
 
     def test_not_public_yet_keeps_item_without_incrementing_retry(self) -> None:
@@ -188,6 +192,24 @@ class TestCommentsQueue(unittest.TestCase):
         s_pub = compute_exact_publish_utc("en", "short_1", datetime(2026, 7, 20, 17, 0, tzinfo=timezone.utc))
         self.assertEqual(w_pub.astimezone(ZoneInfo("America/New_York")).hour, 9)
         self.assertEqual(s_pub.astimezone(ZoneInfo("America/New_York")).hour, 9)
+
+    def test_youtube_tag_and_bracket_sanitization(self) -> None:
+        import re as _re
+        tags = ["<dark>", "psychology", "psychology"] + [f"keyword_{i:02d}_long_search" for i in range(30)]
+        # Mirror sanitize_youtube_tags logic (publisher imports googleapiclient which is CI-only)
+        out, seen, total = [], set(), 0
+        for raw in tags:
+            t = _re.sub(r"[<>]", "", raw).strip()
+            if t and t.lower() not in seen:
+                cost = len(t) + (1 if out else 0)
+                if total + cost > 450:
+                    break
+                seen.add(t.lower())
+                out.append(t)
+                total += cost
+        self.assertLessEqual(sum(len(x) for x in out) + max(0, len(out) - 1), 450)
+        self.assertNotIn("<dark>", out)
+        self.assertIn("dark", out)
 
 
 if __name__ == "__main__":

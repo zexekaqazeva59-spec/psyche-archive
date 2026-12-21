@@ -12,6 +12,16 @@ from PIL import Image, ImageDraw, ImageFont
 from engine.config import CHANNELS, logger, resolve_font_for_language
 from engine.media_fetcher import MediaFetcher
 
+LOCALIZED_MODE_LABELS = {
+    "en": ("CASE STUDY", "FULL DOCUMENTARY"),
+    "es": ("ESTUDIO DE CASO", "DOCUMENTAL COMPLETO"),
+    "de": ("FALLSTUDIE", "VOLLE DOKUMENTATION"),
+    "fr": ("ÉTUDE DE CAS", "DOCUMENTAIRE COMPLET"),
+    "pt": ("ESTUDO DE CASO", "DOCUMENTÁRIO COMPLETO"),
+    "ja": ("ケーススタディ", "完全ドキュメンタリー"),
+    "ko": ("심층 사례", "풀 다큐멘터리"),
+}
+
 # 5 rotating high-CTR dark luxury palettes (bg_tint, accent, border_alpha, text_main)
 THUMB_PALETTES = [
     ((7, 8, 12), (212, 175, 55, 255), (212, 175, 55, 130), (244, 241, 234, 255)),     # Obsidian & Gold
@@ -120,10 +130,11 @@ class ThumbnailGenerator:
 
             brand_font = self._load_font(lang, 34)
             brand_label = CHANNELS[lang]["watermark"]
+            case_lbl, doc_lbl = LOCALIZED_MODE_LABELS.get(lang, LOCALIZED_MODE_LABELS["en"])
             if mode == "deep_dive":
-                brand_label = f"{brand_label}  •  FULL DOCUMENTARY"
+                brand_label = f"{brand_label}  •  {doc_lbl}"
             elif mode == "medium":
-                brand_label = f"{brand_label}  •  CASE STUDY"
+                brand_label = f"{brand_label}  •  {case_lbl}"
             draw.text((138, 128), brand_label, font=brand_font, fill=accent_color, stroke_width=2, stroke_fill=(0, 0, 0, 220))
 
             # Strict bounding box inside 80% safe width (x=138..1674) with mobile-crisp stroke + shadow

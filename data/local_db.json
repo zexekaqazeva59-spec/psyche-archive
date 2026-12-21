@@ -1014,6 +1014,12 @@
       "normalized_topic": "the monolith index how calculated spatial immobility and absolute ocular fixedness hijack a competitors subconscious will",
       "mode": "short",
       "created_at": "2026-12-20T12:17:49.536214+00:00"
+    },
+    {
+      "topic": "The Cervical Tilt: How an Imperceptible Lateral Head Drop Betrays Subconscious Strategic Submission in the First Two Seconds",
+      "normalized_topic": "the cervical tilt how an imperceptible lateral head drop betrays subconscious strategic submission in the first two seconds",
+      "mode": "short",
+      "created_at": "2026-12-21T02:13:24.674324+00:00"
     }
   ],
   "used_media_ids": [
@@ -3005,7 +3011,11 @@
     "pixabay_vid_34042",
     "pixabay_vid_25833",
     "pixabay_vid_216171",
-    "pixabay_vid_335824"
+    "pixabay_vid_335824",
+    "pixabay_vid_121806",
+    "pixabay_vid_56376",
+    "pixabay_vid_95",
+    "pixabay_vid_313"
   ],
   "videos": [
     {
@@ -7726,6 +7736,39 @@
       "status": "scheduled",
       "error_message": null,
       "created_at": "2026-12-20T12:17:50.604703+00:00"
+    },
+    {
+      "topic": "The Cervical Tilt: How an Imperceptible Lateral Head Drop Betrays Subconscious Strategic Submission in the First Two Seconds",
+      "language": "pt",
+      "mode": "short",
+      "title": "Lei #05 (Parte 5/5): A Inclinação de 2 Segundos que Trai Sua Mente",
+      "description": "Descubra os segredos mais profundos da psicologia sombria e da linguagem corporal oculta nesta última parte da série. Revelamos como um micro-movimento cervical de dois segundos é capaz de sinalizar rendição estratégica antes mesmo que qualquer palavra seja dita, expondo vulnerabilidades cognitivas que a maioria desconhece.\n\nExplore os mecanismos subconscientes da influência social e aprenda a decodificar os sinais físicos que definem quem domina e quem se submete nas interações invisíveis do dia a dia. Uma análise implacável dos vieses cognitivos e das defesas comportamentais que governam a mente humana.\n\n#InclinacaoCervical #SubmissaoSubconsciente #PsicologiaSombria #Shorts #LinguagemCorporal",
+      "tags": [
+        "psicologia sombria",
+        "linguagem corporal",
+        "inclinacao cervical",
+        "submissao subconsciente",
+        "influencia social",
+        "comportamento humano",
+        "vieses cognitivos",
+        "manipulacao sutil",
+        "micro expressoes",
+        "poder oculto",
+        "dominacao silenciosa",
+        "estrategia mental",
+        "comunicacao nao verbal",
+        "analise comportamental",
+        "persuasao"
+      ],
+      "duration_seconds": 41.14,
+      "youtube_video_id": "j-8UlGWdYa8",
+      "youtube_url": "https://www.youtube.com/shorts/j-8UlGWdYa8",
+      "facebook_video_id": "1719093076518168",
+      "facebook_url": "https://www.facebook.com/reel/1719093076518168",
+      "publish_at": "2026-12-21T13:00:00+00:00",
+      "status": "scheduled",
+      "error_message": null,
+      "created_at": "2026-12-21T02:13:25.694603+00:00"
     }
   ],
   "activity_logs": [],

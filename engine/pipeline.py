@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import html
 import os
 import re
 import shutil
+import subprocess
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -47,9 +49,10 @@ def send_telegram_summary(message: str) -> None:
     if not (token and chat_id):
         logger.info("Telegram credentials not set; skipping notification.")
         return
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
     try:
-        requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
+        resp = requests.post(
+            url,
             json={
                 "chat_id": chat_id,
                 "text": message[:4000],
@@ -58,6 +61,18 @@ def send_telegram_summary(message: str) -> None:
             },
             timeout=15,
         )
+        if resp.status_code != 200:
+            logger.warning("Telegram HTML send HTTP %s (%s); retrying plain text.", resp.status_code, resp.text[:120])
+            plain = re.sub(r"</?(?:b|i|code|pre|a)[^>]*>", "", message)[:4000]
+            requests.post(
+                url,
+                json={
+                    "chat_id": chat_id,
+                    "text": plain,
+                    "disable_web_page_preview": True,
+                },
+                timeout=15,
+            )
     except Exception as exc:
         logger.warning("Telegram notification failed: %s", exc)
 
@@ -132,6 +147,20 @@ def process_language_slot(
             out_mp4=out_mp4,
             hook_text=localized.get("thumbnail_hook", ""),
         )
+
+        if not out_mp4.exists() or out_mp4.stat().st_size < 10_240:
+            raise RuntimeError(f"Pre-upload validation failed: {out_mp4} missing or empty")
+
+        if mode == "short" and voice_res["duration_seconds"] >= 59.0:
+            logger.warning("[%s] Short duration %.1fs >= 59s; trimming safely to 58.5s before upload", lang, voice_res["duration_seconds"])
+            trimmed_mp4 = work_dir / f"trimmed_{lang}_{run_id}.mp4"
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", str(out_mp4), "-t", "58.5", "-c", "copy", str(trimmed_mp4)],
+                capture_output=True,
+                check=True,
+            )
+            trimmed_mp4.replace(out_mp4)
+            voice_res["duration_seconds"] = 58.5
 
         thumb_path = OUTPUT_DIR / f"psyche_{mode}_{lang}_{slot_type}_{run_id}_thumb.jpg"
         thumb_gen.generate_thumbnail(
@@ -439,9 +468,9 @@ def run_pipeline(
                 f"⏰ <b>BATCH ({scope_label}) SCHEDULED!</b>",
                 f"✨ {len(ok_results)}/{len(results)} Channels Ready (Auto-DST Native Times)",
                 "",
-                f"📌 Title: {first['title']}",
+                f"📌 Title: {html.escape(str(first['title']))}",
                 f"⏱️ Duration: {_format_duration_display(first['duration'])}",
-                f"🏷️ Topic: {first.get('topic', '-')}",
+                f"🏷️ Topic: {html.escape(str(first.get('topic', '-')))}",
                 "",
             ]
         )
@@ -465,7 +494,7 @@ def run_pipeline(
                 lines.append(f"   🔗 Long: {r['long_link']}")
             lines.append("")
         else:
-            lines.append(f"❌ <b>[{r['language'].upper()} | {r['slot_type'].upper()}]:</b> {r.get('error', 'unknown')}\n")
+            lines.append(f"❌ <b>[{r['language'].upper()} | {r['slot_type'].upper()}]:</b> {html.escape(str(r.get('error', 'unknown')))}\n")
 
     send_telegram_summary("\n".join(lines).strip())
     db.log_activity("pipeline", f"Completed {len(results)} tasks in run {run_id}")

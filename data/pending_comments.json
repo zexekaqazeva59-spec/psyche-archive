@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "177f87c84c",
-      "platform": "youtube",
-      "lang": "fr",
-      "video_id": "nI03YKu-WxQ",
-      "publish_at_utc": "2026-12-21T16:30:00+00:00",
-      "comment_text": "Quand notre environnement se réduit au strict minimum, la distorsion temporelle artificielle redéfinit totalement notre perception du risque et du danger. Avez-vous déjà fait l'expérience de cette étrange déconnexion lors d'un moment d'isolement prolongé ?\n\nhttps://www.youtube.com/playlist?list=PLSHlkLJkbCVo",
-      "retry_count": 0
-    },
-    {
-      "id": "f8be4529ff",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1078844405240237",
-      "publish_at_utc": "2026-12-21T16:30:00+00:00",
-      "comment_text": "Lorsque le temps semble se figer ainsi, quelle est la première pensée irrationnelle qui traverse votre esprit ? Dites-le-nous en commentaire et abonnez-vous pour ne pas rater la suite de cette exploration psychologique.",
-      "retry_count": 0
-    },
-    {
       "id": "2ed55ffe63",
       "platform": "youtube",
       "lang": "es",

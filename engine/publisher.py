@@ -199,8 +199,9 @@ class Publisher:
         # Strict aspect-ratio endpoint guard: 9:16 -> video_reels (with resumable fallback), 16:9 -> horizontal /videos only
         try:
             if spec.is_short:
-                # Never include any URL or link in Facebook Reels captions
+                # Never include any URL/link or #Shorts in Facebook Reels captions
                 clean_reel_caption = re.sub(r"https?://\S+|www\.\S+", "", description or title, flags=re.IGNORECASE)
+                clean_reel_caption = re.sub(r"#shorts\b", "", clean_reel_caption, flags=re.IGNORECASE)
                 clean_reel_caption = "\n".join(line.strip() for line in clean_reel_caption.splitlines() if line.strip())[:1000]
                 res = self._upload_fb_reel(page_id, page_token, video_path, clean_reel_caption, sched_ts)
             else:

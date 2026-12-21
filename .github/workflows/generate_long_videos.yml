@@ -1,9 +1,7 @@
 name: Psyche Archive - Long Videos Factory
 
 on:
-  schedule:
-    # Batch 3 — Daily Long Video Batch (all 7 languages; Render 10:00 AM BST = 04:00 UTC; alternates 8-12m & 30-40m)
-    - cron: '0 4 * * *'
+  # Triggered via cron-job.org POST workflow_dispatch (Batch 3: 05:30 UTC / 11:30 AM BST)
   workflow_dispatch:
     inputs:
       language:
@@ -43,6 +41,10 @@ on:
           - all
           - youtube
           - facebook
+
+concurrency:
+  group: psyche-generate-long
+  cancel-in-progress: false
 
 permissions:
   contents: write

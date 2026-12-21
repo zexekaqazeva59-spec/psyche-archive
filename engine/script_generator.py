@@ -254,11 +254,11 @@ STRUCTURE:
 """
 
         if lang == "ja":
-            length_rule = "STRICTLY 165-200 Japanese characters total across all scenes (~15-19 chars per scene) so voiceover stays ~30-38s!"
+            length_rule = "STRICTLY 225-265 Japanese characters total across all scenes (~17-21 chars per scene) so voiceover stays 42-55s!"
         elif lang == "ko":
-            length_rule = "STRICTLY 175-215 Korean characters (~50-65 words) total across all scenes (~17-21 chars per scene) so voiceover stays ~30-38s!"
+            length_rule = "STRICTLY 235-275 Korean characters (~70-85 words) total across all scenes (~18-22 chars per scene) so voiceover stays 42-55s!"
         else:
-            length_rule = "STRICTLY 82-98 spoken words total so voiceover stays ~30-38s!"
+            length_rule = "STRICTLY 112-135 spoken words total so voiceover stays 42-55s!"
 
         prompt = f"""
 You are a native {ch['name']} master documentary writer for "{ch['brand_name']}" (Dark Psychology, Subconscious Behavior, Cognitive Biases, Body Language Secrets, Social Influence).
@@ -266,7 +266,7 @@ Target Language: {ch['name']} (write 100% natively in {ch['name']}, EXCEPT visua
 
 Topic: "{topic}"
 Format: Short ({spec.min_duration}-{spec.max_duration} seconds, {length_rule}).
-Scene count: 10 to 12 fast-paced scenes (~2.5-3.5s each).
+Scene count: 12 to 15 fast-paced scenes (~3.0-4.0s each).
 
 {funnel_instructions}
 

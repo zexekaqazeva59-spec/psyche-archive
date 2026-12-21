@@ -178,20 +178,44 @@ class TestCommentsQueue(unittest.TestCase):
 
     def test_4_batch_crons_and_iana_auto_dst(self) -> None:
         from zoneinfo import ZoneInfo
-        from engine.config import resolve_cron_tasks, compute_exact_publish_utc
+        from engine.config import FORMAT_SPECS, resolve_cron_tasks, compute_exact_publish_utc
 
-        s1 = resolve_cron_tasks("0 17 * * *", "shorts")
+        s1 = resolve_cron_tasks("30 19 * * *", "shorts")
         self.assertEqual(len(s1), 7)
         self.assertEqual(s1[0], ("ja", "short_1"))
-        self.assertEqual(len(resolve_cron_tasks("40 23 * * *", "shorts")), 7)
-        self.assertEqual(len(resolve_cron_tasks("0 4 * * *", "long")), 7)
-        self.assertEqual(len(resolve_cron_tasks("30 8 * * *", "shorts")), 7)
+        self.assertEqual(len(resolve_cron_tasks("30 1 * * *", "shorts")), 7)
+        self.assertEqual(len(resolve_cron_tasks("30 5 * * *", "long")), 7)
+        self.assertEqual(FORMAT_SPECS["short"].min_duration, 40)
+        self.assertEqual(FORMAT_SPECS["short"].max_duration, 58)
 
         # Verify America/New_York stays 09:00 local in both Winter (EST) and Summer (EDT)
-        w_pub = compute_exact_publish_utc("en", "short_1", datetime(2026, 12, 20, 17, 0, tzinfo=timezone.utc))
-        s_pub = compute_exact_publish_utc("en", "short_1", datetime(2026, 7, 20, 17, 0, tzinfo=timezone.utc))
+        w_pub = compute_exact_publish_utc("en", "short_1", datetime(2026, 12, 21, 19, 30, tzinfo=timezone.utc))
+        s_pub = compute_exact_publish_utc("en", "short_1", datetime(2026, 7, 21, 19, 30, tzinfo=timezone.utc))
         self.assertEqual(w_pub.astimezone(ZoneInfo("America/New_York")).hour, 9)
         self.assertEqual(s_pub.astimezone(ZoneInfo("America/New_York")).hour, 9)
+
+    def test_facebook_3_part_caption_and_accent_dedup(self) -> None:
+        from engine.config import build_facebook_caption, build_viral_hashtags
+
+        tags = build_viral_hashtags(
+            ["#Psicología", "#Psicologia", "#Manipulacion", "#Manipulación", "#Mente"],
+            "es",
+            "short",
+            "facebook",
+        )
+        self.assertLessEqual(len(tags), 5)
+        cap = build_facebook_caption(
+            "Ley #01: El Silencio #Shorts",
+            "Line 1: Primera frase.\nLine 2: Segunda frase.\nExtra https://youtu.be/abc",
+            tags,
+        )
+        parts = cap.split("\n\n")
+        self.assertEqual(len(parts), 3)
+        self.assertIn("Ley #01", parts[0])
+        self.assertNotIn("#Shorts", parts[0])
+        self.assertNotIn("Line 1:", parts[1])
+        self.assertNotIn("https://", cap)
+        self.assertTrue(parts[2].startswith("#"))
 
     def test_youtube_tag_and_bracket_sanitization(self) -> None:
         import re as _re

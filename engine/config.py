@@ -9,6 +9,7 @@ import platform
 import re
 import shutil
 import subprocess
+import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -72,12 +73,12 @@ FORMAT_SPECS: Dict[str, FormatSpec] = {
         width=1080,
         height=1920,
         fps=60,
-        min_duration=28,
-        max_duration=42,
-        target_words_min=85,
-        target_words_max=105,
-        scenes_min=10,
-        scenes_max=14,
+        min_duration=40,
+        max_duration=58,
+        target_words_min=112,
+        target_words_max=135,
+        scenes_min=12,
+        scenes_max=15,
         is_short=True,
         aspect_ratio="9:16",
     ),
@@ -121,52 +122,45 @@ CHANNELS_CONFIG = load_channels_config()
 CHANNELS: Dict[str, Dict[str, Any]] = CHANNELS_CONFIG["channels"]
 
 
-# Auto-DST IANA Native Country Schedule + 4 Daily Render Batches (BDT = UTC+6)
-BATCH_LANG_ORDER: List[str] = ["ja", "ko", "de", "fr", "es", "pt", "en"]
+# Auto-DST IANA Native Country Schedule + 3 Daily Render Batches (2 Shorts + 1 Long; BDT = UTC+6)
+# All local publish times fall between 08:00 and 21:30 in each country's IANA timezone.
+BATCH_LANG_ORDER: List[str] = ["ja", "ko", "de", "fr", "pt", "es", "en"]
 
 BATCH_CRONS: Dict[str, Tuple[str, str]] = {
-    "0 17 * * *": ("shorts", "short_1"),   # Batch 1: 11:00 PM BST
-    "40 23 * * *": ("shorts", "short_2"),  # Batch 2: 05:40 AM BST
-    "0 4 * * *": ("long", "long"),         # Batch 3: 10:00 AM BST
-    "30 8 * * *": ("shorts", "short_3"),   # Batch 4: 02:30 PM BST
+    "30 19 * * *": ("shorts", "short_1"),  # Batch 1: 01:30 AM BST (4.5h before JA 06:00 AM BST)
+    "30 1 * * *": ("shorts", "short_2"),   # Batch 2: 07:30 AM BST (4.5h before JA 12:00 PM BST)
+    "30 5 * * *": ("long", "long"),        # Batch 3: 11:30 AM BST (6.5h before JA 06:00 PM BST)
 }
 
 COUNTRY_SCHEDULE: Dict[Tuple[str, str], Dict[str, Any]] = {
     # Japanese (Asia/Tokyo)
-    ("ja", "short_1"): {"iana_tz": "Asia/Tokyo", "local_hm": (8, 0), "publish_bdt": (5, 0), "publish_utc": (23, 0)},
-    ("ja", "short_2"): {"iana_tz": "Asia/Tokyo", "local_hm": (12, 30), "publish_bdt": (9, 30), "publish_utc": (3, 30)},
-    ("ja", "long"): {"iana_tz": "Asia/Tokyo", "local_hm": (18, 0), "publish_bdt": (15, 0), "publish_utc": (9, 0)},
-    ("ja", "short_3"): {"iana_tz": "Asia/Tokyo", "local_hm": (21, 0), "publish_bdt": (18, 0), "publish_utc": (12, 0)},
+    ("ja", "short_1"): {"iana_tz": "Asia/Tokyo", "local_hm": (9, 0)},
+    ("ja", "short_2"): {"iana_tz": "Asia/Tokyo", "local_hm": (15, 0)},
+    ("ja", "long"): {"iana_tz": "Asia/Tokyo", "local_hm": (21, 0)},
     # Korean (Asia/Seoul)
-    ("ko", "short_1"): {"iana_tz": "Asia/Seoul", "local_hm": (8, 30), "publish_bdt": (5, 30), "publish_utc": (23, 30)},
-    ("ko", "short_2"): {"iana_tz": "Asia/Seoul", "local_hm": (13, 0), "publish_bdt": (10, 0), "publish_utc": (4, 0)},
-    ("ko", "long"): {"iana_tz": "Asia/Seoul", "local_hm": (18, 30), "publish_bdt": (15, 30), "publish_utc": (9, 30)},
-    ("ko", "short_3"): {"iana_tz": "Asia/Seoul", "local_hm": (21, 30), "publish_bdt": (18, 30), "publish_utc": (12, 30)},
+    ("ko", "short_1"): {"iana_tz": "Asia/Seoul", "local_hm": (9, 30)},
+    ("ko", "short_2"): {"iana_tz": "Asia/Seoul", "local_hm": (15, 30)},
+    ("ko", "long"): {"iana_tz": "Asia/Seoul", "local_hm": (21, 30)},
     # German (Europe/Berlin)
-    ("de", "short_1"): {"iana_tz": "Europe/Berlin", "local_hm": (9, 0), "publish_bdt": (14, 0), "publish_utc": (8, 0)},
-    ("de", "short_2"): {"iana_tz": "Europe/Berlin", "local_hm": (13, 0), "publish_bdt": (18, 0), "publish_utc": (12, 0)},
-    ("de", "long"): {"iana_tz": "Europe/Berlin", "local_hm": (17, 0), "publish_bdt": (22, 0), "publish_utc": (16, 0)},
-    ("de", "short_3"): {"iana_tz": "Europe/Berlin", "local_hm": (21, 0), "publish_bdt": (2, 0), "publish_utc": (20, 0)},
+    ("de", "short_1"): {"iana_tz": "Europe/Berlin", "local_hm": (9, 0)},
+    ("de", "short_2"): {"iana_tz": "Europe/Berlin", "local_hm": (15, 0)},
+    ("de", "long"): {"iana_tz": "Europe/Berlin", "local_hm": (21, 0)},
     # French (Europe/Paris)
-    ("fr", "short_1"): {"iana_tz": "Europe/Paris", "local_hm": (9, 30), "publish_bdt": (14, 30), "publish_utc": (8, 30)},
-    ("fr", "short_2"): {"iana_tz": "Europe/Paris", "local_hm": (13, 30), "publish_bdt": (18, 30), "publish_utc": (12, 30)},
-    ("fr", "long"): {"iana_tz": "Europe/Paris", "local_hm": (17, 30), "publish_bdt": (22, 30), "publish_utc": (16, 30)},
-    ("fr", "short_3"): {"iana_tz": "Europe/Paris", "local_hm": (21, 30), "publish_bdt": (2, 30), "publish_utc": (20, 30)},
-    # Spanish (America/Mexico_City — LatAm + Spain overlap)
-    ("es", "short_1"): {"iana_tz": "America/Mexico_City", "local_hm": (6, 30), "publish_bdt": (18, 30), "publish_utc": (12, 30)},
-    ("es", "short_2"): {"iana_tz": "America/Mexico_City", "local_hm": (11, 30), "publish_bdt": (23, 30), "publish_utc": (17, 30)},
-    ("es", "long"): {"iana_tz": "America/Mexico_City", "local_hm": (14, 30), "publish_bdt": (2, 30), "publish_utc": (20, 30)},
-    ("es", "short_3"): {"iana_tz": "America/Mexico_City", "local_hm": (18, 30), "publish_bdt": (6, 30), "publish_utc": (0, 30)},
+    ("fr", "short_1"): {"iana_tz": "Europe/Paris", "local_hm": (9, 30)},
+    ("fr", "short_2"): {"iana_tz": "Europe/Paris", "local_hm": (15, 30)},
+    ("fr", "long"): {"iana_tz": "Europe/Paris", "local_hm": (21, 30)},
     # Portuguese (America/Sao_Paulo — Brazil + Portugal overlap)
-    ("pt", "short_1"): {"iana_tz": "America/Sao_Paulo", "local_hm": (10, 0), "publish_bdt": (19, 0), "publish_utc": (13, 0)},
-    ("pt", "short_2"): {"iana_tz": "America/Sao_Paulo", "local_hm": (15, 0), "publish_bdt": (0, 0), "publish_utc": (18, 0)},
-    ("pt", "long"): {"iana_tz": "America/Sao_Paulo", "local_hm": (18, 0), "publish_bdt": (3, 0), "publish_utc": (21, 0)},
-    ("pt", "short_3"): {"iana_tz": "America/Sao_Paulo", "local_hm": (21, 30), "publish_bdt": (6, 30), "publish_utc": (0, 30)},
+    ("pt", "short_1"): {"iana_tz": "America/Sao_Paulo", "local_hm": (9, 0)},
+    ("pt", "short_2"): {"iana_tz": "America/Sao_Paulo", "local_hm": (15, 0)},
+    ("pt", "long"): {"iana_tz": "America/Sao_Paulo", "local_hm": (21, 0)},
+    # Spanish (America/Mexico_City — LatAm + Spain overlap)
+    ("es", "short_1"): {"iana_tz": "America/Mexico_City", "local_hm": (8, 30)},
+    ("es", "short_2"): {"iana_tz": "America/Mexico_City", "local_hm": (14, 30)},
+    ("es", "long"): {"iana_tz": "America/Mexico_City", "local_hm": (20, 30)},
     # English (America/New_York)
-    ("en", "short_1"): {"iana_tz": "America/New_York", "local_hm": (9, 0), "publish_bdt": (20, 0), "publish_utc": (14, 0)},
-    ("en", "short_2"): {"iana_tz": "America/New_York", "local_hm": (14, 0), "publish_bdt": (1, 0), "publish_utc": (19, 0)},
-    ("en", "long"): {"iana_tz": "America/New_York", "local_hm": (18, 0), "publish_bdt": (5, 0), "publish_utc": (23, 0)},
-    ("en", "short_3"): {"iana_tz": "America/New_York", "local_hm": (21, 0), "publish_bdt": (8, 0), "publish_utc": (2, 0)},
+    ("en", "short_1"): {"iana_tz": "America/New_York", "local_hm": (9, 0)},
+    ("en", "short_2"): {"iana_tz": "America/New_York", "local_hm": (15, 0)},
+    ("en", "long"): {"iana_tz": "America/New_York", "local_hm": (21, 0)},
 }
 
 
@@ -215,9 +209,9 @@ def get_alternating_long_mode(publish_utc: datetime) -> str:
 def get_languages_for_region(region: str) -> List[str]:
     region_norm = (region or "all").strip().lower()
     if region_norm == "all":
-        return list(CHANNELS.keys())
+        return [c for c in BATCH_LANG_ORDER if c in CHANNELS]
     return [
-        code for code, info in CHANNELS.items() if info.get("region") == region_norm
+        code for code in BATCH_LANG_ORDER if code in CHANNELS and CHANNELS[code].get("region") == region_norm
     ]
 
 
@@ -248,21 +242,28 @@ CORE_VIRAL_HASHTAGS: Dict[str, List[str]] = {
 }
 
 
+def _strip_accents_lower(text: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", text or "")
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch)).lower().strip()
+
+
 def build_viral_hashtags(raw_tags: List[str], lang: str, mode: str, platform: str) -> List[str]:
-    """Build 5 clean, high-discovery hashtags: 3 fresh topic tags + 2 high-volume core/format tags."""
+    """Build 4-5 clean, accent-deduplicated hashtags (never duplicates accented vs unaccented)."""
     cleaned: List[str] = []
-    seen: set[str] = set()
+    seen_norm: set[str] = set()
     for t in raw_tags or []:
-        s = str(t).strip().replace("#", "").replace(" ", "")
+        s = re.sub(r"\s+", "", str(t).strip().lstrip("#"))
         if not s:
             continue
-        low = s.lower()
-        if low in seen or low in ("shorts", "reels", "fyp", "viral"):
+        norm = _strip_accents_lower(s)
+        if not norm or norm in seen_norm or norm in ("shorts", "reels", "fyp", "viral"):
             continue
-        seen.add(low)
+        seen_norm.add(norm)
         cleaned.append(f"#{s}")
 
     final_tags = cleaned[:3]
+    seen_final = {_strip_accents_lower(x.lstrip("#")) for x in final_tags}
+
     core_pool = list(CORE_VIRAL_HASHTAGS.get(lang, CORE_VIRAL_HASHTAGS["en"]))
     if mode == "short":
         fmt_tag = "#Shorts" if platform == "youtube" else "#Reels"
@@ -271,15 +272,64 @@ def build_viral_hashtags(raw_tags: List[str], lang: str, mode: str, platform: st
         mandatory = core_pool[:2]
 
     for mtag in mandatory:
-        if mtag.lower().lstrip("#") not in {x.lower().lstrip("#") for x in final_tags}:
+        mnorm = _strip_accents_lower(mtag.lstrip("#"))
+        if mnorm not in seen_final:
             final_tags.append(mtag)
+            seen_final.add(mnorm)
 
     for extra in cleaned[3:] + core_pool:
         if len(final_tags) >= 5:
             break
-        if extra.lower().lstrip("#") not in {x.lower().lstrip("#") for x in final_tags}:
+        enorm = _strip_accents_lower(extra.lstrip("#"))
+        if enorm not in seen_final:
             final_tags.append(extra)
+            seen_final.add(enorm)
     return final_tags[:5]
+
+
+def build_facebook_caption(
+    title: str,
+    description: str,
+    hashtags: List[str],
+    hook_text: str = "",
+) -> str:
+    """Strictly 3-part Facebook caption separated by blank lines:
+    1) Clean 1-line title (ZERO hashtags, ZERO URLs)
+    2) Short 1-paragraph description (2-3 lines max)
+    3) Single bottom block of 4-5 unique deduplicated hashtags
+    """
+    clean_title = re.sub(r"https?://\S+|www\.\S+", "", title or "", flags=re.IGNORECASE)
+    clean_title = re.sub(r"#(?!\d+\b)\S+", "", clean_title)
+    clean_title = re.sub(r"\s+", " ", clean_title).strip(" -|:")
+
+    raw_body = (hook_text or "").strip() or (description or "").strip()
+    raw_body = re.sub(r"https?://\S+|www\.\S+", "", raw_body, flags=re.IGNORECASE)
+    raw_body = re.sub(r"#\S+", "", raw_body)
+    body_lines = []
+    for ln in raw_body.splitlines():
+        ln_c = re.sub(r"^\s*(?:Line\s*\d+|Hook\s*\d*)\s*:\s*", "", ln, flags=re.IGNORECASE).strip()
+        if ln_c:
+            body_lines.append(ln_c)
+        if len(body_lines) >= 3:
+            break
+    short_para = " ".join(body_lines)
+    if len(short_para) > 260:
+        short_para = short_para[:257].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+
+    dedup_tags: List[str] = []
+    seen_t: set[str] = set()
+    for ht in hashtags or []:
+        t_clean = re.sub(r"\s+", "", str(ht).strip().lstrip("#"))
+        norm = _strip_accents_lower(t_clean)
+        if t_clean and norm and norm not in seen_t:
+            seen_t.add(norm)
+            dedup_tags.append(f"#{t_clean}")
+        if len(dedup_tags) >= 5:
+            break
+    tag_block = " ".join(dedup_tags)
+
+    parts = [p for p in (clean_title, short_para, tag_block) if p]
+    return "\n\n".join(parts)
 
 
 def format_yt_shorts_title(base_title: str, hashtags: List[str], max_len: int = 100) -> str:

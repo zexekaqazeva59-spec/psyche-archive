@@ -20,9 +20,9 @@ from engine.comments_queue import enqueue_comment, process_pending_comments
 from engine.config import (
     BDT_TZ,
     CHANNELS,
-    COUNTRY_SCHEDULE,
     OUTPUT_DIR,
     TEMP_DIR,
+    build_facebook_caption,
     build_viral_hashtags,
     compute_exact_publish_utc,
     compute_publish_at_utc,
@@ -151,16 +151,53 @@ def process_language_slot(
         if not out_mp4.exists() or out_mp4.stat().st_size < 10_240:
             raise RuntimeError(f"Pre-upload validation failed: {out_mp4} missing or empty")
 
-        if mode == "short" and voice_res["duration_seconds"] >= 59.0:
-            logger.warning("[%s] Short duration %.1fs >= 59s; trimming safely to 58.5s before upload", lang, voice_res["duration_seconds"])
+        if mode == "short" and voice_res["duration_seconds"] >= 58.0:
+            logger.warning("[%s] Short duration %.1fs >= 58s; trimming safely to 57.5s before upload", lang, voice_res["duration_seconds"])
             trimmed_mp4 = work_dir / f"trimmed_{lang}_{run_id}.mp4"
             subprocess.run(
-                ["ffmpeg", "-y", "-i", str(out_mp4), "-t", "58.5", "-c", "copy", str(trimmed_mp4)],
+                ["ffmpeg", "-y", "-i", str(out_mp4), "-t", "57.5", "-c", "copy", str(trimmed_mp4)],
                 capture_output=True,
                 check=True,
             )
             trimmed_mp4.replace(out_mp4)
-            voice_res["duration_seconds"] = 58.5
+            voice_res["duration_seconds"] = 57.5
+        elif mode == "short" and voice_res["duration_seconds"] < 40.0:
+            pad_s = round(40.5 - voice_res["duration_seconds"], 2)
+            logger.warning("[%s] Short duration %.1fs < 40s; padding %.2fs tail to reach 40.5s", lang, voice_res["duration_seconds"], pad_s)
+            padded_mp4 = work_dir / f"padded_{lang}_{run_id}.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    str(out_mp4),
+                    "-vf",
+                    f"tpad=stop_mode=clone:stop_duration={pad_s}",
+                    "-af",
+                    f"apad=pad_dur={pad_s}",
+                    "-t",
+                    "40.5",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "veryfast",
+                    "-crf",
+                    "21",
+                    "-pix_fmt",
+                    "yuv420p",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "192k",
+                    "-movflags",
+                    "+faststart",
+                    str(padded_mp4),
+                ],
+                capture_output=True,
+                check=True,
+            )
+            padded_mp4.replace(out_mp4)
+            voice_res["duration_seconds"] = 40.5
 
         thumb_path = OUTPUT_DIR / f"psyche_{mode}_{lang}_{slot_type}_{run_id}_thumb.jpg"
         thumb_gen.generate_thumbnail(
@@ -195,24 +232,15 @@ def process_language_slot(
                 yt_tags.append(kw)
                 seen_kw.add(kw.lower())
 
-        # Facebook Reels caption: strictly ZERO URLs/links, title + hook + 5 localized viral hashtags at top
-        if mode == "short":
-            fb_hook = str(localized.get("fb_reel_caption") or "").strip()
-            fb_hook = "\n".join(
-                re.sub(r"^\s*(?:Line\s*\d+|Hook\s*\d*)\s*:\s*", "", ln, flags=re.IGNORECASE).strip()
-                for ln in fb_hook.splitlines()
-                if ln.strip()
-            )
-            if not fb_hook:
-                desc_lines = [ln.strip() for ln in raw_desc_text.splitlines() if ln.strip()]
-                fb_hook = "\n".join(desc_lines[:2]) if desc_lines else ""
-            title_clean = str(localized.get("title") or "").strip()
-            if title_clean and title_clean.lower() not in fb_hook.lower():
-                fb_desc = f"{title_clean} {fb_hashtags_str}\n\n{fb_hook}".strip()
-            else:
-                fb_desc = f"{fb_hook}\n\n{fb_hashtags_str}".strip()
-        else:
-            fb_desc = f"{raw_desc_text}\n\n{fb_hashtags_str}".strip()
+        # Facebook caption: strictly 3 parts (1-line clean title, 1 short paragraph, 1 bottom hashtag block)
+        fb_clean_title = re.sub(r"#(?!\d+\b)\S+", "", str(localized.get("title") or "")).strip()
+        fb_hook = str(localized.get("fb_reel_caption") or "").strip() if mode == "short" else ""
+        fb_desc = build_facebook_caption(
+            title=fb_clean_title,
+            description=raw_desc_text,
+            hashtags=fb_hashtags,
+            hook_text=fb_hook,
+        )
 
         yt_res = publisher.publish_youtube(
             lang=lang,
@@ -254,7 +282,7 @@ def process_language_slot(
             lang=lang,
             mode=mode,
             video_path=out_mp4,
-            title=localized["title"],
+            title=fb_clean_title,
             description=fb_desc,
             publish_at_utc=publish_at_utc,
             stagger_index=stagger_idx,
@@ -449,52 +477,39 @@ def run_pipeline(
     if not results:
         return
 
-    # Build single batch Telegram notification (4/day, 14 links + Local & BST publish times)
-    from zoneinfo import ZoneInfo
-
+    # Clean HTML Telegram batch summary (only Asia/Dhaka আজ/কাল, clickable YT • FB, no foreign TZs or Long link)
     lines: List[str] = []
     ok_results = [r for r in results if r["status"] == "ok"]
+    now_bdt_date = datetime.now(BDT_TZ).date()
     if ok_results:
         first = ok_results[0]
-        mode_label = {
-            "short": "SHORT",
-            "medium": "MEDIUM 8-12m",
-            "deep_dive": "DEEP-DIVE 30-40m",
+        batch_label = {
+            "short": f"SHORT #{first['slot_type'].split('_')[-1]}" if "_" in first["slot_type"] else "SHORT",
+            "medium": "LONG (8-12m)",
+            "deep_dive": "LONG (30-40m)",
         }.get(first["mode"], first["mode"].upper())
-        scope_label = f"{first['slot_type'].upper()} | {mode_label}" if len(ok_results) > 1 else first["slot_type"].upper()
-
+        dur_str = _format_duration_display(first["duration"])
         lines.extend(
             [
-                f"⏰ <b>BATCH ({scope_label}) SCHEDULED!</b>",
-                f"✨ {len(ok_results)}/{len(results)} Channels Ready (Auto-DST Native Times)",
-                "",
-                f"📌 Title: {html.escape(str(first['title']))}",
-                f"⏱️ Duration: {_format_duration_display(first['duration'])}",
-                f"🏷️ Topic: {html.escape(str(first.get('topic', '-')))}",
+                f"🧠 <b>Psyche Archive</b> • <b>{batch_label}</b> • ⏱️ {dur_str} • <b>{len(ok_results)}/{len(results)} OK</b>",
+                f"🏷️ {html.escape(str(first.get('topic', '-')))}",
                 "",
             ]
         )
 
     for r in results:
         if r["status"] == "ok":
-            lang_code = r["language"]
-            pub_u = r["publish_utc"]
-            bst_dt = pub_u.astimezone(BDT_TZ)
-            tz_name = (COUNTRY_SCHEDULE.get((lang_code, r["slot_type"])) or {}).get("iana_tz", "UTC")
-            loc_dt = pub_u.astimezone(ZoneInfo(tz_name))
-            time_line = f"{loc_dt.strftime('%I:%M %p %Z')} | {bst_dt.strftime('%I:%M %p BST')}"
-            yt_val = r["youtube"].get("url") or r["youtube"].get("reason", "-")
-            fb_val = r["facebook"].get("url") or r["facebook"].get("reason", "-")
-            lines.append(
-                f"🌐 <b>[{lang_code.upper()}]</b> ({time_line}):\n"
-                f"   🔴 YT: {yt_val}\n"
-                f"   🔵 FB: {fb_val}"
-            )
-            if r.get("long_link"):
-                lines.append(f"   🔗 Long: {r['long_link']}")
-            lines.append("")
+            lang_code = r["language"].upper()
+            pub_bdt = r["publish_utc"].astimezone(BDT_TZ)
+            day_word = "আজ" if pub_bdt.date() == now_bdt_date else "কাল"
+            time_str = pub_bdt.strftime("%I:%M %p").lstrip("0")
+            yt_url = r["youtube"].get("url")
+            fb_url = r["facebook"].get("url")
+            yt_link = f'<a href="{html.escape(yt_url, quote=True)}">YT</a>' if yt_url else "YT(skip)"
+            fb_link = f'<a href="{html.escape(fb_url, quote=True)}">FB</a>' if fb_url else "FB(skip)"
+            lines.append(f"🌐 <b>{lang_code}</b> — {day_word} {time_str} | {yt_link} • {fb_link}")
         else:
-            lines.append(f"❌ <b>[{r['language'].upper()} | {r['slot_type'].upper()}]:</b> {html.escape(str(r.get('error', 'unknown')))}\n")
+            lines.append(f"❌ <b>{r['language'].upper()}</b> — {html.escape(str(r.get('error', 'unknown'))[:100])}")
 
     send_telegram_summary("\n".join(lines).strip())
     db.log_activity("pipeline", f"Completed {len(results)} tasks in run {run_id}")

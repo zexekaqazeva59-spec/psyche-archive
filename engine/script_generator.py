@@ -248,9 +248,9 @@ ANGLE FOR THIS EPISODE: {angle_hint or 'a razor-sharp behavioral psychological t
 
 STRUCTURE:
 - Title MUST natively integrate "{series_title_tag}" (max 75 chars total) with completely original phrasing.
-- First 3 seconds (Scene 1): Open IMMEDIATELY with a psychological pattern-interrupt or unsettling behavioral truth (ZERO greetings, ZERO "welcome back").
-- Middle (10-12 fast visual scenes, 2.5-3.5s per scene): Unpack this specific psychological law/manipulation tactic with razor-sharp precision.
-- Final 2 seconds (Last scene): End with a thought-provoking reflection or natural question that sparks comments and re-watches while teasing Episode {next_part}/5. STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
+- First 1.5-3 seconds (Scene 1): Open IMMEDIATELY with a high-impact Pattern Interrupt (unbelievable fact, exact number, or sharp confrontational question). STRICTLY BAN slow intros like "Welcome back", "Today we will talk about", "In this video", or "Have you ever wondered".
+- Middle (10-12 fast visual scenes, 2.5-3.5s each): Unpack this specific psychological law/manipulation tactic with razor-sharp precision.
+- Final 2 seconds (Last scene): End with a seamless loop line OR a sharp thought-provoking closing question that sparks comments and re-watches while teasing Episode {next_part}/5. STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
 """
 
         if lang == "ja":
@@ -272,7 +272,9 @@ Scene count: 10 to 12 fast-paced scenes (~2.5-3.5s each).
 
 STRICT RULES:
 - HOOK ANGLE ({hook_code}): Use this exact opening/title angle: "{hook_style}". Do NOT repeat verbs, phrasing, or templates from recent titles: [{recent_titles}].
-- OPENING FRAME (First 1.5s): Scene 1's visual_prompt & pixabay_query MUST directly depict the core psychological metaphor of "{topic}" (no generic filler) and "thumbnail_hook" MUST be 2 to 4 bold uppercase scroll-stopping words in {ch['name']}.
+- OPENING FRAME (First 1.5s): Scene 1's visual_prompt & pixabay_query MUST depict ONE clear, high-contrast focal metaphor of "{topic}" (no cluttered multi-object scenes).
+- COMPLEMENTARY THUMBNAIL HOOK: "thumbnail_hook" MUST be strictly 2 to 4 bold uppercase words in {ch['name']} that COMPLEMENT the title with a curiosity gap — NEVER copy the title verbatim!
+- NATIVE COLLOQUIAL FLOW: Write in natural spoken {ch['name']} idioms that stop native speakers mid-scroll (never stiff textbook translation).
 - ORIGINAL PACING & VISUAL VARIETY: Every scene must have a distinct visual_prompt and pixabay_query (never repeat the same scene query back-to-back).
 - STRICTLY NO HUMANS / NO PORTRAITS: visual_prompt and pixabay_query MUST ONLY describe inanimate environments, ancient architecture, museum artifacts, antique clockwork gears, deep space nebulae, obsidian mirrors, or geometric labyrinths. NEVER mention humans, people, men, women, silhouettes of people, faces, eyes, or hands.
 - {hashtag_rule}
@@ -333,7 +335,10 @@ Return ONLY valid JSON:
         target_ch_words = scenes_per_chapter * words_per_scene
         mid_chapter = 2 if total_chapters <= 5 else 4
         if chapter_num == 1:
-            intro_rule = "COLD-OPEN HOOK (First 15 seconds): ZERO welcome or intro! Start immediately with the most mysterious fact, chilling paradox, or shocking behavioral event."
+            intro_rule = (
+                "COLD-OPEN PATTERN INTERRUPT (First 1.5-3 seconds): ZERO welcome, ZERO 'Today we will talk about', ZERO 'In this video'! "
+                "Drop the listener straight into a shocking psychological paradox, unbelievable real fact, or unsettling question."
+            )
         elif mode == "deep_dive":
             intro_rule = f"Start Chapter {chapter_num} with a psychological RE-HOOK (an unsettling question or paradox resetting attention at this 4-5 minute milestone) and continue seamlessly without greetings."
         else:
@@ -404,7 +409,7 @@ Create high-CTR curiosity-gap YouTube/Facebook metadata AND a {num_chapters}-cha
 Each chapter must explore a distinct psychological mechanism, hidden behavioral tell, cognitive bias, or covert influence pattern.
 - HOOK ANGLE ({hook_code}): Frame the title & opening using "{hook_style}".
 - "title": High-CTR curiosity-gap title (STRICTLY <= 70 chars, NEVER include any URLs)
-- "thumbnail_hook": strictly 2-4 high-contrast uppercase words creating an irresistible curiosity gap
+- "thumbnail_hook": strictly 2-4 high-contrast uppercase words complementing (NOT copying) the title with an irresistible curiosity gap
 - "description": 2 engaging SEO paragraphs (STRICTLY NO Video Chapters, NO timestamps like 00:00)
 - {hashtag_rule}
 
@@ -490,7 +495,7 @@ Return ONLY valid JSON:
         meta_prompt = f"""
 Localize the following YouTube/Facebook documentary metadata into natural, high-CTR, native {ch['name']} for "{ch['brand_name']}":
 - title (STRICTLY <= 70 chars, curiosity-gap hook, NEVER include URLs)
-- thumbnail_hook (strictly 2-4 punchy uppercase words in {ch['name']})
+- thumbnail_hook (strictly 2-4 punchy uppercase words in natural {ch['name']} that complement — NEVER copy — the title)
 - description (2 unique engaging paragraphs in {ch['name']}; STRICTLY NO timestamps or video chapters)
 - hashtags ({hashtag_rule})
 - tags (array of 15 trending local SEO search keywords strictly in native {ch['name']} script/language — NO English words so local algorithms boost reach)
@@ -510,8 +515,8 @@ Return ONLY valid JSON with those 5 keys.
             batch_payload = [{"scene_number": s["scene_number"], "narration": s["narration"]} for s in batch]
             batch_prompt = f"""
 You are a native {ch['name']} documentary narrator for "{ch['brand_name']}".
-Adapt every single scene below into rich, gripping, full-length native {ch['name']}.
-CRITICAL RULE: Preserve 100% of the depth, re-hooks, detail, and speaking length of EVERY scene—DO NOT summarize or shorten!
+Adapt every single scene below into natural, spoken, gripping native {ch['name']} (avoid stiff literal translation; use punchy native phrasing for hooks).
+CRITICAL RULE: Preserve 100% of the depth, pattern-interrupt hooks, detail, and speaking length of EVERY scene—DO NOT summarize or shorten!
 
 Scenes to adapt:
 {json.dumps(batch_payload, ensure_ascii=False)}

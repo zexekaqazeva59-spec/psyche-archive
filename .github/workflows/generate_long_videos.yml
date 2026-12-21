@@ -2,8 +2,8 @@ name: Psyche Archive - Long Videos Factory
 
 on:
   schedule:
-    # Batch 3 — Daily Long Video Batch (all 7 languages; Render 12:30 PM BDT = 06:30 UTC; alternates 8-12m & 30-40m)
-    - cron: '30 6 * * *'
+    # Batch 3 — Daily Long Video Batch (all 7 languages; Render 10:00 AM BST = 04:00 UTC; alternates 8-12m & 30-40m)
+    - cron: '0 4 * * *'
   workflow_dispatch:
     inputs:
       language:

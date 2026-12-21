@@ -125,10 +125,10 @@ CHANNELS: Dict[str, Dict[str, Any]] = CHANNELS_CONFIG["channels"]
 BATCH_LANG_ORDER: List[str] = ["ja", "ko", "de", "fr", "es", "pt", "en"]
 
 BATCH_CRONS: Dict[str, Tuple[str, str]] = {
-    "0 17 * * *": ("shorts", "short_1"),   # Batch 1: 11:00 PM BDT
-    "30 1 * * *": ("shorts", "short_2"),   # Batch 2: 07:30 AM BDT
-    "30 6 * * *": ("long", "long"),        # Batch 3: 12:30 PM BDT
-    "30 11 * * *": ("shorts", "short_3"),  # Batch 4: 05:30 PM BDT
+    "0 17 * * *": ("shorts", "short_1"),   # Batch 1: 11:00 PM BST
+    "40 23 * * *": ("shorts", "short_2"),  # Batch 2: 05:40 AM BST
+    "0 4 * * *": ("long", "long"),         # Batch 3: 10:00 AM BST
+    "30 8 * * *": ("shorts", "short_3"),   # Batch 4: 02:30 PM BST
 }
 
 COUNTRY_SCHEDULE: Dict[Tuple[str, str], Dict[str, Any]] = {

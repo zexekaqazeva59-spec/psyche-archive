@@ -2,10 +2,10 @@ name: Psyche Archive - Shorts & Reels Factory
 
 on:
   schedule:
-    # 3 Daily Shorts/Reels Batches (all 7 languages per batch; BDT = UTC+6)
-    - cron: '0 17 * * *'   # Batch 1 — Short #1 (Render 11:00 PM BDT)
-    - cron: '30 1 * * *'   # Batch 2 — Short #2 (Render 07:30 AM BDT)
-    - cron: '30 11 * * *'  # Batch 4 — Short #3 (Render 05:30 PM BDT)
+    # 3 Daily Shorts/Reels Batches (all 7 languages per batch; BST = UTC+6)
+    - cron: '0 17 * * *'   # Batch 1 — Short #1 (Render 11:00 PM BST)
+    - cron: '40 23 * * *'  # Batch 2 — Short #2 (Render 05:40 AM BST)
+    - cron: '30 8 * * *'   # Batch 4 — Short #3 (Render 02:30 PM BST)
   workflow_dispatch:
     inputs:
       language:

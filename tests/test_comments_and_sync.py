@@ -179,9 +179,9 @@ class TestCommentsQueue(unittest.TestCase):
         s1 = resolve_cron_tasks("0 17 * * *", "shorts")
         self.assertEqual(len(s1), 7)
         self.assertEqual(s1[0], ("ja", "short_1"))
-        self.assertEqual(len(resolve_cron_tasks("30 1 * * *", "shorts")), 7)
-        self.assertEqual(len(resolve_cron_tasks("30 6 * * *", "long")), 7)
-        self.assertEqual(len(resolve_cron_tasks("30 11 * * *", "shorts")), 7)
+        self.assertEqual(len(resolve_cron_tasks("40 23 * * *", "shorts")), 7)
+        self.assertEqual(len(resolve_cron_tasks("0 4 * * *", "long")), 7)
+        self.assertEqual(len(resolve_cron_tasks("30 8 * * *", "shorts")), 7)
 
         # Verify America/New_York stays 09:00 local in both Winter (EST) and Summer (EDT)
         w_pub = compute_exact_publish_utc("en", "short_1", datetime(2026, 12, 20, 17, 0, tzinfo=timezone.utc))

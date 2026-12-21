@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "2ed55ffe63",
-      "platform": "youtube",
-      "lang": "es",
-      "video_id": "3ILdypmcSI8",
-      "publish_at_utc": "2026-12-21T20:30:00+00:00",
-      "comment_text": "Cuando la ambigüedad en el lenguaje altera el significado de las palabras, nuestra memoria inconsciente reescribe el pasado hasta hacernos dudar de lo que realmente vivimos. ¿Has notado alguna vez cómo un recuerdo tuyo cambió drásticamente después de que alguien más te lo contara de otra forma?\n\nhttps://www.youtube.com/playlist?list=PLaT14PzBNEp8",
-      "retry_count": 0
-    },
-    {
-      "id": "0e7949daae",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1852815499294170",
-      "publish_at_utc": "2026-12-21T20:30:00+00:00",
-      "comment_text": "¿Te has percatado de cómo una sutil modificación en el lenguaje cotidiano puede alterar por completo la forma en que tu mente archiva un suceso importante? Déjanos tu experiencia en los comentarios y síguenos para no perderte la segunda parte de esta investigación.",
-      "retry_count": 0
-    },
-    {
       "id": "180b2f7b65",
       "platform": "youtube",
       "lang": "pt",
@@ -53,15 +35,6 @@
       "video_id": "1166186859228232",
       "publish_at_utc": "2026-12-21T23:00:00+00:00",
       "comment_text": "When your physical surroundings start subtly shifting your sense of right and wrong, where do you draw the line before the environment takes total control? Follow Psyche Archive to uncover how the next layer of this psychological trap works.",
-      "retry_count": 0
-    },
-    {
-      "id": "d8f20ba699",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "3630502360458460",
-      "publish_at_utc": "2026-12-21T20:30:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué comment le fait de vous accrocher à un tout petit défaut chez un manipulateur brise instantanément son pouvoir psychologique sur vous ? Dites-nous en commentaire quel détail minuscule vous a ouvert les yeux, et abonnez-vous pour ne pas rater la suite de cette analyse.",
       "retry_count": 0
     },
     {

@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "9d949c4d28",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "4232396153730552",
-      "publish_at_utc": "2026-12-22T14:30:00+00:00",
-      "comment_text": "¿Alguna vez has sentido que tomaste una decisión basada en las palabras de alguien más sin darte cuenta? Cuéntame tu experiencia en los comentarios y síguenos para no perderte la segunda parte de esta serie sobre cómo protegen tu mente.",
-      "retry_count": 0
-    },
-    {
-      "id": "453d35b1c2",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1510802397823761",
-      "publish_at_utc": "2026-12-22T14:30:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué comment un simple silence visuel peut totalement inverser un rapport de force lors d'une négociation ? Dites-moi en commentaire si vous avez déjà testé cette approche, et abonnez-vous pour ne pas rater la suite de cette série.",
-      "retry_count": 0
-    },
-    {
       "id": "8295aa863d",
       "platform": "facebook",
       "lang": "pt",

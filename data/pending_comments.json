@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "5e216df952",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1858751105454454",
-      "publish_at_utc": "2026-12-22T08:30:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué ce micro-mouvement involontaire chez quelqu'un juste avant qu'il n'admette sa défaite ? Abonnez-vous pour ne pas rater la suite de cette analyse comportementale dans la prochaine partie.",
-      "retry_count": 0
-    },
-    {
       "id": "bd3b61ecaa",
       "platform": "facebook",
       "lang": "pt",

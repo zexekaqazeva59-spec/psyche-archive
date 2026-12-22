@@ -2,33 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "5248bdb3ca",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "2041755713465205",
-      "publish_at_utc": "2026-12-22T20:30:00+00:00",
-      "comment_text": "¿Alguna vez has sentido cómo el silencio calculado de alguien logra desestabilizar por completo tu seguridad en una discusión? Déjanos tu experiencia en los comentarios y síguenos para no perderte la tercera parte de esta serie sobre poder y psicología.",
-      "retry_count": 0
-    },
-    {
-      "id": "c040e4d8e4",
-      "platform": "youtube",
-      "lang": "fr",
-      "video_id": "3Q_kWkogAY0",
-      "publish_at_utc": "2026-12-22T20:30:00+00:00",
-      "comment_text": "Il est fascinant de réaliser que les variations imperceptibles des sons ambiants peuvent subtilement altérer la manière dont nous accédons à nos souvenirs les plus profonds. Avez-vous déjà eu l'impression qu'un bruit du quotidien déclenchait un souvenir qui ne vous appartenait pas vraiment ?\n\nhttps://www.youtube.com/playlist?list=PLSHlkLJkbCVo",
-      "retry_count": 0
-    },
-    {
-      "id": "c624461adf",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1219972487121793",
-      "publish_at_utc": "2026-12-22T20:30:00+00:00",
-      "comment_text": "Ces micro-variations sonores qui modifient notre perception nous poussent à nous demander quel son banal réveille parfois en vous une réminiscence inattendue. Partagez votre expérience en commentaire et abonnez-vous pour explorer la suite de cette exploration mémorielle.",
-      "retry_count": 0
-    },
-    {
       "id": "4db59c9301",
       "platform": "youtube",
       "lang": "pt",

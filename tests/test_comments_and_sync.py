@@ -186,7 +186,11 @@ class TestCommentsQueue(unittest.TestCase):
         self.assertEqual(len(resolve_cron_tasks("30 1 * * *", "shorts")), 7)
         self.assertEqual(len(resolve_cron_tasks("30 5 * * *", "long")), 7)
         self.assertEqual(FORMAT_SPECS["short"].min_duration, 40)
-        self.assertEqual(FORMAT_SPECS["short"].max_duration, 58)
+        self.assertEqual(FORMAT_SPECS["short"].max_duration, 80)
+
+        from engine.voice_synthesizer import _format_rate
+        self.assertEqual(_format_rate(25), "+8%")
+        self.assertEqual(_format_rate(6), "+6%")
 
         # Verify America/New_York stays 09:00 local in both Winter (EST) and Summer (EDT)
         w_pub = compute_exact_publish_utc("en", "short_1", datetime(2026, 12, 21, 19, 30, tzinfo=timezone.utc))

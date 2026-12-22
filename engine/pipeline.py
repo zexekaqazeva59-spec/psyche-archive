@@ -151,16 +151,48 @@ def process_language_slot(
         if not out_mp4.exists() or out_mp4.stat().st_size < 10_240:
             raise RuntimeError(f"Pre-upload validation failed: {out_mp4} missing or empty")
 
-        if mode == "short" and voice_res["duration_seconds"] >= 58.0:
-            logger.warning("[%s] Short duration %.1fs >= 58s; trimming safely to 57.5s before upload", lang, voice_res["duration_seconds"])
-            trimmed_mp4 = work_dir / f"trimmed_{lang}_{run_id}.mp4"
+        if mode == "short" and voice_res["duration_seconds"] > 80.0:
+            tempo = min(1.5, max(1.02, voice_res["duration_seconds"] / 74.0))
+            new_dur = round(voice_res["duration_seconds"] / tempo, 2)
+            logger.warning(
+                "[%s] Short duration %.1fs > 80s; applying gentle atempo=%.3f -> %.1fs (no hard cut-off)",
+                lang,
+                voice_res["duration_seconds"],
+                tempo,
+                new_dur,
+            )
+            sped_mp4 = work_dir / f"atempo_{lang}_{run_id}.mp4"
             subprocess.run(
-                ["ffmpeg", "-y", "-i", str(out_mp4), "-t", "57.5", "-c", "copy", str(trimmed_mp4)],
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    str(out_mp4),
+                    "-vf",
+                    f"setpts=PTS/{tempo:.6f}",
+                    "-af",
+                    f"atempo={tempo:.6f}",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "veryfast",
+                    "-crf",
+                    "21",
+                    "-pix_fmt",
+                    "yuv420p",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "192k",
+                    "-movflags",
+                    "+faststart",
+                    str(sped_mp4),
+                ],
                 capture_output=True,
                 check=True,
             )
-            trimmed_mp4.replace(out_mp4)
-            voice_res["duration_seconds"] = 57.5
+            sped_mp4.replace(out_mp4)
+            voice_res["duration_seconds"] = new_dur
         elif mode == "short" and voice_res["duration_seconds"] < 40.0:
             pad_s = round(40.5 - voice_res["duration_seconds"], 2)
             logger.warning("[%s] Short duration %.1fs < 40s; padding %.2fs tail to reach 40.5s", lang, voice_res["duration_seconds"], pad_s)

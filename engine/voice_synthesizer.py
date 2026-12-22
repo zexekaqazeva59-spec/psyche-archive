@@ -40,7 +40,7 @@ def _split_text_sentence_safe(text: str, max_chars: int = 2400) -> List[str]:
 
 
 def _format_rate(pct: int) -> str:
-    pct = max(-24, min(30, pct))
+    pct = max(-20, min(8, pct))
     return f"+{pct}%" if pct >= 0 else f"{pct}%"
 
 
@@ -257,24 +257,24 @@ class VoiceSynthesizer:
         voice = ch["voice"]
         fallback = ch["voice_fallback"]
 
-        rate_pct = 6 if mode == "short" else 0
+        rate_pct = 4 if mode == "short" else 0
         audio_path, words, duration_s = asyncio.run(
             self._synthesize_all_chunks(
                 chunks, voice, fallback, _format_rate(rate_pct), work_dir, f"{lang}_{mode}"
             )
         )
 
-        # Up to 2 calibration passes to strictly fit target duration range
+        # Up to 2 calibration passes within natural speed bounds (-20% .. +8%)
         for cal_pass in range(2):
             if duration_s <= 0:
                 break
             prev_rate = rate_pct
             if duration_s > spec.max_duration:
-                delta = int(round(((duration_s / spec.max_duration) - 1.0) * 100.0)) + 3
-                rate_pct = min(30, rate_pct + max(4, delta))
+                delta = int(round(((duration_s / spec.max_duration) - 1.0) * 100.0)) + 2
+                rate_pct = min(8, rate_pct + max(2, delta))
             elif duration_s < spec.min_duration:
-                delta = int(round((1.0 - (duration_s / spec.min_duration)) * 100.0)) + 3
-                rate_pct = max(-24, rate_pct - max(4, delta))
+                delta = int(round((1.0 - (duration_s / spec.min_duration)) * 100.0)) + 2
+                rate_pct = max(-20, rate_pct - max(3, delta))
             else:
                 break
 

@@ -2,33 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "d7a8cb856f",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "2237112150181853",
-      "publish_at_utc": "2026-12-23T20:30:00+00:00",
-      "comment_text": "¿Alguna vez has sentido que cambias de opinión solo porque todos los demás parecen estar de acuerdo, incluso cuando tu instinto te dice otra cosa? Reflexiona sobre esto y síguenos para no perderte el desenlace de esta serie sobre cómo recuperar tu autonomía.",
-      "retry_count": 0
-    },
-    {
-      "id": "5d533ce80d",
-      "platform": "youtube",
-      "lang": "fr",
-      "video_id": "edVGn57hMXc",
-      "publish_at_utc": "2026-12-23T20:30:00+00:00",
-      "comment_text": "Il est fascinant de réaliser à quel point la géométrie de nos espaces de vie et les fréquences sonores imperceptibles qui nous entourent peuvent manipuler l'encodage de nos souvenirs les plus profonds. Avez-vous déjà eu l'impression qu'un lieu particulier semblait altérer ou distordre votre mémoire au fil du temps ?\n\nhttps://www.youtube.com/playlist?list=PLSHlkLJkbCVo",
-      "retry_count": 0
-    },
-    {
-      "id": "01bb1fb20f",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1852658749113699",
-      "publish_at_utc": "2026-12-23T20:30:00+00:00",
-      "comment_text": "Il est troublant de penser que les lignes d'une pièce et des fréquences sonores inaudibles puissent à ce point manipuler la façon dont notre cerveau grave nos souvenirs. Avez-vous déjà eu l'étrange impression qu'un endroit précis modifiait votre perception du passé, et souhaitez-vous percer les secrets de notre prochaine exploration en vous abonnant ?",
-      "retry_count": 0
-    },
-    {
       "id": "ffa7fa0887",
       "platform": "youtube",
       "lang": "pt",

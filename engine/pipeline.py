@@ -539,8 +539,10 @@ def run_pipeline(
             time_str = pub_bdt.strftime("%I:%M %p").lstrip("0")
             yt_url = r["youtube"].get("url")
             fb_url = r["facebook"].get("url")
-            yt_link = f'<a href="{html.escape(yt_url, quote=True)}">YT</a>' if yt_url else "YT(skip)"
-            fb_link = f'<a href="{html.escape(fb_url, quote=True)}">FB</a>' if fb_url else "FB(skip)"
+            yt_err = r["youtube"].get("reason", "") if not yt_url else ""
+            fb_err = r["facebook"].get("reason", "") if not fb_url else ""
+            yt_link = f'<a href="{html.escape(yt_url, quote=True)}">YT</a>' if yt_url else f"YT({html.escape(yt_err[:24] or 'skip')})"
+            fb_link = f'<a href="{html.escape(fb_url, quote=True)}">FB</a>' if fb_url else f"FB({html.escape(fb_err[:24] or 'skip')})"
             lines.append(f"🌐 <b>{lang_code}</b> — {day_word} {time_str} | {yt_link} • {fb_link}")
         else:
             lines.append(f"❌ <b>{r['language'].upper()}</b> — {html.escape(str(r.get('error', 'unknown'))[:100])}")

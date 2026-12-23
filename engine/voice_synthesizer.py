@@ -329,7 +329,10 @@ class VoiceSynthesizer:
         margin_v = 480 if spec.is_short else 72
         base_font_size = (48 if is_cjk else 56) if spec.is_short else (44 if is_cjk else 48)
         max_chars_per_line = (12 if is_cjk else 20) if spec.is_short else (26 if is_cjk else 46)
-        max_words_per_line = 2 if (spec.is_short and not is_cjk) else (3 if not is_cjk else 1)
+        if is_cjk:
+            max_words_per_line = 5 if spec.is_short else 8
+        else:
+            max_words_per_line = 2 if spec.is_short else 3
 
         badge_size = 38 if spec.is_short else 32
         badge_margin_v = 145 if spec.is_short else 42

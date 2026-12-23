@@ -89,6 +89,18 @@ BANNED_STOCK_WORDS = {
     "hoodie",
     "hand",
     "hands",
+    "watermark",
+    "shutterstock",
+    "gettyimages",
+    "getty",
+    "istock",
+    "alamy",
+    "adobe",
+    "dreamstime",
+    "depositphotos",
+    "123rf",
+    "natgeo",
+    "trademark",
 }
 
 AMBIGUOUS_SINGLE_TERMS = {"web", "titan", "figure", "shadow", "dark", "mind"}
@@ -130,6 +142,7 @@ def sanitize_flux_prompt(raw_prompt: str) -> str:
     return (
         f"{cleaned}, dark obsidian shadows, subtle warm gold rim lighting and cool slate accents, "
         "minimalist cinematic documentary art, high contrast, 8k, no text, no watermark, "
+        "no third-party logos, no magazine borders, no stock watermarks, "
         "strictly no humans, no people, no faces, no portraits, no women, no men, "
         "purely inanimate environment, architecture, artifacts, or cosmic scenery"
     )

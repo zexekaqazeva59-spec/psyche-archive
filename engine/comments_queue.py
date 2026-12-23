@@ -11,7 +11,7 @@ from typing import Any, Dict, List
 
 import requests
 
-from engine.config import BASE_DIR, PENDING_COMMENTS_PATH, get_env_for_channel, logger
+from engine.config import BASE_DIR, ENABLE_YOUTUBE_AUTO_COMMENT, PENDING_COMMENTS_PATH, get_env_for_channel, logger
 
 LOCAL_DB_PATH = BASE_DIR / "data" / "local_db.json"
 
@@ -326,6 +326,11 @@ def process_pending_comments() -> Dict[str, int]:
 
             if now < pub_dt + timedelta(minutes=1):
                 kept.append(item)
+                continue
+
+            if platform == "youtube" and not ENABLE_YOUTUBE_AUTO_COMMENT:
+                logger.info("[%s] YouTube auto-comment disabled; skipping queued item %s", lang, vid)
+                stats["removed"] += 1
                 continue
 
             if f"{platform}:{vid}" in commented_ids:

@@ -20,6 +20,7 @@ from engine.comments_queue import enqueue_comment, process_pending_comments
 from engine.config import (
     BDT_TZ,
     CHANNELS,
+    ENABLE_YOUTUBE_AUTO_COMMENT,
     OUTPUT_DIR,
     TEMP_DIR,
     build_facebook_caption,
@@ -296,19 +297,20 @@ def process_language_slot(
                 logger.warning("[%s] Playlist hook error (non-blocking): %s", lang, pl_exc)
                 playlist_url = get_cached_playlist_url(lang)
 
-            try:
-                yt_sched_str = yt_res.get("scheduled_utc") or publish_at_utc.isoformat()
-                yt_sched_dt = datetime.fromisoformat(yt_sched_str.replace("Z", "+00:00"))
-                yt_comment = script_gen.generate_first_comment(
-                    lang=lang,
-                    topic=topic,
-                    title=localized["title"],
-                    platform="youtube",
-                    playlist_url=playlist_url,
-                )
-                enqueue_comment("youtube", lang, yt_res["video_id"], yt_sched_dt, yt_comment)
-            except Exception as cm_exc:
-                logger.warning("[%s] YouTube comment enqueue error (non-blocking): %s", lang, cm_exc)
+            if ENABLE_YOUTUBE_AUTO_COMMENT:
+                try:
+                    yt_sched_str = yt_res.get("scheduled_utc") or publish_at_utc.isoformat()
+                    yt_sched_dt = datetime.fromisoformat(yt_sched_str.replace("Z", "+00:00"))
+                    yt_comment = script_gen.generate_first_comment(
+                        lang=lang,
+                        topic=topic,
+                        title=localized["title"],
+                        platform="youtube",
+                        playlist_url=playlist_url,
+                    )
+                    enqueue_comment("youtube", lang, yt_res["video_id"], yt_sched_dt, yt_comment)
+                except Exception as cm_exc:
+                    logger.warning("[%s] YouTube comment enqueue error (non-blocking): %s", lang, cm_exc)
 
         fb_res = publisher.publish_facebook(
             lang=lang,

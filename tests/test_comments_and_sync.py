@@ -64,11 +64,11 @@ class TestCommentsQueue(unittest.TestCase):
                     "pending": [
                         {
                             "id": "t2",
-                            "platform": "youtube",
+                            "platform": "facebook",
                             "lang": "de",
                             "video_id": "vid99",
                             "publish_at_utc": pub,
-                            "comment_text": "Test YT comment",
+                            "comment_text": "Test FB comment",
                             "retry_count": 0,
                         }
                     ],
@@ -76,7 +76,7 @@ class TestCommentsQueue(unittest.TestCase):
             ),
             encoding="utf-8",
         )
-        with patch.object(cq, "_post_youtube_comment", return_value="already_posted"):
+        with patch.object(cq, "_post_facebook_comment", return_value="already_posted"):
             res = cq.process_pending_comments()
         self.assertEqual(res["posted"], 1)
         self.assertEqual(res["remaining"], 0)
@@ -238,6 +238,34 @@ class TestCommentsQueue(unittest.TestCase):
         self.assertLessEqual(sum(len(x) for x in out) + max(0, len(out) - 1), 450)
         self.assertNotIn("<dark>", out)
         self.assertIn("dark", out)
+
+    def test_youtube_auto_comment_disabled_flag(self) -> None:
+        from engine.config import ENABLE_YOUTUBE_AUTO_COMMENT
+
+        self.assertFalse(ENABLE_YOUTUBE_AUTO_COMMENT)
+        pub = (datetime.now(timezone.utc) - timedelta(minutes=15)).isoformat()
+        self.qpath.write_text(
+            json.dumps(
+                {
+                    "brand": "Psyche Archive",
+                    "pending": [
+                        {
+                            "id": "yt1",
+                            "platform": "youtube",
+                            "lang": "en",
+                            "video_id": "abc123",
+                            "publish_at_utc": pub,
+                            "comment_text": "Should skip",
+                            "retry_count": 0,
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        res = cq.process_pending_comments()
+        self.assertEqual(res["posted"], 0)
+        self.assertEqual(res["removed"], 1)
 
 
 if __name__ == "__main__":

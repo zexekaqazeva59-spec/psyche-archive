@@ -30,6 +30,9 @@ LOCAL_DB_PATH = BASE_DIR / "data" / "local_db.json"
 HISTORY_DB_PATH = BASE_DIR / "data" / "history_db.json"
 PLAYLISTS_CACHE_PATH = BASE_DIR / "data" / "playlists_cache.json"
 PENDING_COMMENTS_PATH = BASE_DIR / "data" / "pending_comments.json"
+RECENT_THUMBNAILS_PATH = BASE_DIR / "data" / "recent_thumbnails.json"
+
+ENABLE_YOUTUBE_AUTO_COMMENT = False
 
 BDT_TZ = timezone(timedelta(hours=6))
 

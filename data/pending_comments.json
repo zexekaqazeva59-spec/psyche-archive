@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "7d1a6398a2",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1181759654341110",
-      "publish_at_utc": "2026-12-23T14:30:00+00:00",
-      "comment_text": "Ese sutil aleteo del párpado en los primeros dos segundos delata que alguien ya aceptó su derrota estratégica sin darse cuenta. ¿Alguna vez habías notado este microgesto en tus conversaciones y te gustaría dominar el resto de las leyes siguiendo nuestra página?",
-      "retry_count": 0
-    },
-    {
-      "id": "6237ae15dc",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "2072222753733389",
-      "publish_at_utc": "2026-12-23T14:30:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué comment un simple silence calculé peut totalement déstabiliser quelqu'un en plein débat, et seriez-vous prêt à tester cette technique dès aujourd'hui ? Pensez à vous abonner pour ne pas rater la suite de nos explorations psychologiques.",
-      "retry_count": 0
-    },
-    {
       "id": "82296edcba",
       "platform": "facebook",
       "lang": "pt",

@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "4f7747a390",
-      "platform": "facebook",
-      "lang": "de",
-      "video_id": "2485224542306909",
-      "publish_at_utc": "2026-12-23T08:00:00+00:00",
-      "comment_text": "Ist dir schon einmal aufgefallen, wie Menschen unbewusst den Kiefer anspannen, wenn sie in die Enge getrieben werden? Verrate uns deine Beobachtungen in den Kommentaren und folge der Seite, um den letzten Teil dieser Serie nicht zu verpassen.",
-      "retry_count": 0
-    },
-    {
       "id": "5f23145ba9",
       "platform": "facebook",
       "lang": "fr",

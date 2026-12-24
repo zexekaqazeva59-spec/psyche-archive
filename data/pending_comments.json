@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "0e1332a1e2",
-      "platform": "youtube",
-      "lang": "es",
-      "video_id": "X52ZaboaiuA",
-      "publish_at_utc": "2026-12-24T02:30:00+00:00",
-      "comment_text": "Cada objeto que coleccionamos guarda una vibración invisible que programa sutilmente nuestros sesgos y emociones más profundas sin que lo notes. ¿Cuál es esa posesión en tu casa que sientes que influye extrañamente en tu estado de ánimo?\n\nhttps://www.youtube.com/playlist?list=PLaT14PzBNEp8",
-      "retry_count": 0
-    },
-    {
-      "id": "816af242ab",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1205948351769121",
-      "publish_at_utc": "2026-12-24T02:30:00+00:00",
-      "comment_text": "La memoria táctil de aquello que atesoramos deja una huella invisible que moldea nuestra forma de pensar sin que nos demos cuenta. ¿Cuál es ese objeto especial en tu hogar que sientes que carga con una energía difícil de explicar y te invita a seguirnos para descubrir la siguiente parte?",
-      "retry_count": 0
-    },
-    {
       "id": "c0692e88ce",
       "platform": "facebook",
       "lang": "de",

@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "3fc76292b6",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1239761755149182",
-      "publish_at_utc": "2026-12-24T14:30:00+00:00",
-      "comment_text": "¿Te has dado cuenta de cuántas veces aprietas los dientes al negociar sin que nadie lo note? Síguenos para no perderte el análisis de la próxima ley de psicología oscura.",
-      "retry_count": 0
-    },
-    {
-      "id": "0dfdc64db4",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1148765731119634",
-      "publish_at_utc": "2026-12-24T14:30:00+00:00",
-      "comment_text": "Avez-vous déjà tenté d'utiliser le silence absolu et le regard neutre pour déstabiliser un adversaire lors d'une négociation ? Abonnez-vous pour ne pas rater la partie 3 sur la maîtrise de l'autonomie cognitive.",
-      "retry_count": 0
-    },
-    {
       "id": "af83d6aad2",
       "platform": "facebook",
       "lang": "pt",

@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "b1ee3ac269",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1179855294412497",
-      "publish_at_utc": "2026-12-24T20:30:00+00:00",
-      "comment_text": "¿Te atreverías a usar el poder del silencio y la mirada fija para desconcertar a alguien en tu próxima gran negociación? Síguenos para no perderte la siguiente parte de esta serie y dominar el arte de la autonomía ejecutiva.",
-      "retry_count": 0
-    },
-    {
-      "id": "10c841419c",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1525952929413278",
-      "publish_at_utc": "2026-12-24T20:30:00+00:00",
-      "comment_text": "Avez-vous déjà ressenti ce moment précis où votre esprit se fige face à une surcharge d'informations, au point de vous faire accepter l'inacceptable ? Dites-nous en commentaire si vous avez déjà identifié ce vide mental, et abonnez-vous pour ne pas rater la suite de notre analyse.",
-      "retry_count": 0
-    },
-    {
       "id": "7336fde7c3",
       "platform": "facebook",
       "lang": "pt",

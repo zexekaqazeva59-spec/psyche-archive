@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "4b2f982ab0",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "2065725837456778",
-      "publish_at_utc": "2026-12-25T14:30:00+00:00",
-      "comment_text": "¿Te has dado cuenta de cuántas veces aceptas premisas falsas sin cuestionarlas en una simple conversación? Síguenos para no perderte la tercera parte de esta serie y descubre cómo blindar tu criterio.",
-      "retry_count": 0
-    },
-    {
-      "id": "907edcb0b8",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1207516538390826",
-      "publish_at_utc": "2026-12-25T14:30:00+00:00",
-      "comment_text": "Lorsque vous utilisez ces silences calculés et ce regard fixe lors d'une négociation tendue, avez-vous l'impression que votre interlocuteur perd totalement ses moyens ? Dites-le-nous en commentaire et abonnez-vous pour ne surtout pas rater la conclusion de cette série !",
-      "retry_count": 0
-    },
-    {
       "id": "5fdbd6a66d",
       "platform": "facebook",
       "lang": "pt",

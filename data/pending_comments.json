@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "a1d833aa93",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1898962294873738",
-      "publish_at_utc": "2026-12-25T20:30:00+00:00",
-      "comment_text": "¿Alguna vez has logrado mantener la mirada fija en silencio absoluto hasta doblegar la seguridad de quien tienes enfrente? Síguenos para no perderte la siguiente parte de esta serie y descubre cómo dominar el arte de la absoluta quietud.",
-      "retry_count": 0
-    },
-    {
-      "id": "08c850a1cd",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1981684402577756",
-      "publish_at_utc": "2026-12-25T20:30:00+00:00",
-      "comment_text": "Avez-vous déjà ressenti cette étrange désorientation en entrant dans certains bâtiments modernes aux formes asymétriques ? Dites-nous en commentaire si vous avez remarqué ce phénomène, et abonnez-vous pour ne pas rater la suite de nos explorations.",
-      "retry_count": 0
-    },
-    {
       "id": "4f6fa9db76",
       "platform": "facebook",
       "lang": "pt",

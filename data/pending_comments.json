@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "847013c45d",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "3443398729381172",
-      "publish_at_utc": "2026-12-26T08:30:00+00:00",
-      "comment_text": "Avez-vous déjà eu l'impression qu'une opinion unanime autour de vous n'était en réalité qu'une illusion fabriquée pour étouffer votre propre voix ? Dites-le-nous en commentaire et abonnez-vous pour ne rien rater de nos prochaines explorations psychologiques.",
-      "retry_count": 0
-    },
-    {
       "id": "22e01c2b30",
       "platform": "facebook",
       "lang": "pt",

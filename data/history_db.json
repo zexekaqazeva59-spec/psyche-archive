@@ -43,7 +43,8 @@
         "The Apophenic Void: How Weaponized Dead Air and Asymmetrical Ocular Fixedness Trigger Subconscious Panic in High-Stakes Negotiations",
         "The Cipher Drift: How Asymmetrical Acoustic Deceleration and Geometric Shadows Subconsciously Rewrite Independent Memory",
         "The Mentalis Contraction: How an Imperceptible Chin-Muscle Micro-Tremor Betrays Total Strategic Surrender in the First Two Seconds",
-        "The Null-Anchor Protocol: How Weaponized Vocal Vacuums and Geometric Gaze Fixedness Subconsciously Fracture Executive Autonomy"
+        "The Null-Anchor Protocol: How Weaponized Vocal Vacuums and Geometric Gaze Fixedness Subconsciously Fracture Executive Autonomy",
+        "The Panoptic Drift: How Brutalist Architectural Geometry and Sub-Audible Frequencies Subconsciously Hijack Free Will"
       ],
       "script_hashes": [
         "9c7757397af83401f8e41b0c88bd1b8c16206cae6fcf3790933c55c8baaa0337",
@@ -85,7 +86,8 @@
         "0da6c0aa496f344790a66b6328b0623fd0cb2707dad9fd4c75f54e48dc993380",
         "847e4b887b95168af8a1252e1bfa0551db5ded9d1d234cad3f1e7c296b9abb7c",
         "73a7429bab4a7c0119bb0461d58812de1f5afd70c5b17a7ea17f04b16f1b47ee",
-        "62caa98f6f0b057ccdf17574b1b0adad5693220982681525950daf9a8b1b97be"
+        "62caa98f6f0b057ccdf17574b1b0adad5693220982681525950daf9a8b1b97be",
+        "3b0270e4a261bef1d8a6eba89cd644e9980f6a46c77c127c70241a0437041020"
       ],
       "titles": [
         "The Echo-Inversion: How To Delete Yourself From A Predator's Map",
@@ -127,7 +129,8 @@
         "Law #04 (Part 4/5): The Void That Breaks Their Bluff",
         "Your Memories Are Being Rewritten By This Invisible Room Effect",
         "Law #05 (Part 5/5): The 2-Second Chin Twitch That Reveals Defeat",
-        "Why Does Your Mind Freeze When They Go Silent? Law #01 (Part 1/5)"
+        "Why Does Your Mind Freeze When They Go Silent? Law #01 (Part 1/5)",
+        "Imagine walking home and suddenly craving total surrender to the state"
       ],
       "description_sigs": [
         "manipulators rely on your predictable reactions to anchor their control by utilizing the echo inversion maneuver you stop responding to their bait and start mirroring their inevitable future absence this creates a psychological vacuum that forces the aggressor to face their own dependency effectively turning their projected need against them mastering this technique requires understanding the prec",
@@ -169,7 +172,8 @@
         "step into the shadowy mechanics of psychological dominance with part four of our dark persuasion series explore how weaponized dead air and asymmetrical focus trigger deep subconscious panic forcing even the most seasoned opponents into cognitive surrender master the subtle art of strategic silence and learn why withholding the expected response remains the ultimate leverage in modern negotiations",
         "have you ever vividly remembered a past event only to realize the fundamental details were completely manufactured by your own subconscious this chilling psychological phenomenon reveals how subtle environmental shifts specifically unseen acoustic delays and shifting angular shadows can literally hack human recall making you swear an event happened one way when reality was entirely different join ",
         "unlock the final layer of the five silent laws of dark persuasion in this installment we dissect the involuntary mentalis contraction a sub millimeter micro tremor that signals total cognitive surrender before you even open your mouth understand why elite negotiators watch the chin not the eyes to determine when an opponent has reached their breaking point mastering your non verbal output is the u",
-        "unlock the hidden mechanics of psychological domination in the premier installment of our dark persuasion series we dissect how engineered vocal vacuums and unblinking geometric fixedness bypass cognitive filters to fracture executive autonomy leaving targets completely defenseless against subtle social dominance nullanchor weaponizedsilence cognitiveautonomy shorts darkpsychology"
+        "unlock the hidden mechanics of psychological domination in the premier installment of our dark persuasion series we dissect how engineered vocal vacuums and unblinking geometric fixedness bypass cognitive filters to fracture executive autonomy leaving targets completely defenseless against subtle social dominance nullanchor weaponizedsilence cognitiveautonomy shorts darkpsychology",
+        "imagine walking through a concrete cityscape and suddenly feeling an overwhelming urge to comply conform and surrender your autonomy without a single conscious warning this deep dive psychological investigation exposes how brutalist architectural geometry and hidden sub audible frequencies weaponize spatial psychology to systematically override human free will discover the unseen environmental tri"
       ],
       "hashtag_sets": [
         [
@@ -451,6 +455,13 @@
           "#CognitiveAutonomy",
           "#DarkPsychology",
           "#SubconsciousControl"
+        ],
+        [
+          "#PanopticDrift",
+          "#BrutalistPsychology",
+          "#SubAudibleControl",
+          "#DarkPsychology",
+          "#BehavioralScience"
         ]
       ],
       "series_counter": 2,
@@ -555,6 +566,16 @@
           "facebook_video_id": "2603792130100264",
           "facebook_url": "https://www.facebook.com/1527228733802665/videos/2603792130100264",
           "publish_utc": "2026-12-26T02:00:00+00:00"
+        },
+        "2026-12-27": {
+          "mode": "deep_dive",
+          "title": "Imagine walking home and suddenly craving total surrender to the state",
+          "topic": "The Panoptic Drift: How Brutalist Architectural Geometry and Sub-Audible Frequencies Subconsciously Hijack Free Will",
+          "youtube_video_id": "R_HzaMt1JxE",
+          "youtube_url": "https://youtu.be/R_HzaMt1JxE",
+          "facebook_video_id": "2719039605201996",
+          "facebook_url": "https://www.facebook.com/1527228733802665/videos/2719039605201996",
+          "publish_utc": "2026-12-27T02:00:00+00:00"
         }
       },
       "slot_status": {
@@ -569,13 +590,13 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-26",
-          "mode": "medium",
-          "title": "Your Memories Are Being Rewritten By This Invisible Room Effect",
-          "publish_utc": "2026-12-26T02:00:00+00:00",
-          "youtube_url": "https://youtu.be/p_s2VeMipAY",
+          "date_bdt": "2026-12-27",
+          "mode": "deep_dive",
+          "title": "Imagine walking home and suddenly craving total surrender to the state",
+          "publish_utc": "2026-12-27T02:00:00+00:00",
+          "youtube_url": "https://youtu.be/R_HzaMt1JxE",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1527228733802665/videos/2603792130100264",
+          "facebook_url": "https://www.facebook.com/1527228733802665/videos/2719039605201996",
           "facebook_status": "scheduled"
         },
         "short_3": {
@@ -599,7 +620,7 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 2,
+      "hook_angle_idx": 3,
       "short_publish_history": [
         "2026-12-19T02:50:00+00:00",
         "2026-12-19T17:20:00+00:00",
@@ -659,7 +680,8 @@
         "The Inaction Vector: How Calculated Stillness and Extended Ocular Fixation Weaponize Empty Space to Collapse a Rival's Executive Autonomy",
         "The Epistemic Anchor: How Manufactured Semantic Inertia Weaponizes Obsolete Vocabulary to Hijack Subconscious Decision-Making",
         "The Frontalis Arch: How an Imperceptible Forehead Muscle Micro-Lift Betrays Absolute Strategic Capitulation in the First Two Seconds",
-        "The Umbra Pause: How Calculated Ocular Lock and Extended Spatial Stillness Weaponize Empty Air to Collapse a Rival's Executive Autonomy"
+        "The Umbra Pause: How Calculated Ocular Lock and Extended Spatial Stillness Weaponize Empty Air to Collapse a Rival's Executive Autonomy",
+        "The Tympanic Shift: How Sub-Audible Acoustic Frequencies and Asymmetrical Room Geometry Weaponize Subconscious Panic to Collapse a Rival's Executive Autonomy"
       ],
       "script_hashes": [
         "ac6e08360c310bc8dd46d49aab3338f091f4ad277cc3f19edc7b73a3f15c855f",
@@ -700,7 +722,8 @@
         "c173f571bede97728232331d8a7d9dcdc43606725505223ca41f9045042679a4",
         "f358f14faa9a31e54ec42360d751259b9bb881c318ce06075abb03d74241f0c8",
         "73e037aac55a5b93610655111af4dcbb9a3cf8c91a5482befa73e8e04bf303e4",
-        "a02c9f77a44efcac1c95051a16542d7a1fbdfabd506256cb8c136707708b950d"
+        "a02c9f77a44efcac1c95051a16542d7a1fbdfabd506256cb8c136707708b950d",
+        "08c3b0eba89d2b30ffb203a1c70068d24cc95787a6380e3452ebf97ade7fc567"
       ],
       "titles": [
         "El arma secreta para desarmar manipuladores sin decir no",
@@ -741,7 +764,8 @@
         "¿Soportas cinco segundos de vacio sin ceder? Ley #03 (Parte 3/5)",
         "Tu mente usa un software obsoleto y te está saboteando ahora mismo",
         "Ley #04 (Parte 4/5): El micro-arco que expone tu derrota",
-        "4.2 segundos de vacío congelan cualquier mente | Ley #05 (Parte 5/5)"
+        "4.2 segundos de vacío congelan cualquier mente | Ley #05 (Parte 5/5)",
+        "La frecuencia secreta que activa el pánico en tu cerebro"
       ],
       "description_sigs": [
         "existe una técnica de influencia inversa capaz de cortocircuitar la mente de cualquier manipulador profesional de forma inmediata al utilizar el yudo de la conformidad dejas de resistirte al ataque y permites que el peso del agresor se convierta en su propia trampa definitiva sin alzar la voz analizamos el mecanismo subconsciente que destruye la agresión psicológica mediante el exceso de acuerdo e",
@@ -782,7 +806,8 @@
         "descubre cómo el vector de inacción y la fijación ocular calculada weaponizan el espacio vacío para colapsar la resistencia mental de cualquier oponente en esta tercera entrega de la serie de persuasión oscura exploramos los mecanismos inconscientes del cerebro ante la ausencia absoluta de movimiento aprende a dominar el arte del silencio estratégico y la quietud milimétrica para desestabilizar la",
         "imagina descubrir que casi la mitad de tus decisiones diarias están programadas por definiciones obsoletas que jamás elegiste vives atrapado en una jaula lingüística diseñada para mantener tu subconsciente en piloto automático impidiéndote ver el verdadero origen de tus elecciones en esta investigación analizamos cómo la inercia semántica ancla tu percepción a guiones del pasado convirtiendo tu pr",
         "descubre cómo un micro movimiento casi invisible en el músculo frontal de la frente traiciona una capitulación estratégica absoluta en los primeros dos segundos de cualquier negociación de alto riesgo en esta cuarta entrega de nuestra serie sobre las leyes ocultas de la influencia oscura revelamos los secretos fisiológicos involuntarios que los grandes negociadores utilizan para detectar el colaps",
-        "descubre cómo dominar la pausa de la umbra una técnica de la psicología oscura basada en la inmovilidad espacial y el bloqueo ocular calculado este mecanismo de influencia social colapsa la autonomía ejecutiva del oponente utilizando únicamente el poder del silencio y el vacío estratégico aprende a descifrar los patrones ocultos detrás de la dominación no verbal y protege tu propia estabilidad cog"
+        "descubre cómo dominar la pausa de la umbra una técnica de la psicología oscura basada en la inmovilidad espacial y el bloqueo ocular calculado este mecanismo de influencia social colapsa la autonomía ejecutiva del oponente utilizando únicamente el poder del silencio y el vacío estratégico aprende a descifrar los patrones ocultos detrás de la dominación no verbal y protege tu propia estabilidad cog",
+        "estás cediendo tu control mental sin darte cuenta al entrar en una sala diseñada para manipularte descubre la inquietante realidad de las frecuencias sub audibles y la arquitectura acústica creadas para sembrar terror primitivo paralizar tu capacidad de decisión y usar tu propio subconsciente en tu contra analizamos la ingeniería invisible detrás de la coerción ambiental adéntrate en la ciencia oc"
       ],
       "hashtag_sets": [
         [
@@ -1057,6 +1082,13 @@
           "#ControlCognitivo",
           "#PsicologiaOscura",
           "#InfluenciaSocial"
+        ],
+        [
+          "#GuerraAcustica",
+          "#PanicoSubconsciente",
+          "#ControlEjecutivo",
+          "#PsicologiaOscura",
+          "#ConductaHumana"
         ]
       ],
       "series_counter": 1,
@@ -1151,6 +1183,16 @@
           "facebook_video_id": "1244814821525327",
           "facebook_url": "https://www.facebook.com/1425273207345109/videos/1244814821525327",
           "publish_utc": "2026-12-26T02:30:00+00:00"
+        },
+        "2026-12-27": {
+          "mode": "deep_dive",
+          "title": "La frecuencia secreta que activa el pánico en tu cerebro",
+          "topic": "The Tympanic Shift: How Sub-Audible Acoustic Frequencies and Asymmetrical Room Geometry Weaponize Subconscious Panic to Collapse a Rival's Executive Autonomy",
+          "youtube_video_id": "zqJ9PmlvJ00",
+          "youtube_url": "https://youtu.be/zqJ9PmlvJ00",
+          "facebook_video_id": "1185734250582408",
+          "facebook_url": "https://www.facebook.com/1425273207345109/videos/1185734250582408",
+          "publish_utc": "2026-12-27T02:30:00+00:00"
         }
       },
       "slot_status": {
@@ -1165,13 +1207,13 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-26",
-          "mode": "medium",
-          "title": "Tu mente usa un software obsoleto y te está saboteando ahora mismo",
-          "publish_utc": "2026-12-26T02:30:00+00:00",
-          "youtube_url": "https://youtu.be/DYrV5Stlz5k",
+          "date_bdt": "2026-12-27",
+          "mode": "deep_dive",
+          "title": "La frecuencia secreta que activa el pánico en tu cerebro",
+          "publish_utc": "2026-12-27T02:30:00+00:00",
+          "youtube_url": "https://youtu.be/zqJ9PmlvJ00",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1425273207345109/videos/1244814821525327",
+          "facebook_url": "https://www.facebook.com/1425273207345109/videos/1185734250582408",
           "facebook_status": "scheduled"
         },
         "short_3": {
@@ -1195,7 +1237,7 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 1,
+      "hook_angle_idx": 2,
       "short_publish_history": [
         "2026-12-19T00:20:00+00:00",
         "2026-12-19T12:50:00+00:00",
@@ -1251,7 +1293,8 @@
         "The Null-Cadence Pivot: How Weaponized Response Delays and Asymmetrical Ocular Anchors Fracture Subconscious Autonomy in Silent Pacts",
         "The Cinnabar Labyrinth: How Sub-Visual Pigment Shifts and Non-Euclidean Corridor Angles Subconsciously Weaponize Spatial Disorientation to Extract Compliance",
         "The Lachrymal Shift: How an Invisible Tear-Duct Micro-Contraction Betrays Absolute Strategic Capitulation in the First Two Seconds",
-        "The Caesura Anchor: How Weaponized Intermittent Silence and Ocular Stasis Fracture Subconscious Autonomy in Silent Pacts"
+        "The Caesura Anchor: How Weaponized Intermittent Silence and Ocular Stasis Fracture Subconscious Autonomy in Silent Pacts",
+        "The Carotid Crest: How Sub-Millimeter Vascular Throbbing Betrays Absolute Strategic Surrender in the First Two Seconds"
       ],
       "script_hashes": [
         "ab5f8766a97b2aac62056bee4aec25886cd91877ca3c39cccd87a88ae5c721ea",
@@ -1288,7 +1331,8 @@
         "7fbd279a7804ef6a7d6bb856e5afb14adb5fe8518ed1245decd562dea0d4da46",
         "640a5eaef63e5fc5e22be00cac5ff745c026ec5e94af61a3f671139cbcbb967d",
         "cf93666b8be4b74b3d49939fbe108df351c802655f2ba071f3b6a0dbfb81d55f",
-        "73995b8c33bfd3618888142754e95ac93f4d448474a23aa64021d98b7cc677e0"
+        "73995b8c33bfd3618888142754e95ac93f4d448474a23aa64021d98b7cc677e0",
+        "bc4dafb37067e8e32c2f99417af7cec3d93cf52ae540433eb07aae43533c889d"
       ],
       "titles": [
         "Gesetz #05 (Teil 5/5): Die Macht der lautlosen Stille",
@@ -1325,7 +1369,8 @@
         "Exakt 4,7 Sekunden Pause: Gesetz #04 (Teil 4/5)",
         "Dieser unmögliche Flur bricht deinen Willen – ohne dass du es merkst",
         "Gesetz #05 (Teil 5/5): Die Tränenkanal-Illusion",
-        "Gesetz #01 (Teil 1/5): Die Architektur der lautlosen Unterwerfung"
+        "Gesetz #01 (Teil 1/5): Die Architektur der lautlosen Unterwerfung",
+        "In 2 Sekunden verrät dieser Puls die totale Kapitulation"
       ],
       "description_sigs": [
         "erfahre im finalen teil unserer reihe wie strategische sprachlosigkeit und verlangsamte reize das menschliche unterbewusstsein manipulieren das vakuum protokoll erzwingt compliance ohne ein einziges lautes wort zu sprechen tauche ein in die tiefsten mechanismen der dunklen psychologie und entdecke wie du diese unsichtbaren psychologischen hebel in deinem alltag erkennst und dich vor unbewusster un",
@@ -1362,7 +1407,8 @@
         "erfahre die dunkle mechanik des null cadence pivots in teil 4 unserer exklusiven reihe über stille gesetze der überzeugung gezielte antwortverzögerungen und asymmetrische visuelle anker brechen unbemerkt deine kognitive autonomie in schweigenden verträgen tauche ein in die tiefen der dunklen psychologie und entdecke wie unbewusste machtspiele das menschliche verhalten im verborgenen steuern ohne d",
         "hast du dich jemals gefragt warum dich manche orte sofort beklemmend fühlen lassen noch bevor du begreifst in welcher falle du steckst tauche ein in eine architektonische umgebung die darauf ausgelegt ist deine tiefsten räumlichen instinkte zu manipulieren und deinen geist durch gezielte optische überreizung sanft aber bestimmt zur aufgabe zu zwingen erlebe die verborgene macht der raumgestaltung ",
         "erfahre in teil 5 unserer exklusiven miniserie wie eine unbemerkte kontraktion am tränenkanal absolute strategische unterwerfung offenbart dunkle psychologie und unbewusste verhaltensmuster entlarven jede maske in sekundenbruchteilen tauche tief in die mechanik subtiler körpersignale ein die selbst erfahrene strategen unbemerkt verraten erkenne die unsichtbaren reize die den ausgang jeder taktisch",
-        "erfahre wie gezielte stille und statische fixierung genutzt werden um die psychologische autonomie in pakt situationen systematisch zu zerstören diese form der manipulation setzt direkt an den unbewussten schaltstellen deines gehirns an um widerstand lautlos zu brechen in dieser episode analysieren wir den mechanismus des caesura ankers wir dekonstruieren warum diese taktik seit jahrhunderten in m"
+        "erfahre wie gezielte stille und statische fixierung genutzt werden um die psychologische autonomie in pakt situationen systematisch zu zerstören diese form der manipulation setzt direkt an den unbewussten schaltstellen deines gehirns an um widerstand lautlos zu brechen in dieser episode analysieren wir den mechanismus des caesura ankers wir dekonstruieren warum diese taktik seit jahrhunderten in m",
+        "entdecken sie die verborgene gefäßmechanik die in verhandlungen jede bewusste kontrolle umgeht wir enthüllen den exakten biologischen auslöser nach 2 sekunden bei dem selbst elite akteure unbewusst ihre strategische niederlage preisgeben tauchen sie tief in die dunkle psychologie unwillkürlicher körperreaktionen ein und erfahren sie wie kleinste halsschläge einen katastrophalen kognitiven zusammen"
       ],
       "hashtag_sets": [
         [
@@ -1609,6 +1655,13 @@
           "#ManipulationTaktik",
           "#PsychologieWissen",
           "#DunklePsychologie"
+        ],
+        [
+          "#HalsschlagAura",
+          "#VaskulärerVerrat",
+          "#StrategischeAufgabe",
+          "#DunklePsychologie",
+          "#Körpersprache"
         ]
       ],
       "series_counter": 2,
@@ -1693,6 +1746,16 @@
           "facebook_video_id": "1874835570208597",
           "facebook_url": "https://www.facebook.com/1465327796669419/videos/1874835570208597",
           "publish_utc": "2026-12-25T20:00:00+00:00"
+        },
+        "2026-12-27": {
+          "mode": "deep_dive",
+          "title": "In 2 Sekunden verrät dieser Puls die totale Kapitulation",
+          "topic": "The Carotid Crest: How Sub-Millimeter Vascular Throbbing Betrays Absolute Strategic Surrender in the First Two Seconds",
+          "youtube_video_id": "0kVnsBvzP1I",
+          "youtube_url": "https://youtu.be/0kVnsBvzP1I",
+          "facebook_video_id": "2997412013950036",
+          "facebook_url": "https://www.facebook.com/1465327796669419/videos/2997412013950036",
+          "publish_utc": "2026-12-26T20:00:00+00:00"
         }
       },
       "slot_status": {
@@ -1717,13 +1780,13 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-26",
-          "mode": "medium",
-          "title": "Dieser unmögliche Flur bricht deinen Willen – ohne dass du es merkst",
-          "publish_utc": "2026-12-25T20:00:00+00:00",
-          "youtube_url": "https://youtu.be/e2QDEk0wxcM",
+          "date_bdt": "2026-12-27",
+          "mode": "deep_dive",
+          "title": "In 2 Sekunden verrät dieser Puls die totale Kapitulation",
+          "publish_utc": "2026-12-26T20:00:00+00:00",
+          "youtube_url": "https://youtu.be/0kVnsBvzP1I",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1465327796669419/videos/1874835570208597",
+          "facebook_url": "https://www.facebook.com/1465327796669419/videos/2997412013950036",
           "facebook_status": "scheduled"
         },
         "short_3": {
@@ -1737,7 +1800,7 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 0,
+      "hook_angle_idx": 1,
       "short_publish_history": [
         "2026-12-19T12:20:00+00:00",
         "2026-12-19T17:20:00+00:00",
@@ -1794,7 +1857,8 @@
         "The Silence Lattice: How Calculated Inter-Sentence Voids and Unbroken Ocular Fixation Hijack Subconscious Authority in Structural Negotiations",
         "The Chiral Drift: How Asymmetrical Architectural Layouts and Sub-Sonic Frequency Shifts Hijack Subconscious Spatial Orientation and Erase Executive Will",
         "The Consensus Lattice: How Manufactured Majority Framing Exploits Subconscious Social Pressure to Erase Autonomous Choice in Everyday Environments",
-        "The Null-Vector Pause: How Calculated Silence and Asymmetrical Gaze Anchoring Hijack a Rival's Cognitive Sovereignty"
+        "The Null-Vector Pause: How Calculated Silence and Asymmetrical Gaze Anchoring Hijack a Rival's Cognitive Sovereignty",
+        "The Zenith Lattice: How Calculated Ocular Immobility and Asymmetrical Acoustic Voids Subconsciously Fracture a Rival's Executive Sovereignty"
       ],
       "script_hashes": [
         "0dfa3e06f729c23523407897ca5b5ce237f1f72a2363216b2aa3f0607a5e6b84",
@@ -1832,7 +1896,8 @@
         "ba96c5a976afbdad5b4982303c9c6b3cbde5baa65900c908a4c3fd876d666682",
         "6c42ce892d64fb358ca5a0618fad7fde3b5ef38dab08a335ee4574ad6b31d164",
         "cc1415dc25dbb3d744da73b7260f4ffa7bdb5d8a0b5adee16990ff18fb553cda",
-        "2679cec273221ba6257e5f90f742925be9b3af9cea94fc3253d2adc5cd187971"
+        "2679cec273221ba6257e5f90f742925be9b3af9cea94fc3253d2adc5cd187971",
+        "bd400ca6f99e7d59d8f569789dd8eb4a5b8dc7571db1168607ea1eefbc9976e4"
       ],
       "titles": [
         "Loi #05 (Partie 5/5) : Le Null Echo pour briser un manipulateur",
@@ -1870,7 +1935,8 @@
         "Imaginez négocier sans dire un mot Loi #04 (Partie 4/5)",
         "Ce bourdonnement secret efface votre libre arbitre",
         "Loi #05 (Partie 5/5) : Le piège invisible du faux consensus",
-        "Loi #01 (Partie 1/5) : Le vide qui détruit votre rival"
+        "Loi #01 (Partie 1/5) : Le vide qui détruit votre rival",
+        "Ils craquent en premier : la méthode du regard de marbre"
       ],
       "description_sigs": [
         "découvrez la puissance du null echo une technique de contre manipulation qui consiste à refléter exactement la cadence verbale d un agresseur pour saturer son système cognitif en mimant ses silences et ses accélérations avec précision vous provoquez une dissonance interne qui brise son assurance et le pousse à l erreur ce mécanisme de défense transforme votre passivité en une arme redoutable força",
@@ -1908,7 +1974,8 @@
         "découvrez comment le réseau du silence et l immobilité visuelle absolue s emparent instantanément de l autorité inconsciente lors des négociations structurelles cette exploration de la psychologie sombre décortique les mécanismes invisibles qui brisent la résistance de vos interlocuteurs maîtrisez l art subtil des vides inter phrases et apprenez à manipuler le temps et l espace par la simple absen",
         "avez vous déjà ressenti un trouble soudain et inexpliqué en entrant dans certains bâtiments modernes des choix architecturaux invisibles et des fréquences basses contournent votre esprit conscient neutralisant peu à peu votre discernement et votre orientation sans que vous ne vous en aperceviez plongez au cœur de la psychologie cachée de l influence environnementale et découvrez comment les espace",
         "plongez au cœur des mécanismes invisibles de la psychologie sombre avec cette dernière exploration du réseau de consensus découvrez comment l illusion d une majorité artificielle manipule vos décisions quotidiennes à votre insu cette analyse décrypte les biais cognitifs et les pressions sociales subconscientes qui effacent l autonomie individuelle dans les environnements modernes concluant notre s",
-        "plongez au cœur de la psychologie sombre avec cette première exploration consacrée au vecteur nul et au silence calculé en privant un interlocuteur de repères verbaux vous forcez son propre subconscient à saboter sa souveraineté cognitive cette analyse décrypte l asymétrie du regard et l impact dévastateur d une pause stratégique dans les dynamiques de pouvoir invisibles préparez vous à redéfinir "
+        "plongez au cœur de la psychologie sombre avec cette première exploration consacrée au vecteur nul et au silence calculé en privant un interlocuteur de repères verbaux vous forcez son propre subconscient à saboter sa souveraineté cognitive cette analyse décrypte l asymétrie du regard et l impact dévastateur d une pause stratégique dans les dynamiques de pouvoir invisibles préparez vous à redéfinir ",
+        "imaginez posséder un ascendant absolu dans une pièce silencieuse simplement en refusant de cligner des yeux ou de combler le vide cette exploration psychologique décrypte une technique redoutable d immobilité oculaire et de silence calculé conçue pour déstabiliser l autorité d un rival et provoquer une panique subconsciente chez vos opposants plongez au cœur des dynamiques de pouvoir avancées et d"
       ],
       "hashtag_sets": [
         [
@@ -2162,6 +2229,13 @@
           "#SouverainetéCognitive",
           "#PsychologieSombre",
           "#BiaisCognitif"
+        ],
+        [
+          "#ImmobilitéOculaire",
+          "#VideAcoustique",
+          "#SouverainetéMentale",
+          "#PsychologieSombre",
+          "#ManipulationMentale"
         ]
       ],
       "series_counter": 2,
@@ -2246,6 +2320,16 @@
           "facebook_video_id": "1981684402577756",
           "facebook_url": "https://www.facebook.com/1524989150697375/videos/1981684402577756",
           "publish_utc": "2026-12-25T20:30:00+00:00"
+        },
+        "2026-12-27": {
+          "mode": "deep_dive",
+          "title": "Ils craquent en premier : la méthode du regard de marbre",
+          "topic": "The Zenith Lattice: How Calculated Ocular Immobility and Asymmetrical Acoustic Voids Subconsciously Fracture a Rival's Executive Sovereignty",
+          "youtube_video_id": "beHGhiDqvVU",
+          "youtube_url": "https://youtu.be/beHGhiDqvVU",
+          "facebook_video_id": "1223378430107325",
+          "facebook_url": "https://www.facebook.com/1524989150697375/videos/1223378430107325",
+          "publish_utc": "2026-12-26T20:30:00+00:00"
         }
       },
       "slot_status": {
@@ -2280,17 +2364,17 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-26",
-          "mode": "medium",
-          "title": "Ce bourdonnement secret efface votre libre arbitre",
-          "publish_utc": "2026-12-25T20:30:00+00:00",
-          "youtube_url": "https://youtu.be/Kp6Gxm4VHSU",
+          "date_bdt": "2026-12-27",
+          "mode": "deep_dive",
+          "title": "Ils craquent en premier : la méthode du regard de marbre",
+          "publish_utc": "2026-12-26T20:30:00+00:00",
+          "youtube_url": "https://youtu.be/beHGhiDqvVU",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1524989150697375/videos/1981684402577756",
+          "facebook_url": "https://www.facebook.com/1524989150697375/videos/1223378430107325",
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 2,
+      "hook_angle_idx": 3,
       "short_publish_history": [
         "2026-12-19T12:35:00+00:00",
         "2026-12-19T17:35:00+00:00",
@@ -2353,7 +2437,8 @@
         "The Voids of Power: How Weaponized Conversational Hollows and Extended Gaze-Lock Subconsciously Paralyze a Rival's Decision Matrix",
         "The Epicycle Fracture: How Weaponized Circular Time Metrics and Metronomic Gear Deceleration Subconsciously Erase Autonomous Decision-Making",
         "The Masseter Lock: How an Invisible Jaw Clench Betrays Absolute Strategic Capitulation in the First Two Seconds",
-        "The Null-Horizon Protocol: How Strategic Dead Air and Fixed Gaze Metrics Weaponize Silence to Paralyze a Competitor's Executive Will"
+        "The Null-Horizon Protocol: How Strategic Dead Air and Fixed Gaze Metrics Weaponize Silence to Paralyze a Competitor's Executive Will",
+        "The Lithic Mnemonic: How Weaponized Geometric Asymmetry and Strategic Mineral Resonance Subconsciously Induce False Memory Implantation"
       ],
       "script_hashes": [
         "577bfe3802f067d4f09cc92ebe32352536b79ed1bf01a100c3ac36f1bb5bbdfd",
@@ -2397,7 +2482,8 @@
         "3d2ac0b1f85f5683d4d3f0ec0791299998af65eccd208b4f9c19c5cd9e982229",
         "e0ed5f25994051690ec382acd43859ae9df34ed2329858050157da4165bf3809",
         "d5056bdcc8158b44c7f54725489b6cb2f5fd002d6fe3a1a156cd26d1452ca804",
-        "1159f849385e627fbb97a1e8f730f300c1ea6b9bd9259e95f5d1ca7f482943fb"
+        "1159f849385e627fbb97a1e8f730f300c1ea6b9bd9259e95f5d1ca7f482943fb",
+        "3fa5e7ceac0ee5acef860b3e41436d856fb4357573638c696e6ccf8ee380b158"
       ],
       "titles": [
         "Concordar demais desativa o controle oculto",
@@ -2441,7 +2527,8 @@
         "Lei #03 (Parte 3/5): O Vácuo que Paralisa a Mente do seu Rival",
         "E se o seu relógio estivesse mentindo para controlar você?",
         "Lei #04 (Parte 4/5): O Trava-Mandíbula que Entrega sua Derrota",
-        "O Protocolo Null-Horizon: O Silêncio que Quebra a Vontade (Lei #05)"
+        "O Protocolo Null-Horizon: O Silêncio que Quebra a Vontade (Lei #05)",
+        "Pedras que reescrevem o seu passado sem o seu consentimento"
       ],
       "description_sigs": [
         "existe uma falha oculta na arquitetura do controle psicológico que poucas pessoas conhecem quando um manipulador espera resistência e recebe uma concordância absoluta e exagerada o sistema de dominação entra em colapso devido à falta de atrito cognitivo descubra os mecanismos subconscientes que neutralizam táticas abusivas sem disparar nenhum conflito direto aprofunde se no protocolo completo de d",
@@ -2485,7 +2572,8 @@
         "nesta terceira parte da série exploramos a mecânica oculta por trás dos vazios conversacionais e da fixação visual aprenda como o uso estratégico do silêncio e a interrupção de padrões podem desmantelar a matriz de decisão de qualquer oponente sem proferir uma única palavra de ataque descubra por que a estagnação proposital cria uma pressão insuportável no campo de batalha psicológico a maestria d",
         "e se cada segundo que você achava ser sua escolha fosse na verdade programado por um metrônomo psicológico oculto nesta análise profunda revelamos a fratura epicíclica uma técnica sombria que usa métricas de tempo distorcidas e desacelerações imperceptíveis para sequestrar sua autonomia antes que você perceba descubra as vulnerabilidades cognitivas que tornam sua mente refém de loops artificiais e",
         "nesta quarta parte da série exploramos o fenômeno do trava mandíbula um micro sinal involuntário que ocorre nos primeiros dois segundos de uma interação estratégica quando a tensão muscular se instala na mandíbula de forma imperceptível você não está apenas reagindo você está entregando sua posição de poder e aceitando uma derrota psicológica antes mesmo de começar a negociar descubra como esse me",
-        "o protocolo null horizon não é sobre o que você diz mas sobre a precisão matemática do silêncio e o controle do vazio quando você domina a arte do dead air o cérebro do seu oponente entra em colapso buscando desesperadamente preencher lacunas que você criou estrategicamente esta é a ferramenta definitiva para desestabilizar estruturas de poder e forçar confissões ou concessões sem disparar uma úni"
+        "o protocolo null horizon não é sobre o que você diz mas sobre a precisão matemática do silêncio e o controle do vazio quando você domina a arte do dead air o cérebro do seu oponente entra em colapso buscando desesperadamente preencher lacunas que você criou estrategicamente esta é a ferramenta definitiva para desestabilizar estruturas de poder e forçar confissões ou concessões sem disparar uma úni",
+        "você já se perguntou por que certas estruturas antigas deixam uma marca mental tão perturbadora que parece totalmente fabricada nesta investigação psicológica profunda revelamos como a assimetria geométrica e a ressonância mineral burlam suas defesas para implantar falsas memórias hiper realistas você descobrirá os mecanismos cognitivos que transformam ambientes físicos em arquitetos silenciosos d"
       ],
       "hashtag_sets": [
         [
@@ -2781,6 +2869,13 @@
           "#PsicologiaSombria",
           "#InfluenciaSilenciosa",
           "#ComportamentoHumano"
+        ],
+        [
+          "#MemoriaFalsa",
+          "#GeometriaOculta",
+          "#PsicologiaSombria",
+          "#ComportamentoHumano",
+          "#MapeamentoMental"
         ]
       ],
       "series_counter": 1,
@@ -2905,17 +3000,27 @@
           "facebook_video_id": "2423588755146267",
           "facebook_url": "https://www.facebook.com/1481139475084928/videos/2423588755146267",
           "publish_utc": "2026-12-26T00:00:00+00:00"
+        },
+        "2026-12-27": {
+          "mode": "deep_dive",
+          "title": "Pedras que reescrevem o seu passado sem o seu consentimento",
+          "topic": "The Lithic Mnemonic: How Weaponized Geometric Asymmetry and Strategic Mineral Resonance Subconsciously Induce False Memory Implantation",
+          "youtube_video_id": "poUuUNlvuH0",
+          "youtube_url": "https://youtu.be/poUuUNlvuH0",
+          "facebook_video_id": "1699583765279503",
+          "facebook_url": "https://www.facebook.com/1481139475084928/videos/1699583765279503",
+          "publish_utc": "2026-12-27T00:00:00+00:00"
         }
       },
       "slot_status": {
         "long": {
-          "date_bdt": "2026-12-26",
-          "mode": "medium",
-          "title": "E se o seu relógio estivesse mentindo para controlar você?",
-          "publish_utc": "2026-12-26T00:00:00+00:00",
-          "youtube_url": "https://youtu.be/33GNk7PznOE",
+          "date_bdt": "2026-12-27",
+          "mode": "deep_dive",
+          "title": "Pedras que reescrevem o seu passado sem o seu consentimento",
+          "publish_utc": "2026-12-27T00:00:00+00:00",
+          "youtube_url": "https://youtu.be/poUuUNlvuH0",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1481139475084928/videos/2423588755146267",
+          "facebook_url": "https://www.facebook.com/1481139475084928/videos/1699583765279503",
           "facebook_status": "scheduled"
         },
         "short_3": {
@@ -2949,7 +3054,7 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 1,
+      "hook_angle_idx": 2,
       "short_publish_history": [
         "2026-12-19T01:20:00+00:00",
         "2026-12-19T15:20:00+00:00",
@@ -3014,7 +3119,8 @@
         "The Obsidian Cadence: How Calculated Inter-Syllabic Voids and Fixed Spatial Azimuth Weaponize Silence to Command Complete Subconscious Subjugation",
         "The Nodule Prism: How Sub-Audible Acoustic Refraction and Asymmetrical Corridor Angles Weaponize Spatial Disorientation to Hijack Cognitive Autonomy",
         "The Subtext Siphon: How Presumptive Conversational Framing Weaponizes Subordinate Clauses to Hijack Independent Free Will",
-        "The Quartz Pulse: How Strategic Breath Delays and Unbroken Gaze Geometry Weaponize Absolute Silence to Command Subconscious Surrender"
+        "The Quartz Pulse: How Strategic Breath Delays and Unbroken Gaze Geometry Weaponize Absolute Silence to Command Subconscious Surrender",
+        "The Epicyclus Vector: How Asymmetrical Gear-Train Deceleration and Involuntary Temporal Drift Exploit Subconscious Memory Distortion to Erase Executive Autonomy"
       ],
       "script_hashes": [
         "1dd486989684683c1606ea493eda23eb20628358a5ce272f7c71a205f00b5789",
@@ -3059,7 +3165,8 @@
         "890440d332c3bf26888d7126e04dcf01df205fef6ca75875afab308414e49d7f",
         "7b928999f398ec365812b5ef21ed7b96004752bec73a053ba263fcca3fc2139c",
         "97c07730aa59e59b056568ea4f4baa4ec0aa363223a4aa5f2010fd795c30cdef",
-        "f22e756823b7f2f976c9480f96cbef643a813256f1765bcc0d47b228435a8918"
+        "f22e756823b7f2f976c9480f96cbef643a813256f1765bcc0d47b228435a8918",
+        "9807ae67292e0d7d38a43c2fb3057db55e723db5d58cc1744683be94fcb8cff6"
       ],
       "titles": [
         "法則#02 (第2/5話): 瞬きゼロの凝視と冷徹な空白が生む無意識の崩壊",
@@ -3104,7 +3211,8 @@
         "法則#01 (第1/5話)：会話を殺す「漆黒の空白」が相手の脳を支配する",
         "94%が気づかない…日常に潜む「見えない洗脳空間」の恐怖",
         "法則#02 (第2/5話): 主節に隠された前提があなたの自由意志を奪う",
-        "法則#03 (第3/5話)：呼吸を殺し、幾何学的な視線で相手の脳をハッキングする技術"
+        "法則#03 (第3/5話)：呼吸を殺し、幾何学的な視線で相手の脳をハッキングする技術",
+        "脳が時間を勝手に消去する…知られざる認知の歪み"
       ],
       "description_sigs": [
         "psyche archive 日本語がお届けするダーク心理学ミニシリーズの第2弾 今回は 一切の動揺を見せない 絶対的凝視 と計算し尽くされた デッドエア 沈黙 が 交渉や対人関係において相手の脳内パニックを誘発するメカニズムを徹底解剖します 人間の脳は 視覚的情報と聴覚的空白の異常値に直面した際 本能的な防衛機能を失い服従へと傾きます 日常やビジネスの緊迫した駆け引きの裏で働く この恐るべき無意識のハッキング手法の全貌を 今すぐその目で確かめてください 静寂の支配術 絶対的凝視 無意識のパニック 認知の主導権 ダーク心理学",
@@ -3149,7 +3257,8 @@
         "会話の途中で生まれる 不自然な空白 は 偶然ではありません これは高度な心理操作技術であり 相手の無意識領域に侵入し 主導権を完全に掌握するための 漆黒の旋律 です 本編では 音節と音節の間に意図的な間を置くことで いかに相手の論理的思考を崩壊させ 深層心理レベルで服従を強いるのかを解説します 固定された空間方位と発話のテンポが 物理的環境を 洗脳装置 へと変貌させます 無意識の防衛本能を無力化し 相手をあなたの意のままに動かすための 沈黙の武器化 とは何か その恐るべきメカニズムを 静寂の裏側に隠された心理構造から紐解いていきます 沈黙の支配術 漆黒の空白 無意識のsubjugation shorts ダーク心理学",
         "何の前触れもなく突然の恐怖や不安に襲われたことはありませんか 実は 身の回りの空間デザインや微弱な低周波音は あなたの理性をすり抜け 無意識をコントロールするように緻密に設計されています 物理空間がどのように人間の意思決定を狂わせているのか その隠されたメカニズムを深層心理の視点から徹底的に解剖します 環境に仕掛けられた見えない罠の正体を知ることで あなたの認知を歪める洗脳の仕組みがすべて明らかになります 日常の行動を裏で支配する境界線を見抜き 自分の心を取り戻すための防衛術を手に入れてください 空間洗脳 無意識のパニック 認知の主導権 ダーク心理学 心理学",
         "静かな心理支配の5つの法則 第2弾 いつからそれを始めるかではなく すでに始まっているという前提 を差し込むことで 相手の反論の余地を完全に消し去る言語的ハッキングの技術を暴きます 無意識の従属を強いる巧みなフレームの仕掛けを理解し 自分の意志を守り抜くための深層心理アプローチを徹底解説 前提の罠 会話の主導権 心理的フレーム shorts ダーク心理学",
-        "会話の途中で突然訪れる 静寂 は 単なる間ではありません 呼吸を戦略的に制御し 視線を幾何学的に固定することで 相手の脳内には強烈な認知的不協和が発生します この法則をマスターすれば 言葉を発さずとも相手を無意識の降伏状態へと導くことが可能になります 本動画では 相手の思考を停止させる クォーツ パルス のメカニズムを解剖します 日常の些細な対話に潜むこの支配術を理解することは あなたの対人影響力を別次元へと押し上げる鍵となるでしょう 次の動画では さらに深い深層心理の崩壊プロセスに迫ります 呼吸の支配術 幾何学的凝視 無意識のハッキング shorts ダーク心理学"
+        "会話の途中で突然訪れる 静寂 は 単なる間ではありません 呼吸を戦略的に制御し 視線を幾何学的に固定することで 相手の脳内には強烈な認知的不協和が発生します この法則をマスターすれば 言葉を発さずとも相手を無意識の降伏状態へと導くことが可能になります 本動画では 相手の思考を停止させる クォーツ パルス のメカニズムを解剖します 日常の些細な対話に潜むこの支配術を理解することは あなたの対人影響力を別次元へと押し上げる鍵となるでしょう 次の動画では さらに深い深層心理の崩壊プロセスに迫ります 呼吸の支配術 幾何学的凝視 無意識のハッキング shorts ダーク心理学",
+        "無意識下で刻まれる特定の機械的リズムが 人間の脳に過去の記憶を書き換えさせる戦慄の神経学的バグ 非対称な減速が体内時計を狂わせ 選択の自由が奪われていることすら気づかせないまま 前頭葉の機能は静かに乗っ取られていきます 不意に訪れる時間的ズレのメカニズムを紐解き 記憶の歪みが個人の自律性を完全に破壊する恐怖の真実に迫ります 現実の知覚が人工的に書き換えられた瞬間を見抜く その危険な兆候を最後まで見届けてください 時間消失の罠 記憶の書き換え 認知の錯覚 ダーク心理学 心理学"
       ],
       "hashtag_sets": [
         [
@@ -3452,6 +3561,13 @@
           "#無意識のハッキング",
           "#心理的支配",
           "#行動心理学"
+        ],
+        [
+          "#時間消失の罠",
+          "#記憶の書き換え",
+          "#認知の錯覚",
+          "#深層心理の闇",
+          "#人間行動学"
         ]
       ],
       "series_counter": 4,
@@ -3576,6 +3692,16 @@
           "facebook_video_id": "3049680132037461",
           "facebook_url": "https://www.facebook.com/1512422405285526/videos/3049680132037461",
           "publish_utc": "2026-12-25T12:00:00+00:00"
+        },
+        "2026-12-26": {
+          "mode": "medium",
+          "title": "脳が時間を勝手に消去する…知られざる認知の歪み",
+          "topic": "The Epicyclus Vector: How Asymmetrical Gear-Train Deceleration and Involuntary Temporal Drift Exploit Subconscious Memory Distortion to Erase Executive Autonomy",
+          "youtube_video_id": "Ya5cyqR-2uQ",
+          "youtube_url": "https://youtu.be/Ya5cyqR-2uQ",
+          "facebook_video_id": "1527227083808125",
+          "facebook_url": "https://www.facebook.com/1512422405285526/videos/1527227083808125",
+          "publish_utc": "2026-12-26T12:00:00+00:00"
         }
       },
       "slot_status": {
@@ -3590,13 +3716,13 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-25",
+          "date_bdt": "2026-12-26",
           "mode": "medium",
-          "title": "94%が気づかない…日常に潜む「見えない洗脳空間」の恐怖",
-          "publish_utc": "2026-12-25T12:00:00+00:00",
-          "youtube_url": "https://youtu.be/6avp011yBi0",
+          "title": "脳が時間を勝手に消去する…知られざる認知の歪み",
+          "publish_utc": "2026-12-26T12:00:00+00:00",
+          "youtube_url": "https://youtu.be/Ya5cyqR-2uQ",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1512422405285526/videos/3049680132037461",
+          "facebook_url": "https://www.facebook.com/1512422405285526/videos/1527227083808125",
           "facebook_status": "scheduled"
         },
         "short_3": {
@@ -3620,7 +3746,7 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 3,
+      "hook_angle_idx": 0,
       "short_publish_history": [
         "2026-12-19T03:20:00+00:00",
         "2026-12-19T09:20:00+00:00",
@@ -3679,7 +3805,8 @@
         "The Zenith Pause: How Weaponized Temporal Extension and Fixed Gaze Geometry Fracture a Target's Executive Autonomy Through Absolute Silence",
         "The Zenith Siphon: How Retrograde Acoustic Frequencies and Symmetrical Geometric Decay Weaponize Subconscious Fatigue to Erase Independent Will",
         "The Mentalis Crease: How an Invisible Chin-Muscle Micro-Tremor Betrays Absolute Strategic Capitulation in the First Two Seconds",
-        "The Null-Axiom Pulse: How Weaponized Temporal Suspension and Absolute Ocular Stasis Fracture a Rival's Cognitive Shield Through Calculated Silence"
+        "The Null-Axiom Pulse: How Weaponized Temporal Suspension and Absolute Ocular Stasis Fracture a Rival's Cognitive Shield Through Calculated Silence",
+        "The Stasis Lattice: How Calculated Ocular Immobility and Retrograde Temporal Rhythms Weaponize Absolute Silence to Collapse Executive Autonomy"
       ],
       "script_hashes": [
         "475920a4a06f7138322209f496aa9f4185bdac4ea44a913e095aeadd035463ff",
@@ -3718,7 +3845,8 @@
         "37972056b5404934543e70b6178cc3fba430cba843fc398a7a2743190a1150fb",
         "702f024a4cffd42e91b1ebb15d9127f0175562d3cb1560d9d4c50d876894a79f",
         "12758878611337cf1a4fc2812221d16735ace512660cdf63afe79d3c6952eeab",
-        "20005c6bbcbf712b2aca48c37c74d6f6e546e202c73a022c3a5b0aa0136d8050"
+        "20005c6bbcbf712b2aca48c37c74d6f6e546e202c73a022c3a5b0aa0136d8050",
+        "b0cc612cce08cd34f83f56e8d0fcbb7138eeb5640602728a40e41437e96d8a4b"
       ],
       "titles": [
         "가해자가 스스로 무덤을 파게 만드는 침묵의 역습",
@@ -3757,7 +3885,8 @@
         "법칙 #02 (2/5부): 숨멎는 3초의 공백이 상대의 이성을 통째로 무너뜨리는 법",
         "당신의 결정을 소리 없이 빼앗아 가는 현대 공간의 비밀",
         "법칙 #03 (3/5부): 단 2초 만에 무너지는 심리, 턱 끝의 미세한 떨림이 말하는 항복의 신호",
-        "법칙 #04 (4/5부): 대화의 판을 깨는 시간 정지와 무음의 압박"
+        "법칙 #04 (4/5부): 대화의 판을 깨는 시간 정지와 무음의 압박",
+        "상대방이 침묵할 때 뇌가 멈추는 이유: 치명적인 '정적의 덫' 원리"
       ],
       "description_sigs": [
         "상대의 의도적인 가스라이팅과 심리적 압박 속에서 오히려 그들의 논리를 그대로 반사해 자백을 유도하는 위험한 역설적 대화 기술을 해부합니다 작은 침묵과 선택적 생략이 어떻게 상대의 방어벽을 무너뜨리고 스스로 무덤을 파게 만드는지 그 은밀한 메커니즘을 파헤칩니다 이 기술은 단순한 방어를 넘어 대화의 주도권을 완전히 역전시키는 강력한 다크 심리 전략입니다 전체 영상에서는 조종을 일삼는 이들의 무의식을 자극해 스스로 진실을 털어놓게 만드는 정교한 방어 프로토콜과 구체적인 대화 시나리오를 심층 분석합니다 메타인지함정 역설적자백 대화방어술 침묵의심리학 심리전략",
@@ -3796,7 +3925,8 @@
         "대화 속에서 갑자기 찾아오는 의도된 멈춤과 정적은 인간의 뇌를 순식간에 혼란에 빠뜨리고 자율성을 박탈합니다 상대의 심리적 방어선을 무력화하는 무기화된 침묵의 실체를 해부합니다 보이지 않는 시간의 연장과 고정된 공간적 압박이 어떻게 상대의 의사결정 회로를 마비시키는지 침묵의 심리 지배가 만들어내는 치명적인 균열을 확인해보세요 침묵의무기화 시간연장전략 심리적주도권 shorts 다크심리학",
         "특정 공간에만 가면 평소의 소신을 잃고 타인의 요구에 쉽게 굴복하게 되는 이유를 아십니까 일상적인 환경의 이면에는 인간의 정신적 에너지를 소모시키고 비판적 사고를 무력화하는 정교한 청각적 패턴과 숨겨진 설계가 숨어 있습니다 이번 영상에서는 우리의 무의식적 방어 기제를 우회하여 독립적인 의사결정 권한을 침해하는 보이지 않는 심리적 무기의 작동 원리를 깊이 있게 파헤칩니다 자율성이 침해당하는 순간을 포착하는 미묘한 행동 신호를 발견하고 당신의 생각을 재구성하려는 숨은 구조에 대처하는 법을 확인해 보세요 청각조작 무의식피로 인지적붕괴 다크심리학 심리학",
         "상대방과 대화할 때 당신의 턱 끝에서 발생하는 미세한 근육의 떨림은 단순한 긴장이 아닙니다 이는 뇌가 주도권을 상실했음을 알리는 치명적인 심리적 항복 신호입니다 이 짧은 순간의 마이크로 트레머를 포착하는 자가 대화의 모든 판을 지배하게 됩니다 심리적 방어 기제가 무너지는 찰나의 순간을 분석합니다 상대의 무의식을 해독하고 내 의도대로 상황을 리드하고 싶다면 이 미세한 신호의 정체를 완벽히 이해해야 합니다 당신의 심리적 주도권을 지키기 위한 필수적인 지식입니다 미세표정심리 무의식의배신 심리적주도권 shorts 다크심리학",
-        "대화 속에서 갑작스러운 침묵과 흔들리지 않는 시선이 어떻게 상대방의 방어선을 무너뜨리는지 그 다크 심리학적 메커니즘을 분석합니다 시간의 흐름을 멈춘 듯한 압박감이 상대의 뇌를 어떻게 마비시키는지 확인해 보세요 이 영상은 침묵을 무기로 활용하여 주도권을 장악하는 고급 심리 조작의 법칙을 다룹니다 인간의 인지 방어 기제가 무너지는 순간을 정밀하게 포착하여 당신의 심리적 무기를 한 단계 업그레이드해 드립니다 시간정지심리 무음의압박 침묵의무기화 shorts 다크심리학"
+        "대화 속에서 갑작스러운 침묵과 흔들리지 않는 시선이 어떻게 상대방의 방어선을 무너뜨리는지 그 다크 심리학적 메커니즘을 분석합니다 시간의 흐름을 멈춘 듯한 압박감이 상대의 뇌를 어떻게 마비시키는지 확인해 보세요 이 영상은 침묵을 무기로 활용하여 주도권을 장악하는 고급 심리 조작의 법칙을 다룹니다 인간의 인지 방어 기제가 무너지는 순간을 정밀하게 포착하여 당신의 심리적 무기를 한 단계 업그레이드해 드립니다 시간정지심리 무음의압박 침묵의무기화 shorts 다크심리학",
+        "상대방이 눈을 깜빡이지 않고 2초 더 길게 뜸을 들이며 대답한다면 그것은 단순한 어색함이 아닙니다 이는 스테이시스 래티스 라 불리는 고도의 심리적 설계로 의도적인 시선 고정과 시간 지연을 통해 당신의 전두엽 기능을 일시적으로 마비시키는 기술입니다 이 상태에 빠지면 사고 능력이 저하되어 상대의 제안을 무비판적으로 수용하게 됩니다 협상 전문가와 심리 조작자들이 절대적인 침묵을 무기로 어떻게 타인의 자율성을 앗아가는지 그 메커니즘을 파헤칩니다 리듬감 있는 침묵과 감각적 공백이 어떻게 당신의 비판적 사고를 우회하는지 이해하고 일상 속 숨겨진 심리 조작 패턴을 간파하여 당신의 인지적 주도권을 되찾는 방법을 확인하세요 정적의심리학 인지마비현상 심리적주도권 다크심리학 심리학"
       ],
       "hashtag_sets": [
         [
@@ -4057,6 +4187,13 @@
           "#침묵의무기화",
           "#다크심리학",
           "#심리적주도권"
+        ],
+        [
+          "#정적의심리학",
+          "#인지마비현상",
+          "#심리적주도권",
+          "#다크심리학",
+          "#사람심리"
         ]
       ],
       "series_counter": 5,
@@ -4161,6 +4298,16 @@
           "facebook_video_id": "1752963022851967",
           "facebook_url": "https://www.facebook.com/1406745069199190/videos/1752963022851967",
           "publish_utc": "2026-12-25T12:30:00+00:00"
+        },
+        "2026-12-26": {
+          "mode": "medium",
+          "title": "상대방이 침묵할 때 뇌가 멈추는 이유: 치명적인 '정적의 덫' 원리",
+          "topic": "The Stasis Lattice: How Calculated Ocular Immobility and Retrograde Temporal Rhythms Weaponize Absolute Silence to Collapse Executive Autonomy",
+          "youtube_video_id": "DUgp6nYbCXs",
+          "youtube_url": "https://youtu.be/DUgp6nYbCXs",
+          "facebook_video_id": "1699758398611726",
+          "facebook_url": "https://www.facebook.com/1406745069199190/videos/1699758398611726",
+          "publish_utc": "2026-12-26T12:30:00+00:00"
         }
       },
       "slot_status": {
@@ -4185,13 +4332,13 @@
           "facebook_status": "scheduled"
         },
         "long": {
-          "date_bdt": "2026-12-25",
+          "date_bdt": "2026-12-26",
           "mode": "medium",
-          "title": "당신의 결정을 소리 없이 빼앗아 가는 현대 공간의 비밀",
-          "publish_utc": "2026-12-25T12:30:00+00:00",
-          "youtube_url": "https://youtu.be/VUS0Lg93K0A",
+          "title": "상대방이 침묵할 때 뇌가 멈추는 이유: 치명적인 '정적의 덫' 원리",
+          "publish_utc": "2026-12-26T12:30:00+00:00",
+          "youtube_url": "https://youtu.be/DUgp6nYbCXs",
           "youtube_status": "scheduled",
-          "facebook_url": "https://www.facebook.com/1406745069199190/videos/1752963022851967",
+          "facebook_url": "https://www.facebook.com/1406745069199190/videos/1699758398611726",
           "facebook_status": "scheduled"
         },
         "short_1": {
@@ -4205,7 +4352,7 @@
           "facebook_status": "scheduled"
         }
       },
-      "hook_angle_idx": 2,
+      "hook_angle_idx": 3,
       "short_publish_history": [
         "2026-12-19T03:50:00+00:00",
         "2026-12-19T09:50:00+00:00",

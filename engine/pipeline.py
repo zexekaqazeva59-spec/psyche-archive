@@ -413,7 +413,7 @@ def _build_task_list(
             if lang_arg != "all" and lang != lang_arg:
                 continue
             pub_utc = compute_exact_publish_utc(lang, slot_type, now)
-            resolved_mode = get_alternating_long_mode(pub_utc) if slot_type == "long" else "short"
+            resolved_mode = get_alternating_long_mode(now) if slot_type == "long" else "short"
             tasks.append((lang, slot_type, resolved_mode, pub_utc))
         if tasks:
             return tasks
@@ -427,7 +427,7 @@ def _build_task_list(
         pub_utc = compute_exact_publish_utc(lang, slot, now) if slot in ("short_1", "short_2", "short_3", "long") else compute_publish_at_utc(region_arg, mode_arg, now)
         if mode_arg == "auto":
             if slot == "long":
-                resolved_mode = get_alternating_long_mode(pub_utc)
+                resolved_mode = get_alternating_long_mode(now)
             elif slot.startswith("short_"):
                 resolved_mode = "short"
             else:

@@ -198,15 +198,13 @@ def compute_exact_publish_utc(
     return candidate_local.astimezone(timezone.utc)
 
 
-def get_alternating_long_mode(publish_utc: datetime) -> str:
-    """Alternate Long Video mode by target publish day of week (BDT):
-    - Sat (5), Mon (0), Wed (2), Fri (4): 8-12 min case-study ('medium')
-    - Sun (6), Tue (1), Thu (3): 30-40 min mega deep-dive ('deep_dive')
+def get_alternating_long_mode(ref_utc: datetime) -> str:
+    """Strictly alternate Long Video format day-by-day in BDT (Horizon-matched):
+    - Even ordinal day -> 'medium' (8-12 min)
+    - Odd ordinal day  -> 'deep_dive' (30-40 min)
     """
-    publish_bdt = publish_utc.astimezone(BDT_TZ)
-    if publish_bdt.weekday() in (5, 0, 2, 4):
-        return "medium"
-    return "deep_dive"
+    bdt_date = ref_utc.astimezone(BDT_TZ).date()
+    return "medium" if (bdt_date.toordinal() % 2 == 0) else "deep_dive"
 
 
 def get_languages_for_region(region: str) -> List[str]:

@@ -267,6 +267,18 @@ class TestCommentsQueue(unittest.TestCase):
         self.assertEqual(res["posted"], 0)
         self.assertEqual(res["removed"], 1)
 
+    def test_strict_day_by_day_alternating_long_mode(self) -> None:
+        from engine.config import get_alternating_long_mode
+
+        d1 = datetime(2026, 12, 26, 5, 30, tzinfo=timezone.utc)  # 11:30 AM BDT Dec 26
+        d2 = datetime(2026, 12, 27, 5, 30, tzinfo=timezone.utc)  # 11:30 AM BDT Dec 27
+        d3 = datetime(2026, 12, 28, 5, 30, tzinfo=timezone.utc)  # 11:30 AM BDT Dec 28
+        m1 = get_alternating_long_mode(d1)
+        m2 = get_alternating_long_mode(d2)
+        m3 = get_alternating_long_mode(d3)
+        self.assertNotEqual(m1, m2)
+        self.assertEqual(m1, m3)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

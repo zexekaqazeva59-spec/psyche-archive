@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "5f875867b0",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "2404925963576608",
-      "publish_at_utc": "2026-12-26T14:30:00+00:00",
-      "comment_text": "¿Te habías dado cuenta de cómo un simple movimiento involuntario en la frente puede delatar tu verdadera intención en cuestión de segundos? Síguenos para no perderte el gran cierre de esta serie y dominar cada detalle de la comunicación no verbal.",
-      "retry_count": 0
-    },
-    {
-      "id": "311546737d",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1511759324225718",
-      "publish_at_utc": "2026-12-26T14:30:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué comment un simple silence calculé et un regard fixe peuvent totalement déstabiliser la personne en face de vous ? Dites-moi en commentaire si vous avez déjà testé cette technique, et abonnez-vous pour ne pas rater la suite de cette série.",
-      "retry_count": 0
-    },
-    {
       "id": "ed8ee6cd2c",
       "platform": "facebook",
       "lang": "pt",

@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "b9a839964b",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1067320573088127",
-      "publish_at_utc": "2026-12-27T20:30:00+00:00",
-      "comment_text": "¿Alguna vez has llevado al extremo una demanda absurda para dejar en evidencia a alguien que intenta manipularte? Comparte tu experiencia en los comentarios y síguenos para no perderte la tercera parte de esta serie sobre la Refracción Recursiva.",
-      "retry_count": 0
-    },
-    {
-      "id": "66ab4ffbb2",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "2673894119698257",
-      "publish_at_utc": "2026-12-27T20:30:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué ce léger froncement de sourcils chez vos interlocuteurs lors d'une négociation tendue ? Dites-nous en commentaire si vous arrivez à le repérer, et abonnez-vous pour ne pas rater la suite de nos analyses psychologiques.",
-      "retry_count": 0
-    },
-    {
       "id": "fec6d95752",
       "platform": "facebook",
       "lang": "pt",

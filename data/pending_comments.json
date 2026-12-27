@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "acf4977ec7",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1185734250582408",
-      "publish_at_utc": "2026-12-27T02:30:00+00:00",
-      "comment_text": "¿Alguna vez has sentido una ansiedad inexplicable al entrar en ciertas habitaciones o espacios cerrados? Síguenos para descubrir en la siguiente parte cómo la arquitectura oculta y los sonidos invisibles manipulan tus decisiones sin que te des cuenta.",
-      "retry_count": 0
-    },
-    {
       "id": "22397fa2e1",
       "platform": "facebook",
       "lang": "de",

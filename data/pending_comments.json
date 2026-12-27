@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "2b989a5a42",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "3678814342289630",
-      "publish_at_utc": "2026-12-27T14:30:00+00:00",
-      "comment_text": "¿Habías notado este microgesto de rendición antes o crees que es solo una coincidencia? Síguenos en Psyche Archive Español para no perderte la siguiente parte de esta serie.",
-      "retry_count": 0
-    },
-    {
-      "id": "3801a73ccb",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "2084527065561969",
-      "publish_at_utc": "2026-12-27T14:30:00+00:00",
-      "comment_text": "Avez-vous déjà ressenti cette tension paralysante lors d'un silence prolongé dans un débat crucial ? Dites-nous si vous avez déjà testé cette technique de domination psychologique en commentaire, et abonnez-vous pour ne pas manquer la suite de notre analyse sur le Vecteur Stase.",
-      "retry_count": 0
-    },
-    {
       "id": "2de6e2f84e",
       "platform": "facebook",
       "lang": "pt",

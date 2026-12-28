@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "72878bc479",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "2400336194087332",
-      "publish_at_utc": "2026-12-28T14:30:00+00:00",
-      "comment_text": "¿Alguna vez has notado cómo ciertas palabras sutiles logran manipular tus decisiones sin que te des cuenta? Déjanos tu opinión en los comentarios y síguenos para no perderte la cuarta parte de esta serie sobre el control mental.",
-      "retry_count": 0
-    },
-    {
-      "id": "67ca295466",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1938029184303851",
-      "publish_at_utc": "2026-12-28T14:30:00+00:00",
-      "comment_text": "Comment utilisez-vous les silences calculés et les regards asymétriques pour déstabiliser l'autorité de vos rivaux lors de vos négociations ? Abonnez-vous à Psyche Archive Français pour ne rien rater de nos prochaines analyses stratégiques.",
-      "retry_count": 0
-    },
-    {
       "id": "c1eae9a327",
       "platform": "facebook",
       "lang": "pt",

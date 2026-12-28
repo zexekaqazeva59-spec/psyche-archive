@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "d41ebcef35",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1723051345826342",
-      "publish_at_utc": "2026-12-28T20:30:00+00:00",
-      "comment_text": "¿Has notado cómo un simple silencio estratégico y una mirada fija pueden alterar por completo la seguridad de quien tienes enfrente? Déjanos tu opinión en los comentarios y síguenos para no perderte la gran conclusión de esta serie.",
-      "retry_count": 0
-    },
-    {
-      "id": "646f692cf3",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "2466847484120658",
-      "publish_at_utc": "2026-12-28T20:30:00+00:00",
-      "comment_text": "Avez-vous déjà eu l'impression que vos décisions du quotidien ne venaient pas vraiment de vous, ou s'agit-il simplement d'une illusion ? Dites-le-nous dans les commentaires et abonnez-vous pour ne pas rater la suite de cette exploration troublante.",
-      "retry_count": 0
-    },
-    {
       "id": "39663de1ed",
       "platform": "facebook",
       "lang": "pt",

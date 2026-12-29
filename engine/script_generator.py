@@ -16,12 +16,12 @@ from engine.config import CHANNELS, FORMAT_SPECS, logger
 from engine.history import HistoryManager, compute_text_similarity, hash_script
 
 SHORT_ANGLES = [
-    "micro-expression & body-language tell in the first 2 seconds",
-    "covert conversational framing & subtle word-choice trap",
-    "silent power-play using pauses, eye contact, or strategic silence",
-    "subconscious cognitive bias exploited in everyday social pressure",
-    "reverse-psychology counter-move that flips manipulation back on the manipulator",
-    "paradoxical real-world scenario exposing hidden social influence",
+    "paradoxical reverse-psychology counter-move ('agreeing completely until the manipulator panics')",
+    "micro-second eye-contact / unblinking gaze or silent pause dominance (0.8s-2s tell)",
+    "covert linguistic trap & false-dilemma framing that hijacks free will",
+    "everyday social-compliance blind-spot backed by a bold behavioral stat (e.g., 92%)",
+    "numbered Part X/5 authority law revealing how predators lose control when mirrored",
+    "story-driven psychological cliffhanger exposing an invisible environmental control cue",
 ]
 
 
@@ -248,9 +248,9 @@ ANGLE FOR THIS EPISODE: {angle_hint or 'a razor-sharp behavioral psychological t
 
 STRUCTURE:
 - Title MUST natively integrate "{series_title_tag}" (max 75 chars total) with completely original phrasing.
-- First 1.5-3 seconds (Scene 1): Open IMMEDIATELY with a high-impact Pattern Interrupt (unbelievable fact, exact number, or sharp confrontational question). STRICTLY BAN slow intros like "Welcome back", "Today we will talk about", "In this video", or "Have you ever wondered".
-- Middle (10-12 fast visual scenes, 2.5-3.5s each): Unpack this specific psychological law/manipulation tactic with razor-sharp precision.
-- Final 2 seconds (Last scene): End with a seamless loop line OR a sharp thought-provoking closing question that sparks comments and re-watches while teasing Episode {next_part}/5. STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
+- First 1.5-2.0 seconds (Scene 1): Open IMMEDIATELY with a razor-sharp Pattern Interrupt matching HOOK ANGLE ({hook_code}: {hook_style}). STRICTLY BAN slow intros ("Welcome back", "Today we will talk about", "In this video", "Have you ever wondered").
+- Middle (12-15 fast, high-contrast visual scenes, 3.0-4.0s each): Unpack this exact psychological law/reversal/linguistic trap with concrete real-world tension.
+- Final 2 seconds (Last scene): End with a seamless loop line OR an unresolved story cliffhanger / question that sparks comments and re-watches while teasing Episode {next_part}/5. STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
 """
 
         if lang == "ja":

@@ -45,10 +45,10 @@ class HistoryManager:
     DESCRIPTION_THRESHOLD = 0.80
     HASHTAG_THRESHOLD = 0.80
     HOOK_ANGLES_4 = [
-        ("A", "Surprising number, percentage, or exact second-count"),
-        ("B", "Direct confrontational second-person question"),
-        ("C", "'What if / Imagine...' vivid behavioral comparison"),
-        ("D", "Short, chilling unknown psychological micro-fact"),
+        ("A", "Bold Fact / Exact Number or Stat (e.g., '92% of manipulators collapse when...', 'In 0.8 seconds...')"),
+        ("B", "Curiosity Gap / Direct Second-Person Question (e.g., 'Are they dictating your thoughts?', 'Why do you finish their sentence?')"),
+        ("C", "Story / Paradoxical Reversal Cliffhanger (e.g., 'What if total compliance turns the manipulator into your prey?')"),
+        ("D", "Part X/Y Series Authority Law exposing a concrete micro-tell or linguistic trap"),
     ]
 
     def __init__(self) -> None:

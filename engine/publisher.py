@@ -370,3 +370,30 @@ class Publisher:
                 logger.warning("Facebook thumbnail upload error (non-blocking): %s", th_exc)
         url = f"https://www.facebook.com/{page_id}/videos/{video_id}"
         return {"video_id": video_id, "url": url}
+
+    def fetch_facebook_video_insights(self, video_id: str, lang: str = "en") -> Dict[str, Any]:
+        """Safely fetch Facebook Graph API video_insights metrics (requires `read_insights`)."""
+        env = get_env_for_channel(lang)
+        token = env.get("fb_page_token", "").strip()
+        if not token or not video_id:
+            return {"ok": False, "error": "missing_token_or_video_id", "metrics": {}}
+        try:
+            resp = requests.get(
+                f"{FB_GRAPH_BASE}/{video_id}/video_insights",
+                params={
+                    "metric": "total_video_views,total_video_avg_time_watched,total_video_impressions",
+                    "access_token": token,
+                },
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                return {"ok": False, "status_code": resp.status_code, "error": resp.text[:200], "metrics": {}}
+            metrics: Dict[str, Any] = {}
+            for item in resp.json().get("data", []):
+                name = str(item.get("name", ""))
+                vals = item.get("values") or []
+                if name and vals:
+                    metrics[name] = vals[-1].get("value", 0)
+            return {"ok": True, "status_code": 200, "metrics": metrics}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)[:200], "metrics": {}}

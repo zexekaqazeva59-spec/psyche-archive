@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "11f17568e5",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1199892702498419",
-      "publish_at_utc": "2026-12-29T20:30:00+00:00",
-      "comment_text": "¿Alguna vez has notado cómo una pausa calculada y mantener la mirada fija logran desestabilizar por completo a alguien sin decir una sola palabra? Síguenos para descubrir la segunda parte de esta serie y dominar el arte del silencio estratégico.",
-      "retry_count": 0
-    },
-    {
-      "id": "3a9760085e",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1150312084296966",
-      "publish_at_utc": "2026-12-29T20:30:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué comment ce silence stratégique désarçonne instantanément quelqu'un en plein débat ? Abonnez-vous pour découvrir la suite et maîtriser l'art de l'autonomie exécutive.",
-      "retry_count": 0
-    },
-    {
       "id": "c0594aa0c8",
       "platform": "facebook",
       "lang": "pt",

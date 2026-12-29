@@ -33,6 +33,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run Full-Archive Dual-Source Topic Audit
+        id: run_audit
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -73,3 +74,12 @@ jobs:
           else
             echo "No audit changes to commit."
           fi
+
+      - name: Send Telegram Audit Summary
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          AUDIT_STATUS: ${{ steps.run_audit.outcome }}
+        run: |
+          python scripts/send_topic_audit_telegram.py

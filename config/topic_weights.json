@@ -1,6 +1,6 @@
 {
   "brand": "Psyche Archive",
-  "generated_at": "2026-12-29T10:49:56.082902+00:00",
+  "generated_at": "2026-12-29T11:03:00.821367+00:00",
   "policy": {
     "min_age_hours": 48.0,
     "all_time_weight": 0.7,
@@ -13,13 +13,13 @@
     "eligible_ge_48h": 464,
     "filtered_lt_48h": 49,
     "global_angle_weights": {
-      "micro_tell_body_language": 0.2099,
+      "micro_tell_body_language": 0.21,
       "reverse_psychology": 0.1403,
-      "exact_stat_timeframe": 0.1366,
-      "linguistic_autonomy_trap": 0.1353,
+      "exact_stat_timeframe": 0.1365,
+      "linguistic_autonomy_trap": 0.1352,
       "cognitive_bias_general": 0.1129,
       "silent_gaze_dominance": 0.1067,
-      "series_part_law": 0.0926,
+      "series_part_law": 0.0925,
       "spatial_acoustic_control": 0.0658
     },
     "global_hook_weights": {
@@ -41,7 +41,7 @@
         },
         "hook_weights": {
           "number_stat": 0.3866,
-          "curiosity_question": 0.2922,
+          "curiosity_question": 0.2923,
           "part_series": 0.1642,
           "paradox_reversal": 0.157
         },
@@ -49,7 +49,7 @@
           "video_id": "2086003375436686",
           "title": "理不尽な要求に抗わず完全に肯定し続けると何が起きるのか？",
           "views": 4,
-          "blended_score": 0.9205,
+          "blended_score": 0.9207,
           "angle": "cognitive_bias_general",
           "hook_style": "curiosity_question"
         }
@@ -64,8 +64,8 @@
           "spatial_acoustic_control": 0.05
         },
         "hook_weights": {
-          "number_stat": 0.3543,
-          "curiosity_question": 0.2409,
+          "number_stat": 0.3544,
+          "curiosity_question": 0.2408,
           "part_series": 0.2129,
           "paradox_reversal": 0.1919
         },
@@ -88,7 +88,7 @@
           "series_part_law": 0.0733
         },
         "hook_weights": {
-          "paradox_reversal": 0.5423,
+          "paradox_reversal": 0.5424,
           "part_series": 0.3743,
           "number_stat": 0.0833
         },
@@ -106,7 +106,7 @@
         "angle_weights": {
           "micro_tell_body_language": 0.3607,
           "cognitive_bias_general": 0.1968,
-          "exact_stat_timeframe": 0.1824,
+          "exact_stat_timeframe": 0.1823,
           "reverse_psychology": 0.1326,
           "silent_gaze_dominance": 0.0859,
           "series_part_law": 0.0417
@@ -121,7 +121,7 @@
           "video_id": "1167351509113801",
           "title": "Vous pensez être en contrôle face à un dominateur ?",
           "views": 3,
-          "blended_score": 0.8892,
+          "blended_score": 0.8897,
           "angle": "micro_tell_body_language",
           "hook_style": "curiosity_question"
         }
@@ -157,9 +157,9 @@
         "angle_weights": {
           "series_part_law": 0.2869,
           "cognitive_bias_general": 0.207,
-          "reverse_psychology": 0.1745,
+          "reverse_psychology": 0.1744,
           "exact_stat_timeframe": 0.1728,
-          "silent_gaze_dominance": 0.1588
+          "silent_gaze_dominance": 0.1589
         },
         "hook_weights": {
           "curiosity_question": 0.3794,
@@ -180,7 +180,7 @@
         "angle_weights": {
           "linguistic_autonomy_trap": 0.1568,
           "reverse_psychology": 0.1517,
-          "exact_stat_timeframe": 0.1494,
+          "exact_stat_timeframe": 0.1493,
           "series_part_law": 0.1302,
           "micro_tell_body_language": 0.127,
           "spatial_acoustic_control": 0.1201,
@@ -209,7 +209,7 @@
     "eligible_ge_48h": 358,
     "filtered_lt_48h": 42,
     "global_angle_weights": {
-      "reverse_psychology": 0.1645,
+      "reverse_psychology": 0.1644,
       "series_part_law": 0.1339,
       "silent_gaze_dominance": 0.1315,
       "micro_tell_body_language": 0.1314,
@@ -219,10 +219,10 @@
       "cognitive_bias_general": 0.0868
     },
     "global_hook_weights": {
-      "part_series": 0.308,
+      "part_series": 0.3081,
       "number_stat": 0.2388,
-      "paradox_reversal": 0.2268,
-      "curiosity_question": 0.2264
+      "paradox_reversal": 0.2269,
+      "curiosity_question": 0.2261
     },
     "by_language": {
       "ja": {
@@ -237,7 +237,7 @@
         },
         "hook_weights": {
           "part_series": 0.3421,
-          "paradox_reversal": 0.2771,
+          "paradox_reversal": 0.2772,
           "curiosity_question": 0.2253,
           "number_stat": 0.1555
         },
@@ -253,7 +253,7 @@
       "ko": {
         "eligible_videos": 51,
         "angle_weights": {
-          "reverse_psychology": 0.4323,
+          "reverse_psychology": 0.4324,
           "spatial_acoustic_control": 0.1763,
           "exact_stat_timeframe": 0.1069,
           "silent_gaze_dominance": 0.103,
@@ -262,7 +262,7 @@
         },
         "hook_weights": {
           "curiosity_question": 0.3428,
-          "number_stat": 0.297,
+          "number_stat": 0.2969,
           "paradox_reversal": 0.1957,
           "part_series": 0.1645
         },
@@ -338,7 +338,7 @@
           "part_series": 0.3245,
           "paradox_reversal": 0.2675,
           "number_stat": 0.2377,
-          "curiosity_question": 0.1702
+          "curiosity_question": 0.1703
         },
         "top_video": {
           "video_id": "BtLOjuV54Vw",
@@ -352,24 +352,24 @@
       "es": {
         "eligible_videos": 50,
         "angle_weights": {
-          "reverse_psychology": 0.2018,
-          "spatial_acoustic_control": 0.1945,
-          "exact_stat_timeframe": 0.1675,
-          "series_part_law": 0.1615,
-          "silent_gaze_dominance": 0.1423,
-          "cognitive_bias_general": 0.1325
+          "reverse_psychology": 0.2009,
+          "spatial_acoustic_control": 0.1948,
+          "exact_stat_timeframe": 0.1676,
+          "series_part_law": 0.1617,
+          "silent_gaze_dominance": 0.1424,
+          "cognitive_bias_general": 0.1326
         },
         "hook_weights": {
-          "number_stat": 0.3603,
-          "part_series": 0.2275,
-          "curiosity_question": 0.21,
-          "paradox_reversal": 0.2023
+          "number_stat": 0.3608,
+          "part_series": 0.2278,
+          "curiosity_question": 0.209,
+          "paradox_reversal": 0.2025
         },
         "top_video": {
           "video_id": "Gpz-s3oMI9g",
           "title": "El 92% de los manipuladores colapsa ante esta técnica de espejo",
           "views": 1010,
-          "blended_score": 0.9909,
+          "blended_score": 0.991,
           "angle": "exact_stat_timeframe",
           "hook_style": "number_stat"
         }

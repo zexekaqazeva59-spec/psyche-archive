@@ -1,6 +1,6 @@
 {
   "brand": "Psyche Archive",
-  "generated_at": "2026-12-29T11:03:00.821367+00:00",
+  "generated_at": "2026-12-29T11:32:05.467748+00:00",
   "policy": {
     "min_age_hours": 48.0,
     "all_time_weight": 0.7,
@@ -13,43 +13,43 @@
     "eligible_ge_48h": 464,
     "filtered_lt_48h": 49,
     "global_angle_weights": {
-      "micro_tell_body_language": 0.21,
-      "reverse_psychology": 0.1403,
-      "exact_stat_timeframe": 0.1365,
-      "linguistic_autonomy_trap": 0.1352,
-      "cognitive_bias_general": 0.1129,
-      "silent_gaze_dominance": 0.1067,
-      "series_part_law": 0.0925,
-      "spatial_acoustic_control": 0.0658
+      "micro_tell_body_language": 0.2047,
+      "reverse_psychology": 0.1412,
+      "exact_stat_timeframe": 0.1374,
+      "linguistic_autonomy_trap": 0.1361,
+      "cognitive_bias_general": 0.1143,
+      "silent_gaze_dominance": 0.1073,
+      "series_part_law": 0.093,
+      "spatial_acoustic_control": 0.066
     },
     "global_hook_weights": {
-      "curiosity_question": 0.312,
-      "number_stat": 0.2987,
-      "paradox_reversal": 0.2045,
-      "part_series": 0.1848
+      "curiosity_question": 0.3118,
+      "number_stat": 0.2985,
+      "paradox_reversal": 0.2054,
+      "part_series": 0.1843
     },
     "by_language": {
       "ja": {
         "eligible_videos": 66,
         "angle_weights": {
-          "reverse_psychology": 0.2518,
-          "silent_gaze_dominance": 0.2444,
-          "exact_stat_timeframe": 0.207,
-          "series_part_law": 0.1332,
-          "cognitive_bias_general": 0.1219,
+          "reverse_psychology": 0.25,
+          "silent_gaze_dominance": 0.2426,
+          "exact_stat_timeframe": 0.2055,
+          "series_part_law": 0.1324,
+          "cognitive_bias_general": 0.1277,
           "spatial_acoustic_control": 0.0417
         },
         "hook_weights": {
-          "number_stat": 0.3866,
-          "curiosity_question": 0.2923,
-          "part_series": 0.1642,
-          "paradox_reversal": 0.157
+          "number_stat": 0.3831,
+          "curiosity_question": 0.2899,
+          "paradox_reversal": 0.1639,
+          "part_series": 0.1631
         },
         "top_video": {
           "video_id": "2086003375436686",
           "title": "理不尽な要求に抗わず完全に肯定し続けると何が起きるのか？",
           "views": 4,
-          "blended_score": 0.9207,
+          "blended_score": 0.9213,
           "angle": "cognitive_bias_general",
           "hook_style": "curiosity_question"
         }
@@ -57,17 +57,17 @@
       "ko": {
         "eligible_videos": 67,
         "angle_weights": {
-          "silent_gaze_dominance": 0.3861,
+          "silent_gaze_dominance": 0.3862,
           "exact_stat_timeframe": 0.289,
           "cognitive_bias_general": 0.2249,
           "series_part_law": 0.05,
           "spatial_acoustic_control": 0.05
         },
         "hook_weights": {
-          "number_stat": 0.3544,
-          "curiosity_question": 0.2408,
-          "part_series": 0.2129,
-          "paradox_reversal": 0.1919
+          "number_stat": 0.3546,
+          "curiosity_question": 0.2405,
+          "part_series": 0.213,
+          "paradox_reversal": 0.192
         },
         "top_video": {
           "video_id": "3364799583712446",
@@ -82,7 +82,7 @@
         "eligible_videos": 67,
         "angle_weights": {
           "reverse_psychology": 0.3545,
-          "silent_gaze_dominance": 0.1985,
+          "silent_gaze_dominance": 0.1984,
           "exact_stat_timeframe": 0.1952,
           "cognitive_bias_general": 0.1784,
           "series_part_law": 0.0733
@@ -104,7 +104,7 @@
       "fr": {
         "eligible_videos": 61,
         "angle_weights": {
-          "micro_tell_body_language": 0.3607,
+          "micro_tell_body_language": 0.3608,
           "cognitive_bias_general": 0.1968,
           "exact_stat_timeframe": 0.1823,
           "reverse_psychology": 0.1326,
@@ -121,7 +121,7 @@
           "video_id": "1167351509113801",
           "title": "Vous pensez être en contrôle face à un dominateur ?",
           "views": 3,
-          "blended_score": 0.8897,
+          "blended_score": 0.8909,
           "angle": "micro_tell_body_language",
           "hook_style": "curiosity_question"
         }
@@ -129,19 +129,19 @@
       "pt": {
         "eligible_videos": 67,
         "angle_weights": {
-          "micro_tell_body_language": 0.3027,
-          "exact_stat_timeframe": 0.2239,
-          "series_part_law": 0.1474,
-          "cognitive_bias_general": 0.1454,
-          "silent_gaze_dominance": 0.1092,
+          "micro_tell_body_language": 0.2801,
+          "exact_stat_timeframe": 0.2327,
+          "series_part_law": 0.1526,
+          "cognitive_bias_general": 0.1505,
+          "silent_gaze_dominance": 0.1126,
           "spatial_acoustic_control": 0.0357,
           "linguistic_autonomy_trap": 0.0357
         },
         "hook_weights": {
-          "number_stat": 0.4733,
-          "paradox_reversal": 0.1943,
-          "curiosity_question": 0.1743,
-          "part_series": 0.1581
+          "number_stat": 0.4744,
+          "paradox_reversal": 0.1947,
+          "curiosity_question": 0.1747,
+          "part_series": 0.1562
         },
         "top_video": {
           "video_id": "1877250253587749",
@@ -155,15 +155,15 @@
       "es": {
         "eligible_videos": 68,
         "angle_weights": {
-          "series_part_law": 0.2869,
-          "cognitive_bias_general": 0.207,
-          "reverse_psychology": 0.1744,
+          "series_part_law": 0.287,
+          "cognitive_bias_general": 0.2071,
+          "reverse_psychology": 0.1742,
           "exact_stat_timeframe": 0.1728,
           "silent_gaze_dominance": 0.1589
         },
         "hook_weights": {
-          "curiosity_question": 0.3794,
-          "part_series": 0.3473,
+          "curiosity_question": 0.3795,
+          "part_series": 0.3471,
           "paradox_reversal": 0.2733
         },
         "top_video": {
@@ -178,7 +178,7 @@
       "en": {
         "eligible_videos": 68,
         "angle_weights": {
-          "linguistic_autonomy_trap": 0.1568,
+          "linguistic_autonomy_trap": 0.1567,
           "reverse_psychology": 0.1517,
           "exact_stat_timeframe": 0.1493,
           "series_part_law": 0.1302,
@@ -219,10 +219,10 @@
       "cognitive_bias_general": 0.0868
     },
     "global_hook_weights": {
-      "part_series": 0.3081,
+      "part_series": 0.3082,
       "number_stat": 0.2388,
-      "paradox_reversal": 0.2269,
-      "curiosity_question": 0.2261
+      "paradox_reversal": 0.227,
+      "curiosity_question": 0.226
     },
     "by_language": {
       "ja": {
@@ -232,13 +232,13 @@
           "series_part_law": 0.1845,
           "exact_stat_timeframe": 0.1546,
           "silent_gaze_dominance": 0.153,
-          "spatial_acoustic_control": 0.1521,
+          "spatial_acoustic_control": 0.1522,
           "cognitive_bias_general": 0.1242
         },
         "hook_weights": {
-          "part_series": 0.3421,
-          "paradox_reversal": 0.2772,
-          "curiosity_question": 0.2253,
+          "part_series": 0.3422,
+          "paradox_reversal": 0.2773,
+          "curiosity_question": 0.225,
           "number_stat": 0.1555
         },
         "top_video": {
@@ -254,9 +254,9 @@
         "eligible_videos": 51,
         "angle_weights": {
           "reverse_psychology": 0.4324,
-          "spatial_acoustic_control": 0.1763,
+          "spatial_acoustic_control": 0.1762,
           "exact_stat_timeframe": 0.1069,
-          "silent_gaze_dominance": 0.103,
+          "silent_gaze_dominance": 0.1029,
           "cognitive_bias_general": 0.0943,
           "series_part_law": 0.0871
         },
@@ -282,7 +282,7 @@
           "micro_tell_body_language": 0.1869,
           "silent_gaze_dominance": 0.1853,
           "series_part_law": 0.1717,
-          "exact_stat_timeframe": 0.1434,
+          "exact_stat_timeframe": 0.1433,
           "cognitive_bias_general": 0.0911
         },
         "hook_weights": {
@@ -312,7 +312,7 @@
         "hook_weights": {
           "part_series": 0.3878,
           "curiosity_question": 0.3001,
-          "paradox_reversal": 0.2009,
+          "paradox_reversal": 0.2008,
           "number_stat": 0.1113
         },
         "top_video": {
@@ -338,7 +338,7 @@
           "part_series": 0.3245,
           "paradox_reversal": 0.2675,
           "number_stat": 0.2377,
-          "curiosity_question": 0.1703
+          "curiosity_question": 0.1702
         },
         "top_video": {
           "video_id": "BtLOjuV54Vw",
@@ -369,7 +369,7 @@
           "video_id": "Gpz-s3oMI9g",
           "title": "El 92% de los manipuladores colapsa ante esta técnica de espejo",
           "views": 1010,
-          "blended_score": 0.991,
+          "blended_score": 0.9912,
           "angle": "exact_stat_timeframe",
           "hook_style": "number_stat"
         }
@@ -382,14 +382,14 @@
           "linguistic_autonomy_trap": 0.136,
           "reverse_psychology": 0.1169,
           "silent_gaze_dominance": 0.1142,
-          "exact_stat_timeframe": 0.1022,
+          "exact_stat_timeframe": 0.1021,
           "spatial_acoustic_control": 0.0754,
           "cognitive_bias_general": 0.0661
         },
         "hook_weights": {
           "part_series": 0.4295,
           "paradox_reversal": 0.2853,
-          "number_stat": 0.2227,
+          "number_stat": 0.2226,
           "curiosity_question": 0.0625
         },
         "top_video": {

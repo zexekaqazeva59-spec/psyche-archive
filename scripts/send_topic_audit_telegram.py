@@ -1,31 +1,69 @@
-"""Send a concise non-secret weekly topic audit summary (or failure alert) to Telegram."""
+"""Send a compact plain-text weekly topic audit summary (or failure alert) to Telegram."""
 
 from __future__ import annotations
 
 import json
 import os
+import re
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-REPORT_CANDIDATES = [
-    ROOT / "reports" / "topic_audit_latest.md",
-    ROOT / "reports" / "topic_audit_summary.md",
-]
+CACHE_PATH = ROOT / "data" / "topic_audit_cache.json"
 WEIGHTS_PATH = ROOT / "config" / "topic_weights.json"
 
 
-def _top_keys(mapping: Dict[str, Any], limit: int = 3) -> str:
-    if not isinstance(mapping, dict) or not mapping:
-        return "none"
-    items = sorted(mapping.items(), key=lambda kv: float(kv[1]), reverse=True)[:limit]
-    return ", ".join(f"{k} ({v})" for k, v in items)
+def _strip_md(text: str) -> str:
+    cleaned = re.sub(r"\|[-:\s|]+\|", " ", text or "")
+    cleaned = re.sub(r"[*_`#~>]+", "", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _clean_angle(angle: str) -> str:
+    return _strip_md((angle or "general").replace("_", " ").title())
+
+
+def _summarize_platform(
+    grp: Dict[str, Any],
+    cache_items: Dict[str, Any],
+    platform: str,
+) -> Tuple[int, int, str, List[str]]:
+    eligible = int(grp.get("eligible_ge_48h") or 0)
+    total_views = sum(
+        int(it.get("views") or 0)
+        for it in cache_items.values()
+        if it.get("platform") == platform
+    )
+
+    by_lang = grp.get("by_language") or {}
+    ranked: List[Tuple[int, float, str, str]] = []
+    zero_langs: List[str] = []
+    for lang, info in by_lang.items():
+        tv = info.get("top_video") or {}
+        v = int(tv.get("views") or 0)
+        sc = float(tv.get("blended_score") or 0.0)
+        ang = _clean_angle(str(tv.get("angle") or ""))
+        if not tv or v == 0:
+            zero_langs.append(lang.upper())
+        ranked.append((v, sc, lang.upper(), ang))
+
+    ranked.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    top_parts = [f"{lang} {ang} ({v}v)" for v, _, lang, ang in ranked[:2] if v > 0]
+    if not top_parts:
+        top_angles = sorted(
+            (grp.get("global_angle_weights") or {}).items(),
+            key=lambda kv: float(kv[1]),
+            reverse=True,
+        )[:2]
+        top_parts = [_clean_angle(k) for k, _ in top_angles] or ["None"]
+
+    return eligible, total_views, ", ".join(top_parts), zero_langs
 
 
 def build_message(status: str) -> str:
-    report_path = next((p for p in REPORT_CANDIDATES if p.exists()), None)
     weights: Dict[str, Any] = {}
     if WEIGHTS_PATH.exists():
         try:
@@ -33,53 +71,41 @@ def build_message(status: str) -> str:
         except Exception:
             weights = {}
 
-    lines: List[str] = [
-        f"[Psyche Archive] Weekly Topic Audit ({status.upper()})",
+    cache_items: Dict[str, Any] = {}
+    if CACHE_PATH.exists():
+        try:
+            cache_items = (json.loads(CACHE_PATH.read_text(encoding="utf-8"))).get("items") or {}
+        except Exception:
+            cache_items = {}
+
+    ok = status.strip().lower() == "success"
+    gen_raw = str(weights.get("generated_at") or "")
+    date_str = gen_raw[:10] if len(gen_raw) >= 10 else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    yt_elig, yt_views, yt_top, yt_zero = _summarize_platform(weights.get("channels") or {}, cache_items, "youtube")
+    fb_elig, fb_views, fb_top, fb_zero = _summarize_platform(weights.get("pages") or {}, cache_items, "facebook")
+
+    lines = [
+        f"[Psyche] Audit {'OK' if ok else 'FAIL'} | {date_str}",
+        f"YT: {yt_elig} elig, {yt_views}v | Top: {yt_top}",
+        f"FB: {fb_elig} elig, {fb_views}v | Top: {fb_top}",
     ]
 
-    if status.lower() != "success":
-        lines.append("Audit step did not succeed. Check GitHub Actions logs for details.")
+    notes: List[str] = []
+    if not ok:
+        notes.append("workflow step failed")
+    if not weights:
+        notes.append("missing topic_weights.json")
+    if yt_zero:
+        notes.append(f"0v YT ({','.join(yt_zero)})")
+    if fb_zero:
+        notes.append(f"0v FB ({','.join(fb_zero)})")
+    if notes:
+        lines.append("Note: " + "; ".join(notes))
 
-    pages = weights.get("pages") or {}
-    channels = weights.get("channels") or {}
-    if pages or channels:
-        lines.append(
-            f"FB Pages: {pages.get('eligible_ge_48h', 0)}/{pages.get('total_cached', 0)} eligible | "
-            f"Top Angles: {_top_keys(pages.get('global_angle_weights', {}))}"
-        )
-        lines.append(f"FB Top Hooks: {_top_keys(pages.get('global_hook_weights', {}))}")
-        lines.append(
-            f"YT Channels: {channels.get('eligible_ge_48h', 0)}/{channels.get('total_cached', 0)} eligible | "
-            f"Top Angles: {_top_keys(channels.get('global_angle_weights', {}))}"
-        )
-        lines.append(f"YT Top Hooks: {_top_keys(channels.get('global_hook_weights', {}))}")
-
-        # Count any 0-view top videos or missing language data
-        zero_notes: List[str] = []
-        for group_name, grp in (("FB", pages), ("YT", channels)):
-            for lang, info in (grp.get("by_language") or {}).items():
-                tv = info.get("top_video") or {}
-                if not tv or int(tv.get("views") or 0) == 0:
-                    zero_notes.append(f"{group_name}:{lang}")
-        if zero_notes:
-            lines.append(f"0-view/empty top notes: {', '.join(zero_notes)}")
-
-    if report_path:
-        report_lines = [
-            ln.strip()
-            for ln in report_path.read_text(encoding="utf-8", errors="ignore").splitlines()
-            if ln.strip() and not ln.strip().startswith("#")
-        ]
-        if report_lines:
-            lines.append("")
-            lines.append(f"Report ({report_path.name}):")
-            lines.extend(report_lines[:10])
-    else:
-        lines.append("No report file found under reports/.")
-
-    msg = "\n".join(lines)
-    if len(msg) > 3800:
-        msg = msg[:3797] + "..."
+    msg = "\n".join(_strip_md(ln) for ln in lines)
+    if len(msg) > 550:
+        msg = msg[:547] + "..."
     return msg
 
 

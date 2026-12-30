@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "86bc93cfe7",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "2410812506346178",
-      "publish_at_utc": "2026-12-30T14:30:00+00:00",
-      "comment_text": "¿Alguna vez has notado cómo aceptar de forma radical las exigencias extremas de un manipulador paraliza su juego de control? Síguenos para descubrir la siguiente parte de esta serie exclusiva y dominar más estrategias psicológicas.",
-      "retry_count": 0
-    },
-    {
-      "id": "170a3e9192",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1899686457729207",
-      "publish_at_utc": "2026-12-30T14:30:00+00:00",
-      "comment_text": "Comment notre esprit se fait-il piéger par ces faux dilemmes binaires qui court-circuitent notre libre arbitre au quotidien ? Dites-le-nous en commentaire et abonnez-vous pour ne pas rater la suite de cette exploration avec la partie 5.",
-      "retry_count": 0
-    },
-    {
       "id": "dc1e0d3c66",
       "platform": "facebook",
       "lang": "pt",

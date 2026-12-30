@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "c0594aa0c8",
-      "platform": "facebook",
-      "lang": "pt",
-      "video_id": "1647321563835427",
-      "publish_at_utc": "2026-12-30T00:00:00+00:00",
-      "comment_text": "Você já percebeu como um pequeno passo à frente no espaço pessoal de alguém muda completamente a dinâmica de poder numa conversa? Conta pra gente nos comentários e siga a nossa página para não perder a continuação dessa análise profunda.",
-      "retry_count": 0
-    },
-    {
       "id": "8899e5f9ab",
       "platform": "facebook",
       "lang": "es",
@@ -26,15 +17,6 @@
       "video_id": "2189762205017587",
       "publish_at_utc": "2026-12-30T02:00:00+00:00",
       "comment_text": "Have you ever felt that sudden jolt of unease when a familiar phrase suddenly loses its meaning? Follow Psyche Archive to explore the next phase of how your brain attempts to decode the chaos.",
-      "retry_count": 0
-    },
-    {
-      "id": "ef35307b02",
-      "platform": "facebook",
-      "lang": "ja",
-      "video_id": "2193386054623566",
-      "publish_at_utc": "2026-12-30T00:00:00+00:00",
-      "comment_text": "理不尽な要求にあえて完全服従してみせた時、相手が逆に焦り出した経験はありますか？心理の裏を突くこの危険な駆け引きについてどう感じたか、ぜひあなたの意見をコメントで教えてください。",
       "retry_count": 0
     },
     {

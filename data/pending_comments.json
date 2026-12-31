@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "425b4160c7",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "29736347256031588",
-      "publish_at_utc": "2026-12-31T14:30:00+00:00",
-      "comment_text": "Cuando aplicas una validación radical y les das la razón absoluta en todo, su propia máscara de manipulación colapsa porque se quedan sin argumentos para seguir peleando; dime, ¿te has atrevido a usar esta táctica alguna vez? Síguenos para no perderte la gran conclusión de esta serie en la siguiente parte.",
-      "retry_count": 0
-    },
-    {
-      "id": "ad8e8fa935",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1696953775778325",
-      "publish_at_utc": "2026-12-31T14:30:00+00:00",
-      "comment_text": "Avez-vous déjà ressenti cette étrange docilité mentale en restant trop longtemps sous une lumière constante, sans variation ? Dites-nous si vous avez remarqué ce phénomène dans votre quotidien et abonnez-vous à Psyche Archive Français pour ne pas manquer la suite de cette série.",
-      "retry_count": 0
-    },
-    {
       "id": "175d5c2ce3",
       "platform": "facebook",
       "lang": "pt",

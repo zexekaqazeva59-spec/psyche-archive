@@ -248,9 +248,9 @@ ANGLE FOR THIS EPISODE: {angle_hint or 'a razor-sharp behavioral psychological t
 
 STRUCTURE:
 - Title MUST natively integrate "{series_title_tag}" (max 75 chars total) with completely original phrasing.
-- First 1.5-2.0 seconds (Scene 1): Open IMMEDIATELY with a razor-sharp Pattern Interrupt matching HOOK ANGLE ({hook_code}: {hook_style}). STRICTLY BAN slow intros ("Welcome back", "Today we will talk about", "In this video", "Have you ever wondered").
-- Middle (12-15 fast, high-contrast visual scenes, 3.0-4.0s each): Unpack this exact psychological law/reversal/linguistic trap with concrete real-world tension.
-- Final 2 seconds (Last scene): End with a seamless loop line OR an unresolved story cliffhanger / question that sparks comments and re-watches while teasing Episode {next_part}/5. STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
+- First 3 seconds (Scene 1): Open IMMEDIATELY with a razor-sharp Pattern Interrupt matching HOOK ANGLE ({hook_code}: {hook_style}). STRICTLY BAN slow intros ("Welcome back", "Today we will talk about", "In this video", "Have you ever wondered").
+- Middle (12-16 fast, high-contrast visual scenes, 2.5-3.8s each): Unpack this exact psychological law/reversal/linguistic trap with concrete real-world tension.
+- Final 3-5 seconds (Last scene): Deliver a strong episode-matched CTA tied directly to Law #{part:02d} (ask a sharp psychological reflection question for comments + urge viewers to follow/save for Episode {next_part}/5 of "{theme}", teasing the next psychological twist). STRICTLY BAN generic phrases like "like and subscribe", "smash the like button", or "follow for more".
 """
 
         if lang == "ja":
@@ -276,7 +276,7 @@ STRICT RULES:
 - COMPLEMENTARY THUMBNAIL HOOK: "thumbnail_hook" MUST be strictly 2 to 4 bold uppercase words in {ch['name']} that COMPLEMENT the title with a curiosity gap — NEVER copy the title verbatim!
 - NATIVE COLLOQUIAL FLOW: Write in natural spoken {ch['name']} idioms that stop native speakers mid-scroll (never stiff textbook translation).
 - ORIGINAL PACING & VISUAL VARIETY: Every scene must have a distinct visual_prompt and pixabay_query (never repeat the same scene query back-to-back).
-- STRICTLY NO HUMANS / NO PORTRAITS: visual_prompt and pixabay_query MUST ONLY describe inanimate environments, ancient architecture, museum artifacts, antique clockwork gears, deep space nebulae, obsidian mirrors, or geometric labyrinths. NEVER mention humans, people, men, women, silhouettes of people, faces, eyes, or hands.
+- STRICTLY NO HUMANS / NO PORTRAITS / NO OFF-THEME CLUTTER: visual_prompt and pixabay_query MUST ONLY describe dark moody inanimate environments, ancient architecture, museum artifacts, antique clockwork gears, deep space nebulae, obsidian mirrors, or geometric labyrinths. NEVER mention humans, people, men, women, faces, eyes, hands, cars, vehicles, padlocks, keys, or bright daylight modern buildings.
 - {hashtag_rule}
 - Title MUST be <= 70 characters in {ch['name']}, Curiosity Gap style, and NEVER contain any URL/link.
 - "thumbnail_hook" MUST be strictly 2 to 4 bold uppercase words in {ch['name']}.

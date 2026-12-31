@@ -41,76 +41,91 @@ class VideoComposer:
 
         num_scenes = max(1, len(image_paths))
         scene_dur = duration_s / num_scenes
-        frames_per_scene = max(30, int(round(scene_dur * spec.fps)))
+        sub_splits = 2 if (spec.is_short and scene_dur > 3.8) else 1
+        seg_dur = scene_dur / sub_splits
+        frames_per_seg = max(30, int(round(seg_dur * spec.fps)))
         lang_offset = sum(ord(c) for c in lang) % 4
 
         clip_files: List[Path] = []
         # NO fade-from-black at 0.0s or between scenes so frame 1 is immediately bright and high-contrast
+        seg_counter = 0
         for idx, media in enumerate(image_paths):
-            clip_out = clip_dir / f"clip_{idx:03d}.mp4"
-            if media.suffix.lower() == ".mp4":
-                subprocess.run(
-                    [
-                        "ffmpeg",
-                        "-y",
-                        "-stream_loop",
-                        "-1",
-                        "-i",
-                        str(media),
-                        "-vf",
+            for split_idx in range(sub_splits):
+                clip_out = clip_dir / f"clip_{seg_counter:03d}.mp4"
+                seg_counter += 1
+                if media.suffix.lower() == ".mp4":
+                    vf_vid = (
                         f"scale={spec.width}:{spec.height}:force_original_aspect_ratio=increase,"
                         f"crop={spec.width}:{spec.height},"
                         f"eq=contrast=1.08:brightness=0.01:saturation=1.10,"
                         f"vignette=PI/5,"
-                        f"setsar=1",
-                        "-t",
-                        f"{scene_dur:.3f}",
-                        "-r",
-                        str(spec.fps),
-                        "-an",
-                        "-c:v",
-                        "libx264",
-                        "-preset",
-                        "ultrafast",
-                        "-pix_fmt",
-                        "yuv420p",
-                        str(clip_out),
-                    ],
-                    capture_output=True,
-                    check=True,
-                )
-            else:
-                zp = self._ken_burns_expr(idx + lang_offset, frames_per_scene, spec.width, spec.height, fps=spec.fps)
-                subprocess.run(
-                    [
-                        "ffmpeg",
-                        "-y",
-                        "-loop",
-                        "1",
-                        "-i",
-                        str(media),
-                        "-vf",
-                        f"scale={spec.width}:{spec.height}:force_original_aspect_ratio=increase,"
-                        f"crop={spec.width}:{spec.height},{zp},"
-                        f"eq=contrast=1.08:brightness=0.01:saturation=1.08,"
-                        f"vignette=PI/5,"
-                        f"setsar=1",
-                        "-t",
-                        f"{scene_dur:.3f}",
-                        "-r",
-                        str(spec.fps),
-                        "-c:v",
-                        "libx264",
-                        "-preset",
-                        "ultrafast",
-                        "-pix_fmt",
-                        "yuv420p",
-                        str(clip_out),
-                    ],
-                    capture_output=True,
-                    check=True,
-                )
-            clip_files.append(clip_out)
+                        f"setsar=1"
+                    )
+                    if split_idx > 0:
+                        vf_vid = (
+                            f"scale=iw*1.12:ih*1.12,crop=iw/1.12:ih/1.12:(iw-iw/1.12)/2:(ih-ih/1.12)/2,"
+                            + vf_vid
+                        )
+                    subprocess.run(
+                        [
+                            "ffmpeg",
+                            "-y",
+                            "-stream_loop",
+                            "-1",
+                            "-ss",
+                            f"{split_idx * seg_dur:.3f}",
+                            "-i",
+                            str(media),
+                            "-vf",
+                            vf_vid,
+                            "-t",
+                            f"{seg_dur:.3f}",
+                            "-r",
+                            str(spec.fps),
+                            "-an",
+                            "-c:v",
+                            "libx264",
+                            "-preset",
+                            "ultrafast",
+                            "-pix_fmt",
+                            "yuv420p",
+                            str(clip_out),
+                        ],
+                        capture_output=True,
+                        check=True,
+                    )
+                else:
+                    zp = self._ken_burns_expr(idx + split_idx + lang_offset, frames_per_seg, spec.width, spec.height, fps=spec.fps)
+                    subprocess.run(
+                        [
+                            "ffmpeg",
+                            "-y",
+                            "-loop",
+                            "1",
+                            "-i",
+                            str(media),
+                            "-vf",
+                            f"scale={spec.width}:{spec.height}:force_original_aspect_ratio=increase,"
+                            f"crop={spec.width}:{spec.height},{zp},"
+                            f"eq=contrast=1.08:brightness=0.01:saturation=1.08,"
+                            f"vignette=PI/5,"
+                            f"setsar=1",
+                            "-t",
+                            f"{seg_dur:.3f}",
+                            "-r",
+                            str(spec.fps),
+                            "-c:v",
+                            "libx264",
+                            "-preset",
+                            "ultrafast",
+                            "-pix_fmt",
+                            "yuv420p",
+                            str(clip_out),
+                        ],
+                        capture_output=True,
+                        check=True,
+                    )
+                clip_files.append(clip_out)
 
         concat_txt = work_dir / f"concat_{lang}.txt"
         with open(concat_txt, "w", encoding="utf-8") as fh:
@@ -152,11 +167,11 @@ class VideoComposer:
         clean_hook = " ".join(clean_hook.split())[:34]
         if clean_hook:
             hook_fs = 52 if spec.is_short else 58
-            hook_y = "240" if spec.is_short else "95"
+            hook_y = "270" if spec.is_short else "95"
             hook_filter = (
                 f",drawtext=text='{clean_hook}'{font_opt}:fontsize={hook_fs}:fontcolor=0xF4F1EA:"
-                f"box=1:boxcolor=0x0B0D12@0.78:boxborderw=16:"
-                f"x=(w-text_w)/2:y={hook_y}:enable='between(t,0,1.5)'"
+                f"box=1:boxcolor=0x0B0D12@0.82:boxborderw=18:"
+                f"x=(w-text_w)/2:y={hook_y}:enable='between(t,0,3.0)'"
             )
 
         safe_dur = max(1.0, duration_s)
@@ -175,7 +190,7 @@ class VideoComposer:
 
         wave_w, wave_h = (440, 52) if spec.is_short else (360, 42)
         wave_x = "(W-w)/2" if spec.is_short else "W-w-36"
-        wave_y = "H-340" if spec.is_short else "H-88"
+        wave_y = "H-320" if spec.is_short else "H-88"
         filter_complex = (
             f"color=c=0xD4AF37@0.88:s={spec.width}x6:r={spec.fps}[pbar];"
             f"[1:a]asplit=2[aout][awave];"

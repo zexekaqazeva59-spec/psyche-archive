@@ -322,13 +322,13 @@ class VoiceSynthesizer:
         font_info = resolve_font_for_language(lang, weight="bold")
         font_name = font_info["font_name"]
 
-        # Strict 80% max frame width safe-zone bounding box
-        safe_width_px = spec.width * 0.78 if spec.is_short else spec.width * 0.80
-        margin_l = int(spec.width * 0.10)
-        margin_r = max(int(spec.width * 0.14), 160) if spec.is_short else int(spec.width * 0.10)
-        margin_v = 480 if spec.is_short else 72
-        base_font_size = (48 if is_cjk else 56) if spec.is_short else (44 if is_cjk else 48)
-        max_chars_per_line = (12 if is_cjk else 20) if spec.is_short else (26 if is_cjk else 46)
+        # Strict mobile safe-zone bounding box (clear of top header, right UI icons, and bottom waveform)
+        safe_width_px = spec.width * 0.72 if spec.is_short else spec.width * 0.78
+        margin_l = int(spec.width * 0.10) if spec.is_short else int(spec.width * 0.11)
+        margin_r = max(int(spec.width * 0.16), 180) if spec.is_short else int(spec.width * 0.11)
+        margin_v = 500 if spec.is_short else 115
+        base_font_size = (56 if is_cjk else 64) if spec.is_short else (50 if is_cjk else 56)
+        max_chars_per_line = (11 if is_cjk else 18) if spec.is_short else (24 if is_cjk else 42)
         if is_cjk:
             max_words_per_line = 5 if spec.is_short else 8
         else:
@@ -347,7 +347,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font_name},{base_font_size},&H00FFFFFF,&H0037AFD4,&H0007080B,&HAA07080B,-1,0,0,0,100,100,0,0,1,5,2,2,{margin_l},{margin_r},{margin_v},1
+Style: Default,{font_name},{base_font_size},&H00FFFFFF,&H0037AFD4,&H0007080B,&HBF07080B,-1,0,0,0,100,100,0,0,1,6,3,2,{margin_l},{margin_r},{margin_v},1
 Style: Badge,{font_name},{badge_size},&H0037AFD4,&H00FFFFFF,&H0007080B,&HCC07080B,-1,0,0,0,100,100,1,0,3,6,0,7,{margin_l},{margin_r},{badge_margin_v},1
 
 [Events]

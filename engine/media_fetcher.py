@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import os
 import re
 from pathlib import Path
-from typing import List
+from typing import List, Set
 
 import requests
 from PIL import Image, ImageDraw
@@ -101,17 +102,64 @@ BANNED_STOCK_WORDS = {
     "123rf",
     "natgeo",
     "trademark",
+    # Off-theme stock (cars, locks, bright daylight buildings, everyday clutter)
+    "car",
+    "cars",
+    "vehicle",
+    "vehicles",
+    "traffic",
+    "highway",
+    "sedan",
+    "truck",
+    "suv",
+    "motorcycle",
+    "automobile",
+    "driving",
+    "parking",
+    "lock",
+    "locks",
+    "padlock",
+    "keyhole",
+    "keys",
+    "daylight",
+    "sunlight",
+    "sunny",
+    "sunshine",
+    "bright",
+    "office",
+    "skyscraper",
+    "apartment",
+    "suburban",
+    "shopping",
+    "vacation",
+    "beach",
+    "coffee",
+    "laptop",
+    "smartphone",
+    "selfie",
+    "cartoon",
+    "anime",
+    "smiling",
+    "happy",
 }
 
 AMBIGUOUS_SINGLE_TERMS = {"web", "titan", "figure", "shadow", "dark", "mind"}
 
 SAFE_INANIMATE_QUERIES = [
     "antique clockwork gears mechanism",
-    "ancient stone ruins architecture",
+    "ancient stone ruins architecture night",
     "deep space galaxies cosmos nebula",
-    "quantum physics fluid waves",
+    "quantum physics fluid waves dark",
     "minimalist obsidian geometric monolith",
-    "dark marble chess board architecture",
+    "dark marble chess board shadow",
+    "candlelit ancient library stone arch",
+    "shattered mirror dark studio reflection",
+    "pendulum brass compass dark wood",
+    "gothic cathedral vault night shadow",
+    "ink in dark water abstract macro",
+    "hourglass sand falling dark background",
+    "ancient labyrinth stone corridor fog",
+    "celestial astrolabe brass dark",
 ]
 
 
@@ -143,6 +191,7 @@ def sanitize_flux_prompt(raw_prompt: str) -> str:
         f"{cleaned}, dark obsidian shadows, subtle warm gold rim lighting and cool slate accents, "
         "minimalist cinematic documentary art, high contrast, 8k, no text, no watermark, "
         "no third-party logos, no magazine borders, no stock watermarks, "
+        "no cars, no padlocks, no bright daylight buildings, "
         "strictly no humans, no people, no faces, no portraits, no women, no men, "
         "purely inanimate environment, architecture, artifacts, or cosmic scenery"
     )
@@ -407,20 +456,33 @@ class MediaFetcher:
         visuals_dir = work_dir / "visuals"
         visuals_dir.mkdir(parents=True, exist_ok=True)
         paths: List[Path] = []
-        used_queries: set[str] = set()
+        used_queries: Set[str] = set()
+        used_hashes: Set[str] = set()
+
+        def _is_unique_asset(file_path: Path) -> bool:
+            if not file_path.exists() or file_path.stat().st_size == 0:
+                return False
+            digest = hashlib.sha256(file_path.read_bytes()).hexdigest()
+            if digest in used_hashes:
+                return False
+            used_hashes.add(digest)
+            return True
 
         for idx, scene in enumerate(scenes):
             out_img = visuals_dir / f"scene_{idx:03d}.jpg"
             out_vid = visuals_dir / f"scene_{idx:03d}.mp4"
-            if out_vid.exists() and out_vid.stat().st_size > 50000:
+            if out_vid.exists() and out_vid.stat().st_size > 50000 and _is_unique_asset(out_vid):
                 paths.append(out_vid)
                 continue
-            if out_img.exists() and out_img.stat().st_size > 10000:
+            if out_img.exists() and out_img.stat().st_size > 10000 and _is_unique_asset(out_img):
                 paths.append(out_img)
                 continue
 
             prompt = scene.get("visual_prompt", "ancient obsidian monolith in golden fog")
-            query = scene.get("pixabay_query", SAFE_INANIMATE_QUERIES[idx % len(SAFE_INANIMATE_QUERIES)])
+            query = sanitize_stock_query(
+                scene.get("pixabay_query", SAFE_INANIMATE_QUERIES[idx % len(SAFE_INANIMATE_QUERIES)]),
+                index=idx,
+            )
             if query.lower().strip() in used_queries:
                 query = SAFE_INANIMATE_QUERIES[(idx + len(used_queries)) % len(SAFE_INANIMATE_QUERIES)]
             used_queries.add(query.lower().strip())
@@ -431,18 +493,24 @@ class MediaFetcher:
                 ok_vid = self._fetch_pexels_video(query, spec.width, spec.height, out_vid, index=idx)
                 if not ok_vid:
                     ok_vid = self._fetch_pixabay_video(query, spec.width, spec.height, out_vid, index=idx)
-                if ok_vid:
+                if ok_vid and _is_unique_asset(out_vid):
                     paths.append(out_vid)
                     continue
+                out_vid.unlink(missing_ok=True)
 
             ok = self._generate_flux_image(prompt, spec.width, spec.height, out_img)
-            if not ok:
+            if not (ok and _is_unique_asset(out_img)):
+                out_img.unlink(missing_ok=True)
+                alt_q = SAFE_INANIMATE_QUERIES[(idx + 3) % len(SAFE_INANIMATE_QUERIES)]
                 ok = self._fetch_pixabay_photo(query, spec.width, spec.height, out_img, index=idx)
-            if not ok:
-                ok = self._fetch_pexels_photo(query, spec.width, spec.height, out_img, index=idx)
-            if not ok:
+                if not (ok and _is_unique_asset(out_img)):
+                    out_img.unlink(missing_ok=True)
+                    ok = self._fetch_pexels_photo(alt_q, spec.width, spec.height, out_img, index=idx + 1)
+            if not (ok and _is_unique_asset(out_img)):
+                out_img.unlink(missing_ok=True)
                 logger.warning("Using emergency dark-gold fallback plate for scene %d", idx)
                 self._create_fallback_plate(spec.width, spec.height, out_img, idx)
+                _is_unique_asset(out_img)
             paths.append(out_img)
 
         return paths

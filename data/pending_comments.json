@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "12ebe3f0f9",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "30270986402586203",
-      "publish_at_utc": "2027-01-01T02:30:00+00:00",
-      "comment_text": "¿Alguna vez has sentido una opresión inexplicable al caminar entre estos gigantes de concreto y geometría imponente? Síguenos para descubrir en la próxima parte cómo la geometría megalítica y las frecuencias ocultas alteran nuestra percepción sin que lo notes.",
-      "retry_count": 0
-    },
-    {
       "id": "9dfa258c9e",
       "platform": "facebook",
       "lang": "de",

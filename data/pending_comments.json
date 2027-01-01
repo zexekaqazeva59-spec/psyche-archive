@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "d57fb3036d",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1654250429260737",
-      "publish_at_utc": "2027-01-01T08:30:00+00:00",
-      "comment_text": "Face à la manipulation, avez-vous déjà essayé de désarmer quelqu'un en accédant systématiquement à ses demandes au point d'étouffer son stratégie ? Pensez à vous abonner pour ne pas manquer la suite de cette exploration psychologique.",
-      "retry_count": 0
-    },
-    {
       "id": "1b75efc3d9",
       "platform": "facebook",
       "lang": "pt",

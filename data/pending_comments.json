@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "e9057f3280",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1216862637358862",
-      "publish_at_utc": "2027-01-01T20:30:00+00:00",
-      "comment_text": "¿Alguna vez has notado cómo ciertas preguntas trampa manipulan tus decisiones sin que te des cuenta? Déjanos tu opinión en los comentarios y síguenos para no perderte la tercera parte de esta serie sobre control mental.",
-      "retry_count": 0
-    },
-    {
-      "id": "9d38cb6a92",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "2376982526385211",
-      "publish_at_utc": "2027-01-01T20:30:00+00:00",
-      "comment_text": "Avez-vous déjà eu l'impression que vos décisions quotidiennes ne vous appartiennent plus vraiment, façonnées en secret par votre environnement numérique et physique ? Dites-nous en commentaire dans quelle situation vous avez ressenti cette influence invisible, et abonnez-vous pour ne pas rater la suite de notre enquête.",
-      "retry_count": 0
-    },
-    {
       "id": "5c22a414e8",
       "platform": "facebook",
       "lang": "pt",

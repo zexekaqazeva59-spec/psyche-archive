@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "c7c8d58e80",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1825382411901409",
-      "publish_at_utc": "2027-01-01T14:30:00+00:00",
-      "comment_text": "¿Alguna vez has notado cómo darle la razón de forma absoluta a un manipulador desactiva su agresión al instante? Déjanos tu experiencia en los comentarios y síguenos para no perderte la segunda parte de esta serie.",
-      "retry_count": 0
-    },
-    {
-      "id": "e00a139f9d",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1732412715334961",
-      "publish_at_utc": "2027-01-01T14:30:00+00:00",
-      "comment_text": "Avez-vous déjà eu l'impression que vos décisions vous étaient dictées sans même que vous puissiez contester le choix qu'on vous imposait ? Dites-le-nous en commentaire et abonnez-vous pour ne pas rater la suite de notre série sur les mécanismes d'influence !",
-      "retry_count": 0
-    },
-    {
       "id": "417c4211cd",
       "platform": "facebook",
       "lang": "pt",

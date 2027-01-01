@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import subprocess
 from pathlib import Path
 from typing import List
@@ -41,7 +42,7 @@ class VideoComposer:
 
         num_scenes = max(1, len(image_paths))
         scene_dur = duration_s / num_scenes
-        sub_splits = 2 if (spec.is_short and scene_dur > 3.8) else 1
+        sub_splits = max(1, math.ceil(scene_dur / 3.5)) if (spec.is_short and scene_dur > 3.5) else 1
         seg_dur = scene_dur / sub_splits
         frames_per_seg = max(30, int(round(seg_dur * spec.fps)))
         lang_offset = sum(ord(c) for c in lang) % 4
@@ -178,12 +179,15 @@ class VideoComposer:
         hud_x = "48" if spec.is_short else "36"
         hud_y = "102" if spec.is_short else "36"
         hud_timer = (
-            f",drawtext=text='REC  %{{pts\\:hms}}'{font_opt}:fontsize=20:fontcolor=0xD4AF37@0.72:"
-            f"x={hud_x}:y={hud_y}:shadowcolor=0x000000@0.7:shadowx=1:shadowy=1"
+            f",drawtext=text='REC  %{{pts\\:hms}}'{font_opt}:fontsize=20:fontcolor=0xD4AF37@0.82:"
+            f"box=1:boxcolor=0x07080B@0.58:boxborderw=8:"
+            f"x={hud_x}:y={hud_y}:enable='lt(mod(t,7.0),3.5)':"
+            f"shadowcolor=0x000000@0.7:shadowx=1:shadowy=1"
         )
         base_vf_chain = (
             f"ass='{ass_escaped}',"
-            f"drawtext=text='{watermark}'{font_opt}:fontsize=22:fontcolor=0xD4AF37@0.48:"
+            f"drawtext=text='{watermark}'{font_opt}:fontsize=22:fontcolor=0xD4AF37@0.78:"
+            f"box=1:boxcolor=0x07080B@0.58:boxborderw=8:"
             f"x={wm_x}:y={wm_y}:shadowcolor=0x000000@0.6:shadowx=1:shadowy=1"
             f"{hook_filter}"
         )

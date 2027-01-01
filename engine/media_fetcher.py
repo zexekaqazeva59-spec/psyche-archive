@@ -141,7 +141,23 @@ BANNED_STOCK_WORDS = {
     "anime",
     "smiling",
     "happy",
+    # Strict domain blocklist (alcohol/wine, glass, yacht, candles, church, bright/colorful)
+    "wine",
+    "bottle",
+    "glass",
+    "bar",
+    "alcohol",
+    "yacht",
+    "sail",
+    "candle",
+    "birthday",
+    "church",
+    "colorful",
 }
+
+BANNED_STOCK_PHRASES = (
+    "stained glass",
+)
 
 AMBIGUOUS_SINGLE_TERMS = {"web", "titan", "figure", "shadow", "dark", "mind"}
 
@@ -152,10 +168,10 @@ SAFE_INANIMATE_QUERIES = [
     "quantum physics fluid waves dark",
     "minimalist obsidian geometric monolith",
     "dark marble chess board shadow",
-    "candlelit ancient library stone arch",
+    "dark ancient library stone arch",
     "shattered mirror dark studio reflection",
     "pendulum brass compass dark wood",
-    "gothic cathedral vault night shadow",
+    "gothic stone vault night shadow",
     "ink in dark water abstract macro",
     "hourglass sand falling dark background",
     "ancient labyrinth stone corridor fog",
@@ -164,8 +180,11 @@ SAFE_INANIMATE_QUERIES = [
 
 
 def contains_banned_human_term(metadata_text: str) -> bool:
-    """Return True if any banned human/portrait word appears in alt, tags, title, or url."""
-    tokens = set(re.findall(r"[a-z0-9]+", (metadata_text or "").lower()))
+    """Return True if any banned human/off-theme word or phrase appears in alt, tags, title, or url."""
+    low = (metadata_text or "").lower()
+    if any(phrase in low for phrase in BANNED_STOCK_PHRASES):
+        return True
+    tokens = set(re.findall(r"[a-z0-9]+", low))
     return bool(tokens & BANNED_STOCK_WORDS)
 
 
@@ -191,7 +210,8 @@ def sanitize_flux_prompt(raw_prompt: str) -> str:
         f"{cleaned}, dark obsidian shadows, subtle warm gold rim lighting and cool slate accents, "
         "minimalist cinematic documentary art, high contrast, 8k, no text, no watermark, "
         "no third-party logos, no magazine borders, no stock watermarks, "
-        "no cars, no padlocks, no bright daylight buildings, "
+        "no cars, no padlocks, no wine, no bottles, no stained glass, no church, no candles, no yachts, "
+        "no bright daylight buildings, no colorful scenes, "
         "strictly no humans, no people, no faces, no portraits, no women, no men, "
         "purely inanimate environment, architecture, artifacts, or cosmic scenery"
     )
@@ -424,13 +444,35 @@ class MediaFetcher:
         img = Image.new("RGB", (width, height), (7, 8, 11))
         draw = ImageDraw.Draw(img)
         cx, cy = width // 2, height // 2
-        for r in range(min(width, height) // 2, 40, -45):
-            draw.ellipse(
-                [cx - r, cy - r, cx + r, cy + r],
-                outline=(212, 175, 55) if (r + index) % 2 == 0 else (40, 55, 80),
+        variant = index % 4
+        if variant == 0:
+            # Single subtle architectural ring + crosshair (never repeated consecutively)
+            r = min(width, height) // 3
+            draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(212, 175, 55), width=2)
+            draw.line([(0, cy), (width, cy)], fill=(35, 38, 48), width=2)
+        elif variant == 1:
+            # Obsidian perspective grid
+            step = max(80, min(width, height) // 8)
+            for x in range(0, width, step):
+                draw.line([(x, 0), (x, height)], fill=(22, 26, 36), width=1)
+            for y in range(0, height, step):
+                draw.line([(0, y), (width, y)], fill=(28, 34, 48), width=1)
+            draw.rectangle([cx - 140, cy - 140, cx + 140, cy + 140], outline=(212, 175, 55), width=2)
+        elif variant == 2:
+            # Minimalist geometric monolith prism
+            w_box, h_box = width // 4, height // 2
+            draw.polygon(
+                [(cx, cy - h_box // 2), (cx + w_box, cy + h_box // 2), (cx - w_box, cy + h_box // 2)],
+                outline=(212, 175, 55),
                 width=2,
             )
-        draw.line([(0, cy), (width, cy)], fill=(35, 38, 48), width=2)
+            draw.line([(cx, 0), (cx, height)], fill=(35, 42, 58), width=2)
+        else:
+            # Dark horizon slats
+            for i in range(-4, 5):
+                y = cy + i * (height // 14)
+                col = (212, 175, 55) if i == 0 else (30, 36, 48)
+                draw.line([(width // 6, y), (width - width // 6, y)], fill=col, width=2)
         img.save(out_path, format="JPEG", quality=92)
 
     def _fit_image(self, path: Path, target_w: int, target_h: int) -> None:

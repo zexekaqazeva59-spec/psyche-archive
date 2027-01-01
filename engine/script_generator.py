@@ -236,7 +236,7 @@ STRUCTURE:
 - CRITICAL UNIQUENESS: DO NOT reuse the full video's title, wording, or phrasing! Approach it from a completely fresh, specific micro-scenario or paradoxical moment.
 - First 3 seconds: Shocking psychological pattern-interrupt or bold truth from this specific fresh angle.
 - Middle (10-12 fast visual cuts, ~2.5-3.5s per scene): Reveal the disturbing surface clue, escalating suspense.
-- Final 2 seconds: End on a sharp, unresolved curiosity cliffhanger telling the viewer that the full psychological breakdown / defense protocol is waiting in today's full episode (NEVER say generic "like and subscribe"!).
+- Final 3-5 seconds: End on a sharp, unresolved curiosity cliffhanger + comment-trigger question tied to Episode {part}/5, telling the viewer that the full psychological breakdown / defense protocol is waiting in today's full episode ("{long_title}") and teasing Episode {next_part}/5 (NEVER say generic "like and subscribe"!).
 - Title MUST be a completely original native {ch['name']} curiosity-gap hook (max 70 chars) distinct from "{long_title}".
 """
         else:
@@ -276,7 +276,7 @@ STRICT RULES:
 - COMPLEMENTARY THUMBNAIL HOOK: "thumbnail_hook" MUST be strictly 2 to 4 bold uppercase words in {ch['name']} that COMPLEMENT the title with a curiosity gap — NEVER copy the title verbatim!
 - NATIVE COLLOQUIAL FLOW: Write in natural spoken {ch['name']} idioms that stop native speakers mid-scroll (never stiff textbook translation).
 - ORIGINAL PACING & VISUAL VARIETY: Every scene must have a distinct visual_prompt and pixabay_query (never repeat the same scene query back-to-back).
-- STRICTLY NO HUMANS / NO PORTRAITS / NO OFF-THEME CLUTTER: visual_prompt and pixabay_query MUST ONLY describe dark moody inanimate environments, ancient architecture, museum artifacts, antique clockwork gears, deep space nebulae, obsidian mirrors, or geometric labyrinths. NEVER mention humans, people, men, women, faces, eyes, hands, cars, vehicles, padlocks, keys, or bright daylight modern buildings.
+- STRICTLY NO HUMANS / NO PORTRAITS / NO OFF-THEME CLUTTER: visual_prompt and pixabay_query MUST ONLY describe dark moody inanimate environments, ancient architecture, museum artifacts, antique clockwork gears, deep space nebulae, obsidian mirrors, or geometric labyrinths. NEVER mention humans, people, men, women, faces, eyes, hands, cars, vehicles, padlocks, keys, wine, bottles, stained glass, churches, candles, yachts, or bright daylight/colorful scenes.
 - {hashtag_rule}
 - Title MUST be <= 70 characters in {ch['name']}, Curiosity Gap style, and NEVER contain any URL/link.
 - "thumbnail_hook" MUST be strictly 2 to 4 bold uppercase words in {ch['name']}.

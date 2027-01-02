@@ -176,6 +176,12 @@ SAFE_INANIMATE_QUERIES = [
     "hourglass sand falling dark background",
     "ancient labyrinth stone corridor fog",
     "celestial astrolabe brass dark",
+    "vintage pocket watch dark shadow",
+    "ancient parchment scroll library shadow",
+    "misty stone archway night fog",
+    "dark observatory telescope cosmos",
+    "antique brass balance scale dark",
+    "raindrops dark window night",
 ]
 
 
@@ -441,38 +447,34 @@ class MediaFetcher:
         return False
 
     def _create_fallback_plate(self, width: int, height: int, out_path: Path, index: int) -> None:
-        img = Image.new("RGB", (width, height), (7, 8, 11))
+        """Atmospheric dark-archive radial spotlight plate (replaces repetitive circle/square/triangle/line loops)."""
+        import random
+
+        rng = random.Random(index * 7919 + width)
+        palettes = [
+            ((7, 8, 12), (28, 24, 16)),     # Obsidian + subtle warm amber mist
+            ((6, 9, 14), (18, 28, 42)),     # Deep midnight slate
+            ((9, 7, 11), (34, 22, 26)),     # Shadow plum archive
+            ((6, 10, 10), (18, 32, 30)),    # Dark abyssal teal
+        ]
+        bg_col, glow_col = palettes[index % len(palettes)]
+        img = Image.new("RGB", (width, height), bg_col)
         draw = ImageDraw.Draw(img)
-        cx, cy = width // 2, height // 2
-        variant = index % 4
-        if variant == 0:
-            # Single subtle architectural ring + crosshair (never repeated consecutively)
-            r = min(width, height) // 3
-            draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(212, 175, 55), width=2)
-            draw.line([(0, cy), (width, cy)], fill=(35, 38, 48), width=2)
-        elif variant == 1:
-            # Obsidian perspective grid
-            step = max(80, min(width, height) // 8)
-            for x in range(0, width, step):
-                draw.line([(x, 0), (x, height)], fill=(22, 26, 36), width=1)
-            for y in range(0, height, step):
-                draw.line([(0, y), (width, y)], fill=(28, 34, 48), width=1)
-            draw.rectangle([cx - 140, cy - 140, cx + 140, cy + 140], outline=(212, 175, 55), width=2)
-        elif variant == 2:
-            # Minimalist geometric monolith prism
-            w_box, h_box = width // 4, height // 2
-            draw.polygon(
-                [(cx, cy - h_box // 2), (cx + w_box, cy + h_box // 2), (cx - w_box, cy + h_box // 2)],
-                outline=(212, 175, 55),
-                width=2,
-            )
-            draw.line([(cx, 0), (cx, height)], fill=(35, 42, 58), width=2)
-        else:
-            # Dark horizon slats
-            for i in range(-4, 5):
-                y = cy + i * (height // 14)
-                col = (212, 175, 55) if i == 0 else (30, 36, 48)
-                draw.line([(width // 6, y), (width - width // 6, y)], fill=col, width=2)
+        cx = int(width * (0.35 + 0.30 * ((index % 3) / 2.0)))
+        cy = int(height * (0.35 + 0.30 * (((index // 2) % 3) / 2.0)))
+        max_r = int(max(width, height) * 0.55)
+        steps = 18
+        for s in range(steps, 0, -1):
+            t = 1.0 - (s / steps)
+            r = int(max_r * (s / steps))
+            col = tuple(int(bg_col[c] + (glow_col[c] - bg_col[c]) * (t * 0.85)) for c in range(3))
+            draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col)
+        # Subtle archival dust specks (non-geometric)
+        for _ in range(90):
+            px = rng.randint(0, width - 1)
+            py = rng.randint(0, height - 1)
+            shade = rng.randint(45, 95)
+            draw.point((px, py), fill=(shade, shade, int(shade * 0.85)))
         img.save(out_path, format="JPEG", quality=92)
 
     def _fit_image(self, path: Path, target_w: int, target_h: int) -> None:

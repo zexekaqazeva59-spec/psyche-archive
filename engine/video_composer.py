@@ -42,7 +42,10 @@ class VideoComposer:
 
         num_scenes = max(1, len(image_paths))
         scene_dur = duration_s / num_scenes
-        sub_splits = max(1, math.ceil(scene_dur / 3.5)) if (spec.is_short and scene_dur > 3.5) else 1
+        if spec.is_short:
+            sub_splits = max(1, math.ceil(scene_dur / 3.5)) if scene_dur > 3.5 else 1
+        else:
+            sub_splits = max(1, min(3, math.ceil(scene_dur / 8.0))) if scene_dur > 8.0 else 1
         seg_dur = scene_dur / sub_splits
         frames_per_seg = max(30, int(round(seg_dur * spec.fps)))
         lang_offset = sum(ord(c) for c in lang) % 4
@@ -194,7 +197,8 @@ class VideoComposer:
 
         wave_w, wave_h = (440, 52) if spec.is_short else (360, 42)
         wave_x = "(W-w)/2" if spec.is_short else "W-w-36"
-        wave_y = "H-320" if spec.is_short else "H-88"
+        # Place Shorts waveform cleanly above bottom Reels/Shorts UI (H-445 -> y=1475..1527) and below subtitles (margin_v=560 -> y<=1360)
+        wave_y = "H-445" if spec.is_short else "H-88"
         filter_complex = (
             f"color=c=0xD4AF37@0.88:s={spec.width}x6:r={spec.fps}[pbar];"
             f"[1:a]asplit=2[aout][awave];"

@@ -322,11 +322,11 @@ class VoiceSynthesizer:
         font_info = resolve_font_for_language(lang, weight="bold")
         font_name = font_info["font_name"]
 
-        # Strict mobile safe-zone bounding box (clear of top header, right UI icons, and bottom waveform)
+        # Strict mobile safe-zone bounding box (clear of top header, right UI icons, and elevated waveform at H-445)
         safe_width_px = spec.width * 0.72 if spec.is_short else spec.width * 0.78
         margin_l = int(spec.width * 0.10) if spec.is_short else int(spec.width * 0.11)
         margin_r = max(int(spec.width * 0.16), 180) if spec.is_short else int(spec.width * 0.11)
-        margin_v = 500 if spec.is_short else 115
+        margin_v = 560 if spec.is_short else 115
         base_font_size = (56 if is_cjk else 64) if spec.is_short else (50 if is_cjk else 56)
         max_chars_per_line = (11 if is_cjk else 18) if spec.is_short else (24 if is_cjk else 42)
         if is_cjk:
@@ -357,7 +357,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
         if series_badge:
             badge_clean = series_badge.replace("{", "(").replace("}", ")").strip()
-            events.append(f"Dialogue: 1,0:00:00.00,0:00:03.60,Badge,,0,0,0,,{badge_clean}")
+            badge_end = _ass_timestamp(max(3600.0, duration_s * 1000.0 - 150.0))
+            events.append(f"Dialogue: 1,0:00:00.00,{badge_end},Badge,,0,0,0,,{badge_clean}")
 
         def _highlight_impact_word(text_block: str) -> str:
             """Highlight the strongest keyword in Psyche Gold for Shorts retention."""
@@ -398,11 +399,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     or len(joined) >= max_chars_per_line * 2
                     or str(w["text"]).endswith((".", "!", "?", "。", "！", "？"))
                 ):
-                    _emit_dialogue(group[0]["start_ms"], group[-1]["end_ms"] + 60.0, joined)
+                    _emit_dialogue(group[0]["start_ms"], group[-1]["end_ms"] + 45.0, joined)
                     group = []
             if group:
                 joined = sep.join(str(x["text"]).strip() for x in group).strip()
-                _emit_dialogue(group[0]["start_ms"], group[-1]["end_ms"] + 80.0, joined)
+                last_end = min(group[-1]["end_ms"] + 30.0, max(group[0]["start_ms"] + 180.0, duration_s * 1000.0 - 80.0))
+                _emit_dialogue(group[0]["start_ms"], last_end, joined)
         else:
             clean_fb = re.sub(r"\s+", " ", fallback_text).strip()
             max_chunk = max_chars_per_line * 2
@@ -429,7 +431,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
             total_chars = max(1, sum(len(c) for c in chunks))
             cur_ms = 0.0
-            total_ms = max(1000.0, duration_s * 1000.0)
+            total_ms = max(1000.0, duration_s * 1000.0 - 120.0)
             for c in chunks:
                 dur_c = total_ms * (len(c) / total_chars)
                 _emit_dialogue(cur_ms, cur_ms + dur_c, c)

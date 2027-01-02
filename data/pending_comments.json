@@ -2,15 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "f2bbee1dbc",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "2464370727303478",
-      "publish_at_utc": "2027-01-02T02:30:00+00:00",
-      "comment_text": "¿Has notado alguna vez que las oficinas con tanta luz artificial y diseño tan calculado te nublan la mente justo antes de tomar una decisión importante? Síguenos para no perderte la segunda parte y descubre los secretos psicológicos que oculta tu lugar de trabajo.",
-      "retry_count": 0
-    },
-    {
       "id": "03398610f9",
       "platform": "facebook",
       "lang": "de",

@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "41c664ed5a",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1537408678267317",
-      "publish_at_utc": "2027-01-02T14:30:00+00:00",
-      "comment_text": "¿Alguna vez has dejado a un manipulador sin palabras al aceptar todo lo que dice hasta desarmar su estrategia por completo? Comparte tu experiencia en los comentarios y síguenos para no perderte la cuarta parte de esta serie sobre la Ley de la Concesión Omega.",
-      "retry_count": 0
-    },
-    {
-      "id": "77b6497a2a",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1960098718487079",
-      "publish_at_utc": "2027-01-02T14:30:00+00:00",
-      "comment_text": "Avez-vous déjà pris conscience du moment exact où l'on vous pousse à choisir entre deux options pour mieux vous manipuler ? Partagez votre avis en commentaire et abonnez-vous pour ne rien rater de nos prochaines analyses.",
-      "retry_count": 0
-    },
-    {
       "id": "dece72b3f1",
       "platform": "facebook",
       "lang": "pt",

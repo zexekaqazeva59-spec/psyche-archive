@@ -2,24 +2,6 @@
   "brand": "Psyche Archive",
   "pending": [
     {
-      "id": "ee6abf478b",
-      "platform": "facebook",
-      "lang": "es",
-      "video_id": "1214961281054304",
-      "publish_at_utc": "2027-01-02T20:30:00+00:00",
-      "comment_text": "¿Alguna vez has notado cómo te hacen elegir entre dos opciones falsas para manipular tus decisiones? Déjanos tu opinión en los comentarios y síguenos para no perderte la gran conclusión de esta serie.",
-      "retry_count": 0
-    },
-    {
-      "id": "6271713400",
-      "platform": "facebook",
-      "lang": "fr",
-      "video_id": "1869980634337520",
-      "publish_at_utc": "2027-01-02T20:30:00+00:00",
-      "comment_text": "Avez-vous déjà remarqué comment un simple silence calculé perturbe instantanément l'assurance de ceux qui cherchent à dominer la conversation ? Dites-nous en commentaire si vous avez déjà testé cette technique de rupture de rythme, et abonnez-vous pour ne pas rater la suite.",
-      "retry_count": 0
-    },
-    {
       "id": "8065c5c56c",
       "platform": "facebook",
       "lang": "pt",
